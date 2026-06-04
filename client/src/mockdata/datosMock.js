@@ -10,7 +10,7 @@ export const USUARIOS_MOCK = [
     id: 2,
     nombreUsuario: 'medico1',
     contrasena: '1234',
-    nombre: 'Dr. Valentín García',
+    nombre: 'Valentín García',
     rol: 'medico',
   },
 ];
