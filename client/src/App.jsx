@@ -1,5 +1,12 @@
+import { Routes, Route } from 'react-router-dom';
+import Login from './pages/login/Login.jsx';
+
 function App() {
-  return <div></div>;
+  return (
+    <Routes>
+      <Route path="/" element={<Login />} />
+    </Routes>
+  );
 }
 
 export default App;
