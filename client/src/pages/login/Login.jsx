@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import { camposVacios, crearTemporizador } from '../../utils';
 import './Login.css';
 
@@ -9,6 +10,7 @@ const Login = () => {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const navegar = useNavigate();
+  const { iniciarSesion } = useAutenticacion();
 
   useEffect(() => {
     if (!error) return;
@@ -28,8 +30,7 @@ const Login = () => {
 
     setCargando(true);
     try {
-      // TODO: integrar con AuthContext y backend
-      await new Promise((r) => setTimeout(r, 1000));
+      iniciarSesion(nombreUsuario, contrasena);
       navegar('/dashboard');
     } catch (err) {
       setError(err.message || 'Credenciales inválidas');
