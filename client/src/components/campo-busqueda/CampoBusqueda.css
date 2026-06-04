@@ -1,0 +1,47 @@
+.campo-busqueda {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.campo-busqueda-etiqueta {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.campo-busqueda-contenedor {
+  position: relative;
+}
+
+.campo-busqueda-icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.campo-busqueda-entrada {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #111827;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.campo-busqueda-entrada:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.campo-busqueda-entrada::placeholder {
+  color: #9ca3af;
+}

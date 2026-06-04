@@ -19,7 +19,7 @@ const Login = () => {
     return () => clearTimeout(temporizador);
   }, [error]);
 
-  const manejarEnvio = async (e) => {
+  const manejarEnvio = (e) => {
     e.preventDefault();
     setError('');
 
@@ -29,14 +29,16 @@ const Login = () => {
     }
 
     setCargando(true);
-    try {
-      iniciarSesion(nombreUsuario, contrasena);
-      navegar('/dashboard');
-    } catch (err) {
-      setError(err.message || 'Credenciales inválidas');
-    } finally {
-      setCargando(false);
-    }
+    iniciarSesion(nombreUsuario, contrasena)
+      .then(() => {
+        navegar('/dashboard');
+      })
+      .catch((err) => {
+        setError(err.message || 'Credenciales inválidas');
+      })
+      .finally(() => {
+        setCargando(false);
+      });
   };
 
   return (

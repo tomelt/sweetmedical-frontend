@@ -29,7 +29,7 @@ const Dashboard = () => {
 
       <header className="dashboard-encabezado">
         <h1 className="dashboard-saludo">
-          {obtenerSaludo()}, {obtenerPrimerNombre(usuario?.nombre)}
+          {obtenerSaludo()}, {obtenerPrimerNombre(usuario)}
         </h1>
         <p className="dashboard-subtitulo">
           {esMedico

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { buscarUsuario } from '../utils/index.js';
+import { iniciarSesionServicio } from '../services/autenticacionServicio';
 
 const ContextoAutenticacion = createContext();
 
@@ -7,14 +7,11 @@ export function ProveedorAutenticacion({ children }) {
   const [usuario, setUsuario] = useState(null);
 
   const iniciarSesion = (nombreUsuario, contrasena) => {
-    const usuarioEncontrado = buscarUsuario(nombreUsuario, contrasena);
-
-    if (!usuarioEncontrado) {
-      throw new Error('Credenciales inválidas');
-    }
-
-    setUsuario(usuarioEncontrado);
-    return usuarioEncontrado;
+    return iniciarSesionServicio(nombreUsuario, contrasena)
+      .then((usuarioEncontrado) => {
+        setUsuario(usuarioEncontrado);
+        return usuarioEncontrado;
+      });
   };
 
   const cerrarSesion = () => {

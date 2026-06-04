@@ -104,7 +104,7 @@ const BarraLateral = () => {
             </span>
             <article className="barra-usuario-detalles">
               <p className="barra-usuario-nombre">
-                {obtenerPrimerNombre(usuario?.nombre)}
+                {obtenerPrimerNombre(usuario)}
               </p>
               <p className="barra-usuario-rol">
                 {esMedico ? 'Profesional' : 'Paciente'}

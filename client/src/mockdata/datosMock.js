@@ -1,16 +1,36 @@
-export const USUARIOS_MOCK = [
+const USUARIOS_MOCK = [
   {
     id: 1,
-    nombreUsuario: 'paciente1',
+    usuario: 'paciente1',
     contrasena: '1234',
-    nombre: 'Lautaro Tomé',
+    dni: 46958843,
+    nombre: 'Lautaro',
+    apellido: 'Tomé',
+    obraSocial: 'OSDE',
+    plan: '310',
     rol: 'paciente',
   },
   {
     id: 2,
-    nombreUsuario: 'medico1',
+    usuario: 'medico1',
     contrasena: '1234',
+    matricula: 'MN 54321',
     nombre: 'Valentín García',
+    especialidades: ['Clínica Médica', 'Medicina General'],
+    practicas: [],
+    sedes: [],
+    disponibilidades: [],
     rol: 'medico',
   },
 ];
+
+export function buscarUsuario(nombreUsuario, contrasena) {
+  const usuario = USUARIOS_MOCK.find(
+    (u) => u.usuario === nombreUsuario && u.contrasena === contrasena
+  );
+
+  if (!usuario) return null;
+
+  const { contrasena: _, ...usuarioSinContrasena } = usuario;
+  return usuarioSinContrasena;
+}
