@@ -5,8 +5,7 @@
 import { buscarUsuario } from '../mockdata/datosMock';
 
 export function iniciarSesionServicio(nombreUsuario, contrasena) {
-  // Cuando integres el backend:
-  // con axios
+  // TODO axios
 
   return new Promise((resolve, reject) => {
     const usuario = buscarUsuario(nombreUsuario, contrasena);

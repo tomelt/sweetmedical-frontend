@@ -5,16 +5,16 @@
 import { obtenerNotificacionesPorUsuario } from '../mockdata/notificacionesMock';
 
 export function obtenerNotificacionesServicio(nombreUsuario) {
-  // return axios.get(API + '/notificaciones', { params: { destinatario: nombreUsuario } }).then(r => r.data);
+  // TODO axios
   return Promise.resolve(obtenerNotificacionesPorUsuario(nombreUsuario));
 }
 
 export function marcarLeidaServicio(id) {
-  // return axios.patch(API + '/notificaciones/' + id, { leida: true });
+  // TODO axios
   return Promise.resolve({ id, leida: true });
 }
 
 export function marcarTodasLeidasServicio(nombreUsuario) {
-  // return axios.patch(API + '/notificaciones/marcar-todas', { destinatario: nombreUsuario });
+  // TODO axios
   return Promise.resolve(true);
 }
