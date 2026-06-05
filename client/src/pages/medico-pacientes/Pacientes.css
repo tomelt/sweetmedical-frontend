@@ -206,6 +206,10 @@
   color: #991b1b;
 }
 
+.pacientes-pagina .estado-vacio {
+  margin-top: 24px;
+}
+
 @media (max-width: 768px) {
   .pacientes-turno {
     flex-direction: column;

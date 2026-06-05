@@ -35,6 +35,7 @@
   outline: none;
   transition: border-color 0.2s;
   font-family: inherit;
+  box-sizing: border-box;
 }
 
 .campo-busqueda-entrada:focus {
