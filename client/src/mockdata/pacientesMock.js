@@ -19,20 +19,11 @@ const HISTORIAL_MOCK = {
   ],
 };
 
-export function obtenerPacientes() {
-  return [...PACIENTES_MOCK];
+export function filtrarPacientes(busqueda) {
+  const termino = busqueda.toLowerCase();
+  return PACIENTES_MOCK.filter((p) => p.nombre.toLowerCase().includes(termino) || p.apellido.toLowerCase().includes(termino) || p.dni.includes(busqueda));
 }
 
 export function obtenerHistorial(pacienteId) {
   return HISTORIAL_MOCK[pacienteId] || [];
-}
-
-export function filtrarPacientes(busqueda) {
-  const termino = busqueda.toLowerCase();
-  return PACIENTES_MOCK.filter(
-    (p) =>
-      p.nombre.toLowerCase().includes(termino) ||
-      p.apellido.toLowerCase().includes(termino) ||
-      p.dni.includes(busqueda)
-  );
 }

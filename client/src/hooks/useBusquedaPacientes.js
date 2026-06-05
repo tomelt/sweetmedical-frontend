@@ -10,22 +10,14 @@ function useBusquedaPacientes() {
 
   const buscar = (termino) => {
     setBusqueda(termino);
-    if (termino.length === 0) {
-      setResultados([]);
-      return;
-    }
-    buscarPacientesServicio(termino)
-      .then((datos) => setResultados(datos));
+    if (termino.length === 0) { setResultados([]); return; }
+    buscarPacientesServicio(termino).then((datos) => setResultados(datos));
   };
 
   const seleccionarPaciente = (paciente) => {
     setCargando(true);
     setSeleccionado(paciente);
-    obtenerHistorialServicio(paciente.id)
-      .then((turnos) => {
-        setHistorial(turnos);
-        setCargando(false);
-      });
+    obtenerHistorialServicio(paciente.id).then((turnos) => { setHistorial(turnos); setCargando(false); });
   };
 
   return { busqueda, buscar, resultados, seleccionado, historial, cargando, seleccionarPaciente };
