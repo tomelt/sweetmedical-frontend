@@ -1,43 +1,33 @@
 import { useState, useEffect } from 'react';
-import {
-  obtenerNotificacionesServicio,
-  marcarLeidaServicio,
-  marcarTodasLeidasServicio,
-} from '../services/notificacionesServicio';
+import { useAutenticacion } from '../context/ContextoAutenticacion';
+import { obtenerNotificacionesServicio, marcarLeidaServicio, marcarTodasLeidasServicio } from '../services/notificacionesServicio';
 
 function useNotificaciones() {
+  const { usuario } = useAutenticacion();
   const [notificaciones, setNotificaciones] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    obtenerNotificacionesServicio()
-      .then((data) => {
-        setNotificaciones(data);
-        setCargando(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setCargando(false);
-      });
-  }, []);
+    if (!usuario) return;
+    obtenerNotificacionesServicio(usuario.usuario)
+      .then((data) => { setNotificaciones(data); setCargando(false); })
+      .catch((err) => { setError(err.message); setCargando(false); });
+  }, [usuario]);
 
   const noLeidas = notificaciones.filter((n) => !n.leida).length;
 
   const marcarComoLeida = (id) => {
-    marcarLeidaServicio(id)
-      .then(() => {
-        setNotificaciones((prev) =>
-          prev.map((n) => (n.id === id ? { ...n, leida: true } : n))
-        );
-      });
+    marcarLeidaServicio(id).then(() => {
+      setNotificaciones((prev) => prev.map((n) => n.id === id ? { ...n, leida: true, fechaHoraLeida: new Date().toISOString() } : n));
+    });
   };
 
   const marcarTodasComoLeidas = () => {
-    marcarTodasLeidasServicio()
-      .then(() => {
-        setNotificaciones((prev) => prev.map((n) => ({ ...n, leida: true })));
-      });
+    marcarTodasLeidasServicio(usuario.usuario).then(() => {
+      const ahora = new Date().toISOString();
+      setNotificaciones((prev) => prev.map((n) => ({ ...n, leida: true, fechaHoraLeida: n.fechaHoraLeida || ahora })));
+    });
   };
 
   return { notificaciones, noLeidas, cargando, error, marcarComoLeida, marcarTodasComoLeidas };

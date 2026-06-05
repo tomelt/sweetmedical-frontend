@@ -3,7 +3,7 @@ import { useAutenticacion } from './context/ContextoAutenticacion';
 import Login from './pages/login/Login';
 import Dashboard from './pages/dashboard/Dashboard';
 import Perfil from './pages/perfil/Perfil';
-// import Notificaciones from './pages/notificaciones/Notificaciones';
+import Notificaciones from './pages/notificaciones/Notificaciones';
 // import Pacientes from './pages/medico-pacientes/Pacientes';
 import Disposicion from './components/disposicion/Disposicion';
 
@@ -30,6 +30,7 @@ function App() {
       >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/perfil" element={<Perfil />} />
+        <Route path="/notificaciones" element={<Notificaciones />} />
       </Route>
     </Routes>
   );
