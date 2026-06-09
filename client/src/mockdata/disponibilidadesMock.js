@@ -33,6 +33,17 @@ const DISPONIBILIDADES_MOCK = [
             nombre: "Sede3",
             direccion: "Dir3"
         }
+    },
+     {
+        id: "4",
+        diaSemana: "Jueves",
+        horaDesde: "17:00",
+        horaHasta: "22:00",
+        sede: {
+            id:13,
+            nombre: "Sede3",
+            direccion: "Dir3"
+        }
     }
 ]
 

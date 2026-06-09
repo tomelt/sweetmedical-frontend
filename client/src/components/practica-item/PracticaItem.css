@@ -34,7 +34,7 @@
 
 .practica-datos {
     display: flex;
-    justify-content: space-around;  /* espaciado equidistante */
+    justify-content: space-around;  
     align-items: center;
     padding: 12px 20px;
     background-color: #fff5f5;
@@ -44,5 +44,5 @@
     margin: 0;
     color: #666;
     font-size: 0.85rem;
-    text-align: center;             /* texto centrado */
+    text-align: center;            
 }

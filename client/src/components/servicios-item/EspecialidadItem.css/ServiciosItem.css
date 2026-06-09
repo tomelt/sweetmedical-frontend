@@ -1,5 +1,5 @@
 .servicios-card {
-    border-radius: 0 !important;        /* sin bordes redondeados */
+    border-radius: 8px !important;        
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
     margin-bottom: 12px;
     overflow: hidden;
@@ -16,7 +16,7 @@
     font-size: 1.2rem;
     font-weight: 700;
     font-family: "Poppins", sans-serif;
-    background-color: #b71c1c;          /* franja de color */
+    background-color: #b71c1c;          
 }
 
 .practica-info {
