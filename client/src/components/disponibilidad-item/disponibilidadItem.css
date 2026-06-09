@@ -1,0 +1,57 @@
+.disponibilidad-card {
+    margin-bottom: 16px;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.15) !important;
+    background-color: #fff5f5;
+    max-width: 480px;        
+    margin-left: auto;      
+    margin-right: auto;
+}
+
+.disponibilidad-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px !important;  
+}
+
+.disponibilidad-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.disponibilidad-info p {
+    margin: 0;
+    color: #4e342e;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.disponibilidad-dia {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #b71c1c;
+}
+
+.disponibilidad-horario {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.disponibilidad-sede {
+    font-size: 0.8rem;
+    color: #795548;
+}
+
+.disponibilidad-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.disponibilidad-buttons button {
+    min-width: 90px;
+    padding: 3px 12px;
+    border-radius: 20px;    
+    font-size: 0.75rem;
+}

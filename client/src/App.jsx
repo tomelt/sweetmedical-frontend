@@ -6,6 +6,7 @@ import Perfil from './pages/perfil/Perfil';
 import Notificaciones from './pages/notificaciones/Notificaciones';
 import Pacientes from './pages/medico-pacientes/Pacientes';
 import Disposicion from './components/disposicion/Disposicion';
+import Disponibilidades from './pages/disponibilidades/Disponibilidades';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -28,10 +29,12 @@ function App() {
           </RutaProtegida>
         }
       >
+        
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/notificaciones" element={<Notificaciones />} />
         <Route path="/medico/pacientes" element={<Pacientes />} />
+        <Route path="/medico/disponibilidad" element={<Disponibilidades />} />
       </Route>
     </Routes>
   );
