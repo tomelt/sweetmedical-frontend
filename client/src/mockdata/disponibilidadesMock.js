@@ -45,16 +45,3 @@ export function getDisponibilidades() {
 }
 
 export default DISPONIBILIDADES_MOCK;
-/*
-{
-    "id": "6a2836615112151c1ab40708",
-    "diaSemana": "VIERNES",
-    "horaDesde": "14:00",
-    "horaHasta": "17:00",
-    "sede": {
-        "id": "6a03e77a0d073a5d2b67076b",
-        "nombre": "sede1",
-        "direccion": "dir1"
-    }
-}
-*/
