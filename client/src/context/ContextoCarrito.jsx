@@ -7,9 +7,8 @@ export function ProveedorCarrito({ children }) {
 
     const agregar = (turno) => {
         setItems(prev => {
-            const id = turno.medico.id + turno.fechaYHora;
-            if (prev.find(t => t.medico.id + t.fechaYHora === id)) return prev;
-            return [...prev, { ...turno, _cartId: id }];
+            if (prev.find(t => t._cartId === turno._cartId)) return prev;
+            return [...prev, turno];
         });
     };
 
