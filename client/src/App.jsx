@@ -1,12 +1,51 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { useAutenticacion } from './context/ContextoAutenticacion';
+import Login from './pages/login/Login';
+import Dashboard from './pages/dashboard/Dashboard';
+import Perfil from './pages/perfil/Perfil';
+import Notificaciones from './pages/notificaciones/Notificaciones';
+import Pacientes from './pages/medico-pacientes/Pacientes';
+import Disposicion from './components/disposicion/Disposicion';
+import Disponibilidades from './pages/disponibilidades/Disponibilidades';
+import Servicios from './pages/servicios/Servicios';
+import ModificarDisponibilidad from './pages/disponibilidades/modificarDisponibilidad/ModificarDisponibilidad';
+import ModificarServicios from './pages/servicios/modificarServicios/ModificarServicios';
 import AgendaMedico from './pages/agenda/AgendaMedico';
-import './App.css';
+
+function RutaProtegida({ children }) {
+  const { estaAutenticado } = useAutenticacion();
+
+  if (!estaAutenticado) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/medico/agenda" replace />} />
-      <Route path="/medico/agenda" element={<AgendaMedico />} />
+      <Route path="/" element={<Login />} />
+      <Route
+        element={
+          <RutaProtegida>
+            <Disposicion />
+          </RutaProtegida>
+        }
+      >
+        
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/perfil" element={<Perfil />} />
+        <Route path="/notificaciones" element={<Notificaciones />} />
+        <Route path="/medico/pacientes" element={<Pacientes />} />
+        <Route path="/medico/disponibilidad" element={<Disponibilidades />} />
+        <Route path="/medico/servicios" element={<Servicios/>} />  
+        <Route path="/disponibilidad/modificar/:id" element={<ModificarDisponibilidad />} />
+        <Route path="/servicios/modificar" element={<ModificarServicios />} />
+        <Route path="/medico/agenda" element={<AgendaMedico />} />
+      </Route>
+    
     </Routes>
   );
 }

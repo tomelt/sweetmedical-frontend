@@ -1,0 +1,46 @@
+.servicios-card {
+    border-radius: 8px !important;        
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.servicios-content {
+    padding: 0 !important;
+}
+
+.especialidad-info {
+    margin: 0;
+    padding: 14px 20px;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: "Poppins", sans-serif;
+    background-color:  #111827;          
+}
+
+.practica-info {
+    padding: 8px 12px;
+}
+
+.practica-info .MuiList-root {
+    padding: 0;
+}
+
+.practica-info .MuiListItem-root {
+    padding: 2px 0;
+}
+
+@media (max-width: 768px) {
+    .servicios-container {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .servicios-container {
+        padding: 12px 8px;
+        gap: 8px;
+    }
+}
