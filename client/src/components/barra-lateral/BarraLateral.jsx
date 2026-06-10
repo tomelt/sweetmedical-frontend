@@ -2,23 +2,20 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Search, Calendar, Clock, Bell, User, LogOut, Menu, X,
-  Stethoscope, Users, Home, ClipboardList
+  Stethoscope, Users, Home, ShoppingCart
 } from 'lucide-react';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import { obtenerPrimerNombre } from '../../utils';
 import { useCarrito } from '../../context/ContextoCarrito';
-import { ShoppingCart } from 'lucide-react';
 import './BarraLateral.css';
 
 const ENLACES_PACIENTE = [
-  { ruta: '/dashboard', etiqueta: 'Inicio', icono: Home },
-  { ruta: '/turnos', etiqueta: 'Buscar Turnos', icono: Search },
-  { ruta: '/mis-turnos', etiqueta: 'Mis Turnos', icono: Calendar },
-  { ruta: '/reservas', etiqueta: 'Mis Reservas', icono: ClipboardList },
-  { ruta: '/notificaciones', etiqueta: 'Notificaciones', icono: Bell },
-  { ruta: '/perfil', etiqueta: 'Mi Perfil', icono: User },
-
-  { ruta: '/carrito', etiqueta: 'Preselección', icono: ShoppingCart }
+  { ruta: '/dashboard',      etiqueta: 'Inicio',         icono: Home },
+  { ruta: '/turnos',         etiqueta: 'Buscar Turnos',   icono: Search },
+  { ruta: '/mis-turnos',     etiqueta: 'Mis Turnos',      icono: Calendar },
+  { ruta: '/carrito',        etiqueta: 'Preselección',    icono: ShoppingCart },
+  { ruta: '/notificaciones', etiqueta: 'Notificaciones',  icono: Bell },
+  { ruta: '/perfil',         etiqueta: 'Mi Perfil',       icono: User },
 ];
 
 const ENLACES_MEDICO = [

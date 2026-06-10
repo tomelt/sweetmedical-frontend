@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Calendar, Clock, Bell, Stethoscope, Users, ClipboardList } from 'lucide-react';
+import { Search, Calendar, Clock, Bell, Stethoscope, Users, ShoppingCart } from 'lucide-react';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import { obtenerSaludo, obtenerPrimerNombre } from '../../utils';
 import './Dashboard.css';
@@ -8,7 +8,7 @@ import './Dashboard.css';
 const TARJETAS_PACIENTE = [
   { ruta: '/turnos', icono: Search, titulo: 'Buscar Turnos', descripcion: 'Encontrá profesionales y reservá turnos según tu cobertura', color: '#dc2626' },
   { ruta: '/mis-turnos', icono: Calendar, titulo: 'Mis Turnos', descripcion: 'Consultá tu historial y turnos próximos', color: '#2563eb' },
-  { ruta: '/reservas', icono: ClipboardList, titulo: 'Mis Reservas', descripcion: 'Revisá los turnos que tenés pendientes de confirmar', color: '#059669' },
+  { ruta: '/carrito', icono: ShoppingCart, titulo: 'Preselección', descripcion: 'Revisá los turnos que preseleccionaste', color: '#059669' },
   { ruta: '/notificaciones', icono: Bell, titulo: 'Notificaciones', descripcion: 'Revisá tus notificaciones pendientes', color: '#d97706' },
 ];
 
