@@ -34,7 +34,7 @@ export const MOCK_TURNOS = Array.from({ length: 24 }, (_, i) => {
 export const MOCK_MEDICOS = [
     { id: 'med-1', nombre: 'Dr. Roberto Fernández' },
     { id: 'med-2', nombre: 'Dra. Ana Martínez' },
-    { id: '6a295de96a32c3bf93a12ca4', nombre: 'Dr. Carlos García' },
+    { id: '6a295de96a32c3bf93a12ca4', nombre: 'Dr. Carlos Perez' },
     { id: '6a295f1e6a32c3bf93a12caf', nombre: 'Dr. Jose García' },
 ];
 
@@ -50,5 +50,6 @@ export const MOCK_SEDES = [
     { id: 'sede-3', nombre: 'Sede Sur' },
     { id: 'sede-4', nombre: 'Sede Oeste' },
     { id: '6a295dec6a32c3bf93a12ca5', nombre: 'Sede Av.StaFe' },
+    { id: '6a2997b305711e8dfa59169b', nombre: 'Sede Av.Rivadavia' },
 
 ];
