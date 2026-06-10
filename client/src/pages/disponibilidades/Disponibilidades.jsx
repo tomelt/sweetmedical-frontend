@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import './Disponibilidades.css'
 import { getDisponibilidades } from '../../mockdata/disponibilidadesMock';
 import DisponibilidadPorDia from '../../components/disponibilidades-dias/DisponibilidadPorDia';
-import Theme from './Theme';
 import { ThemeProvider } from "@mui/material/styles";
 import Accordion from 'react-bootstrap/Accordion';
 
@@ -26,7 +25,6 @@ const Disponibilidades  = () => {
     }, [])
     
     return (
-        <ThemeProvider theme={Theme}>
             <div className='disponibilidades'>
                  <Accordion>
                     {dias.map((dia, index) => {
@@ -39,7 +37,6 @@ const Disponibilidades  = () => {
                     })}
                 </Accordion>
             </div>
-            </ThemeProvider>
     )
 }
 

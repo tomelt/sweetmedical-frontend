@@ -6,7 +6,7 @@
 }
 
 .disponibilidad-grupo .accordion-button {
-    background-color: #b71c1c;
+    background-color: #111827;
     color: #ffffff;
     font-size: 1.1rem;
     font-weight: 700;
@@ -16,7 +16,7 @@
 }
 
 .disponibilidad-grupo .accordion-button:not(.collapsed) {
-    background-color: #8e0000;
+    background-color: #dc2626;
     color: #ffffff;
     box-shadow: none !important;
 }
@@ -27,4 +27,11 @@
 
 .disponibilidad-body {
     padding: 0 !important;
+}
+
+@media (max-width: 480px) {
+    .disponibilidad-grupo .accordion-button {
+        font-size: 0.95rem;
+        padding: 10px 16px;
+    }
 }

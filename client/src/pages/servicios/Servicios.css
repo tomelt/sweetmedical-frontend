@@ -1,10 +1,32 @@
-.servicios-container {
+s.servicios-container {
     min-height: 100vh;
     width: 100%;
-    padding: 32px 16px;
-
+    padding: 32px 40px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 20px;
+}
+
+.servicios-button {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.servicios-edit-icon {
+    color: #111827;
+}
+
+@media (max-width: 768px) {
+    .servicios-container {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .servicios-container {
+        padding: 12px 8px;
+        gap: 8px;
+    }
 }

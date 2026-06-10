@@ -16,7 +16,7 @@
     font-size: 1.2rem;
     font-weight: 700;
     font-family: "Poppins", sans-serif;
-    background-color: #b71c1c;          
+    background-color:  #111827;          
 }
 
 .practica-info {
@@ -29,4 +29,18 @@
 
 .practica-info .MuiListItem-root {
     padding: 2px 0;
+}
+
+@media (max-width: 768px) {
+    .servicios-container {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .servicios-container {
+        padding: 12px 8px;
+        gap: 8px;
+    }
 }

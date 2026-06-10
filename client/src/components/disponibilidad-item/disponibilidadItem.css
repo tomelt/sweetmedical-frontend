@@ -38,7 +38,7 @@
 .disponibilidad-dia {
     font-size: 1rem;
     font-weight: 700;
-    color: #b71c1c;
+    color: #dc2626;
 }
 
 .disponibilidad-horario {
@@ -63,4 +63,29 @@
     border-radius: 20px;
     font-size: 0.75rem;
     text-transform: none;
+}
+
+.icon-edit {
+    color: #3c4e76;
+}
+
+.icon-delete {
+    color: #d84f4f;
+}
+
+@media (max-width: 480px) {
+    .disponibilidad-content {
+        flex-direction: row;         
+        align-items: center;
+    }
+
+    .disponibilidad-info p {
+        font-size: 0.8rem;          
+    }
+
+    .disponibilidad-buttons button {
+        min-width: 70px;
+        font-size: 0.7rem;
+        padding: 2px 8px;
+    }
 }
