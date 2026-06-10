@@ -18,7 +18,7 @@ export function ProveedorCarrito({ children }) {
     };
 
     const estaEnCarrito = (turno) => {
-        const id = turno.medico.id + turno.fechaYHora;
+        const id = `${turno.medico.id}-${turno.practica.id}-${turno.sede.id}-${turno.fechaYHora}`;
         return items.some(t => t._cartId === id);
     };
 

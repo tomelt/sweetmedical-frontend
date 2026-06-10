@@ -7,7 +7,7 @@ import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, Check, Shoppin
 import styles from './BuscadorTurnos.module.css';
 
 export default function BuscadorTurnos() {
-    const { usuario } = useAutenticacion();
+    //const { usuario } = useAutenticacion(); lo voy a necesitar despues para el tema de los planes
     const { agregar, quitar, estaEnCarrito } = useCarrito();
 
     const [medicos] = useState(MOCK_MEDICOS);
