@@ -17,13 +17,13 @@
 
 .modificar-form {
     display: grid;
-    grid-template-columns: 140px 1fr;  /* columna label fija, columna input flexible */
+    grid-template-columns: 140px 1fr; 
     align-items: center;
     gap: 12px;
 }
 
 .modificar-buttons {
-    grid-column: 1 / -1;   /* los botones ocupan las 2 columnas */
+    grid-column: 1 / -1;  
     display: flex;
     justify-content: flex-end;
     gap: 10px;
