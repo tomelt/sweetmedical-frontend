@@ -25,8 +25,7 @@ const Dashboard = () => {
   const tarjetas = esMedico ? TARJETAS_MEDICO : TARJETAS_PACIENTE;
 
   return (
-    <article className="dashboard-pagina">
-
+    <main className="dashboard-pagina">
       <header className="dashboard-encabezado">
         <h1 className="dashboard-saludo">
           {obtenerSaludo()}, {obtenerPrimerNombre(usuario)}
@@ -49,13 +48,10 @@ const Dashboard = () => {
             >
               <figure
                 className="dashboard-tarjeta-icono"
-                style={{
-                  background: `${tarjeta.color}12`,
-                  color: tarjeta.color,
-                }}
+                style={{ background: `${tarjeta.color}12`, color: tarjeta.color }}
                 aria-hidden="true"
               >
-                <Icono size={24} />
+                <Icono size={24} aria-hidden="true" />
               </figure>
               <h3 className="dashboard-tarjeta-titulo">{tarjeta.titulo}</h3>
               <p className="dashboard-tarjeta-descripcion">{tarjeta.descripcion}</p>
@@ -64,8 +60,7 @@ const Dashboard = () => {
           );
         })}
       </nav>
-
-    </article>
+    </main>
   );
 };
 

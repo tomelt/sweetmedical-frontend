@@ -7,25 +7,40 @@ import './Notificaciones.css';
 
 const Notificaciones = () => {
   const { notificaciones, noLeidas, marcarComoLeida, marcarTodasComoLeidas } = useNotificaciones();
-  
+
   return (
-    <article className="notificaciones-pagina">
+    <main className="notificaciones-pagina">
       <header className="notificaciones-encabezado">
         <section className="notificaciones-titulo-grupo">
           <h1 className="notificaciones-titulo">Notificaciones</h1>
-          {noLeidas > 0 && <span className="notificaciones-contador">{noLeidas}</span>}
+          {noLeidas > 0 && (
+            <span
+              className="notificaciones-contador"
+              aria-label={`${noLeidas} notificaciones sin leer`}
+            >
+              {noLeidas}
+            </span>
+          )}
         </section>
         {noLeidas > 0 && (
-          <button className="notificaciones-boton-leer" onClick={marcarTodasComoLeidas}>
+          <button
+            className="notificaciones-boton-leer"
+            onClick={marcarTodasComoLeidas}
+            aria-label="Marcar todas las notificaciones como leídas"
+          >
             Marcar todas como leídas
           </button>
         )}
       </header>
 
       {notificaciones.length === 0 ? (
-        <EstadoVacio icono={Bell} titulo="Sin notificaciones" descripcion="No tenés notificaciones por el momento." />
+        <EstadoVacio
+          icono={Bell}
+          titulo="Sin notificaciones"
+          descripcion="No tenés notificaciones por el momento."
+        />
       ) : (
-        <section className="notificaciones-lista">
+        <div className="notificaciones-lista" aria-live="polite">
           <ul className="notificaciones-items">
             {notificaciones.map((notificacion) => (
               <li
@@ -34,28 +49,43 @@ const Notificaciones = () => {
                 onClick={() => marcarComoLeida(notificacion.id)}
                 role="button"
                 tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    marcarComoLeida(notificacion.id);
+                  }
+                }}
                 aria-label={`${notificacion.leida ? 'Leída' : 'No leída'}: ${notificacion.mensaje}`}
               >
                 <figure className="notificaciones-item-icono" aria-hidden="true">
-                  <Mail size={20} />
+                  <Mail size={20} aria-hidden="true" />
                 </figure>
                 <section className="notificaciones-item-contenido">
                   <header className="notificaciones-item-cabecera">
                     <h3 className="notificaciones-item-remitente">{notificacion.remitente}</h3>
-                    <time className="notificaciones-item-fecha">{formatearFecha(notificacion.fechaHoraCreacion)}</time>
+                    <time
+                      className="notificaciones-item-fecha"
+                      dateTime={notificacion.fechaHoraCreacion}
+                    >
+                      {formatearFecha(notificacion.fechaHoraCreacion)}
+                    </time>
                   </header>
                   <p className="notificaciones-item-mensaje">{notificacion.mensaje}</p>
                   {notificacion.fechaHoraLeida && (
-                    <p className="notificaciones-item-leida">Leída el {formatearFecha(notificacion.fechaHoraLeida)}</p>
+                    <p className="notificaciones-item-leida">
+                      Leída el {formatearFecha(notificacion.fechaHoraLeida)}
+                    </p>
                   )}
                 </section>
-                {!notificacion.leida && <span className="notificaciones-punto-nuevo" aria-label="No leída" />}
+                {!notificacion.leida && (
+                  <span className="notificaciones-punto-nuevo" aria-hidden="true" />
+                )}
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       )}
-    </article>
+    </main>
   );
 };
 

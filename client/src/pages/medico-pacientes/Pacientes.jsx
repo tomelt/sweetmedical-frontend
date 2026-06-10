@@ -13,31 +13,53 @@ const CLASES_ESTADO = {
   CANCELADO: 'pacientes-estado-cancelado',
 };
 
+const ETIQUETAS_ESTADO = {
+  REALIZADO: 'Realizado',
+  CONFIRMADO: 'Confirmado',
+  RESERVADO: 'Reservado',
+  CANCELADO: 'Cancelado',
+};
+
 const Pacientes = () => {
   const { busqueda, buscar, resultados, seleccionado, historial, cargando, seleccionarPaciente } = useBusquedaPacientes();
 
   return (
-    <article className="pacientes-pagina">
+    <main className="pacientes-pagina">
       <header className="pacientes-encabezado">
         <h1 className="pacientes-titulo">Historial de Pacientes</h1>
         <p className="pacientes-subtitulo">Consultá el historial de turnos de tus pacientes</p>
       </header>
 
       <Tarjeta>
-        <CampoBusqueda id="buscar-paciente" etiqueta="Buscar paciente por nombre o DNI" placeholder="Ej: María García o 30.123.456" valor={busqueda} alCambiar={buscar} />
+        <CampoBusqueda
+          id="buscar-paciente"
+          etiqueta="Buscar paciente por nombre o DNI"
+          placeholder="Ej: María García o 30.123.456"
+          valor={busqueda}
+          alCambiar={buscar}
+        />
         {busqueda.length > 0 && (
-          <ul className="pacientes-resultados">
+          <ul className="pacientes-resultados" aria-label="Resultados de búsqueda">
             {resultados.length === 0 ? (
-              <li className="pacientes-sin-resultados">No se encontraron pacientes con ese criterio.</li>
+              <li className="pacientes-sin-resultados">
+                No se encontraron pacientes con ese criterio.
+              </li>
             ) : (
               resultados.map((paciente) => (
                 <li key={paciente.id}>
-                  <button className={`pacientes-resultado-item ${seleccionado?.id === paciente.id ? 'pacientes-resultado-activo' : ''}`} onClick={() => seleccionarPaciente(paciente)} aria-label={`Ver historial de ${paciente.nombre} ${paciente.apellido}`}>
-                    <figure className="pacientes-resultado-avatar" aria-hidden="true"><User size={18} /></figure>
-                    <section className="pacientes-resultado-info">
+                  <button
+                    className={`pacientes-resultado-item ${seleccionado?.id === paciente.id ? 'pacientes-resultado-activo' : ''}`}
+                    onClick={() => seleccionarPaciente(paciente)}
+                    aria-label={`Ver historial de ${paciente.nombre} ${paciente.apellido}, DNI ${paciente.dni}`}
+                    aria-pressed={seleccionado?.id === paciente.id}
+                  >
+                    <figure className="pacientes-resultado-avatar" aria-hidden="true">
+                      <User size={18} aria-hidden="true" />
+                    </figure>
+                    <div className="pacientes-resultado-info">
                       <p className="pacientes-resultado-nombre">{paciente.nombre} {paciente.apellido}</p>
                       <p className="pacientes-resultado-detalle">DNI: {paciente.dni} · {paciente.obraSocial} - {paciente.plan}</p>
-                    </section>
+                    </div>
                   </button>
                 </li>
               ))
@@ -46,30 +68,59 @@ const Pacientes = () => {
         )}
       </Tarjeta>
 
-      {cargando && <p>Cargando historial...</p>}
+      {cargando && (
+        <p aria-live="polite" aria-busy="true">Cargando historial...</p>
+      )}
 
       {seleccionado && !cargando && (
-        <section className="pacientes-historial">
+        <section
+          className="pacientes-historial"
+          aria-label={`Historial de ${seleccionado.nombre} ${seleccionado.apellido}`}
+        >
           <header className="pacientes-historial-encabezado">
             <FileText size={16} aria-hidden="true" />
-            <h3 className="pacientes-historial-titulo">Historial de {seleccionado.nombre} {seleccionado.apellido}</h3>
+            <h3 className="pacientes-historial-titulo">
+              Historial de {seleccionado.nombre} {seleccionado.apellido}
+            </h3>
           </header>
           {historial.length === 0 ? (
-            <EstadoVacio icono={Calendar} titulo="Sin historial" descripcion="Este paciente no tiene turnos registrados." />
+            <EstadoVacio
+              icono={Calendar}
+              titulo="Sin historial"
+              descripcion="Este paciente no tiene turnos registrados."
+            />
           ) : (
             <ul className="pacientes-turnos">
               {historial.map((turno) => (
                 <li key={turno.id} className="pacientes-turno">
-                  <aside className="pacientes-turno-fecha">
-                    <span className="pacientes-turno-dato"><Calendar size={12} aria-hidden="true" />{new Date(turno.fechaHora).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
-                    <span className="pacientes-turno-dato"><Clock size={12} aria-hidden="true" />{new Date(turno.fechaHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}</span>
-                  </aside>
-                  <section className="pacientes-turno-info">
+                  <div className="pacientes-turno-fecha">
+                    <span className="pacientes-turno-dato">
+                      <Calendar size={12} aria-hidden="true" />
+                      <time dateTime={turno.fechaHora}>
+                        {new Date(turno.fechaHora).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                      </time>
+                    </span>
+                    <span className="pacientes-turno-dato">
+                      <Clock size={12} aria-hidden="true" />
+                      <time dateTime={turno.fechaHora}>
+                        {new Date(turno.fechaHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}
+                      </time>
+                    </span>
+                  </div>
+                  <div className="pacientes-turno-info">
                     <p className="pacientes-turno-especialidad">{turno.especialidad}</p>
-                    <p className="pacientes-turno-sede"><MapPin size={12} aria-hidden="true" />{turno.sede}</p>
+                    <p className="pacientes-turno-sede">
+                      <MapPin size={12} aria-hidden="true" />
+                      {turno.sede}
+                    </p>
                     {turno.notas && <p className="pacientes-turno-notas">{turno.notas}</p>}
-                  </section>
-                  <span className={`pacientes-estado ${CLASES_ESTADO[turno.estado] || ''}`}>{turno.estado}</span>
+                  </div>
+                  <span
+                    className={`pacientes-estado ${CLASES_ESTADO[turno.estado] || ''}`}
+                    aria-label={`Estado: ${ETIQUETAS_ESTADO[turno.estado] || turno.estado}`}
+                  >
+                    {ETIQUETAS_ESTADO[turno.estado] || turno.estado}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -78,9 +129,13 @@ const Pacientes = () => {
       )}
 
       {!seleccionado && busqueda.length === 0 && (
-        <EstadoVacio icono={Search} titulo="Buscá un paciente" descripcion="Escribí el nombre o DNI de un paciente para consultar su historial de turnos." />
+        <EstadoVacio
+          icono={Search}
+          titulo="Buscá un paciente"
+          descripcion="Escribí el nombre o DNI de un paciente para consultar su historial de turnos."
+        />
       )}
-    </article>
+    </main>
   );
 };
 

@@ -46,8 +46,8 @@ const Login = () => {
 
       <section className="login-panel-izquierdo">
         <header className="login-marca">
-          <figure className="login-logo" aria-label="Logo Sweet Medical">
-            <svg width="48" height="48" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <figure className="login-logo" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
               <rect width="32" height="32" rx="8" fill="#dc2626" />
               <path
                 d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6zm0 2c4.418 0 8 3.582 8 8s-3.582 8-8 8-8-3.582-8-8 3.582-8 8-8z"
@@ -68,7 +68,12 @@ const Login = () => {
       </section>
 
       <section className="login-panel-derecho">
-        <form className="login-formulario" onSubmit={manejarEnvio}>
+        <form
+          className="login-formulario"
+          onSubmit={manejarEnvio}
+          aria-label="Formulario de inicio de sesión"
+          noValidate
+        >
           <header className="login-formulario-encabezado">
             <h2 className="login-formulario-titulo">Iniciar Sesión</h2>
             <p className="login-formulario-subtitulo">
@@ -87,6 +92,9 @@ const Login = () => {
               onChange={(e) => setNombreUsuario(e.target.value)}
               autoComplete="username"
               autoFocus
+              aria-required="true"
+              aria-describedby={error ? 'login-error' : undefined}
+              aria-invalid={!!error}
             />
           </fieldset>
 
@@ -100,15 +108,23 @@ const Login = () => {
               value={contrasena}
               onChange={(e) => setContrasena(e.target.value)}
               autoComplete="current-password"
+              aria-required="true"
+              aria-describedby={error ? 'login-error' : undefined}
+              aria-invalid={!!error}
             />
           </fieldset>
 
-          {error && <p className="login-error" role="alert">{error}</p>}
+          {error && (
+            <p id="login-error" className="login-error" role="alert" aria-live="assertive">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
             className="login-boton-enviar"
             disabled={cargando}
+            aria-busy={cargando}
           >
             {cargando ? 'Ingresando...' : 'Ingresar'}
           </button>
