@@ -6,6 +6,7 @@ import Perfil from './pages/perfil/Perfil';
 import Notificaciones from './pages/notificaciones/Notificaciones';
 import Pacientes from './pages/medico-pacientes/Pacientes';
 import Disposicion from './components/disposicion/Disposicion';
+import BuscarTurnos from './pages/buscador-turnos/BuscadorTurnos';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -32,6 +33,7 @@ function App() {
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/notificaciones" element={<Notificaciones />} />
         <Route path="/medico/pacientes" element={<Pacientes />} />
+        <Route path="/turnos" element={<BuscarTurnos />} />
       </Route>
     </Routes>
   );
