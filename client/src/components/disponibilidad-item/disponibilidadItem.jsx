@@ -11,18 +11,18 @@ const DisponibilidadItem = ({ disponibilidad }) => {
   const navigate = useNavigate();
 
   return (
-    <Card className='disponibilidad-card'>
+    <Card className='disponibilidad-card' role="article" aria-label="información de la disponibilidad">
       <CardContent className='disponibilidad-content'>
-        <div className='disponibilidad-info'>
+        <div className='disponibilidad-info' role="group" aria-label="datos de disponibilidad">
           <p> {disponibilidad.diaSemana}</p>
           <p> {disponibilidad.horaDesde} - {disponibilidad.horaHasta} </p>
           <p> {disponibilidad.sede.nombre}, {disponibilidad.sede.direccion} </p>
         </div>
-        <div className='disponibilidad-buttons'>
-          <IconButton onClick={() => navigate(`/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}>
+        <div className='disponibilidad-buttons' role="group" aria-label="acciones">
+          <IconButton aria-label="modificar disponibilidad" onClick={() => navigate(`/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}>
             <EditIcon className='icon-edit' />
           </IconButton>
-          <IconButton onClick={() => navigate(`/disponibilidad/eliminar/${disponibilidad.id}`)}>
+          <IconButton  aria-label="eliminar disponibilidad" onClick={() => navigate(`/servicios/modificar`)}>
             <DeleteIcon className='icon-delete'/>
           </IconButton>
         </div>

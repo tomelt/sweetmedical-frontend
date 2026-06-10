@@ -12,6 +12,32 @@
     width: 100%;
 }
 
+.fab-agregar {
+    position: fixed !important;
+    bottom: 32px !important;
+    right: 32px !important;
+    background-color: #111827 !important;
+    color: #ffffff !important;
+}
+
+.fab-agregar:hover {
+    background-color: #8e0000 !important;
+}
+
+@media (max-width: 768px) {
+    .fab-agregar {
+        bottom: 24px !important;
+        right: 24px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .fab-agregar {
+        bottom: 16px !important;
+        right: 16px !important;
+    }
+}
+
 @media (max-width: 768px) {
     .disponibilidades {
         padding: 20px;
