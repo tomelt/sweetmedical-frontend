@@ -180,7 +180,7 @@ export default function BuscadorTurnos() {
                 <p className={styles.resultCount}>Cargando...</p>
             ) : turnos.length > 0 ? (
                 <div className={styles.resultsGrid}>
-                    {turnos.map((turno, i) => {
+                    {turnos.map((turno) => {
                         const enCarrito = estaEnCarrito(turno);
                         const cartId = `${turno.medico.id}-${turno.practica.id}-${turno.sede.id}-${turno.fechaYHora}`;
                         return (
