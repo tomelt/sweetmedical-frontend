@@ -6,7 +6,7 @@ import { obtenerSaludo, obtenerPrimerNombre } from '../../utils';
 import './Dashboard.css';
 
 const TARJETAS_PACIENTE = [
-  { ruta: '/buscar-turnos', icono: Search, titulo: 'Buscar Turnos', descripcion: 'Encontrá profesionales y reservá turnos según tu cobertura', color: '#dc2626' },
+  { ruta: '/turnos', icono: Search, titulo: 'Buscar Turnos', descripcion: 'Encontrá profesionales y reservá turnos según tu cobertura', color: '#dc2626' },
   { ruta: '/mis-turnos', icono: Calendar, titulo: 'Mis Turnos', descripcion: 'Consultá tu historial y turnos próximos', color: '#2563eb' },
   { ruta: '/reservas', icono: ClipboardList, titulo: 'Mis Reservas', descripcion: 'Revisá los turnos que tenés pendientes de confirmar', color: '#059669' },
   { ruta: '/notificaciones', icono: Bell, titulo: 'Notificaciones', descripcion: 'Revisá tus notificaciones pendientes', color: '#d97706' },
