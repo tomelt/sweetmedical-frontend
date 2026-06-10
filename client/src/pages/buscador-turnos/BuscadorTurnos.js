@@ -182,7 +182,7 @@ export default function BuscadorTurnos() {
                 <div className={styles.resultsGrid}>
                     {turnos.map((turno, i) => {
                         const enCarrito = estaEnCarrito(turno);
-                        const cartId = turno.medico.id + turno.fechaYHora;
+                        const cartId = `${turno.medico.id}-${turno.practica.id}-${turno.sede.id}-${turno.fechaYHora}`;
                         return (
                             <div key={cartId} className={styles.turnoCard}>
                                 <p className={styles.turnoMedico}>{turno.medico.nombre}</p>
