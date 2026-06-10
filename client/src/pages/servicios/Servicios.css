@@ -11,6 +11,7 @@ s.servicios-container {
     width: 100%;
     display: flex;
     justify-content: flex-end;
+    gap: 4px;
 }
 
 .servicios-edit-icon {
@@ -28,5 +29,26 @@ s.servicios-container {
     .servicios-container {
         padding: 12px 8px;
         gap: 8px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .servicios-button {
+        gap: 2px;
+    }
+
+    .servicios-edit-icon {
+        font-size: 1.2rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .servicios-button {
+        gap: 0;
+    }
+
+    .servicios-edit-icon {
+        font-size: 1rem !important;
     }
 }

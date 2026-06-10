@@ -12,10 +12,10 @@ const ServiciosItem = ({especialidad,  practicas}) => {
   const navigate = useNavigate();
 
   return (
-    <Card className='servicios-card'>
+    <Card className='servicios-card'  role="region" aria-label="especialidad">
       <h2 className='especialidad-info'>{especialidad.nombre}</h2>
 
-      <CardContent className='servicios-content'>
+      <CardContent className='servicios-content' aria-label="prácticas de la especialidad">
             <Accordion alwaysOpen>
               {practicas.map((p, index) => (
                 <PracticaItem key={p.id} practica={p} eventKey={String(index)} />
