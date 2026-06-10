@@ -55,65 +55,65 @@ export default function Carrito() {
         const exitosos = reservados.filter(r => r.success).length;
         const fallidos = reservados.filter(r => !r.success).length;
         return (
-            <div className={styles.page}>
-                <h1 className={styles.title}>Reserva Completada</h1>
-                <div className={styles.successCard}>
-                    <CheckCircle size={48} className={styles.successIcon} />
+            <main className={styles.page}>
+                <h1 className={styles.title}>Reserva completada</h1>
+                <div className={styles.successCard} role="status">
+                    <CheckCircle size={48} className={styles.successIcon} aria-hidden="true" />
                     <h2>¡Tus turnos fueron procesados!</h2>
                     <p>{exitosos} turno{exitosos !== 1 ? 's' : ''} reservado{exitosos !== 1 ? 's' : ''} exitosamente.</p>
                     {fallidos > 0 && (
-                        <p className={styles.errorText}>
+                        <p className={styles.errorText} role="alert">
                             {fallidos} turno{fallidos !== 1 ? 's' : ''} no pudieron reservarse. Intentá nuevamente.
                         </p>
                     )}
                     <div className={styles.successActions}>
-                        <Link to="/mis-turnos" className="btn btn-primary">Ver Mis Turnos</Link>
-                        <Link to="/turnos" className="btn btn-secondary">Buscar Más Turnos</Link>
+                        <Link to="/mis-turnos" className={styles.btnPrimary}>Ver mis turnos</Link>
+                        <Link to="/turnos" className={styles.btnSecondary}>Buscar más turnos</Link>
                     </div>
                 </div>
-            </div>
+            </main>
         );
     }
 
     if (items.length === 0) {
         return (
-            <div className={styles.page}>
-                <h1 className={styles.title}>Preselección de Turnos</h1>
+            <main className={styles.page}>
+                <h1 className={styles.title}>Preselección de turnos</h1>
                 <div className={styles.emptyState}>
-                    <ShoppingCart size={48} strokeWidth={1.5} />
+                    <ShoppingCart size={48} strokeWidth={1.5} aria-hidden="true" />
                     <p className={styles.emptyTitle}>No tenés turnos preseleccionados</p>
                     <p className={styles.emptySubtitle}>
                         Buscá turnos disponibles y agregalos a tu preselección para reservarlos.
                     </p>
-                    <Link to="/turnos" className="btn btn-primary">
-                        <Search size={16} /> Buscar Turnos
+                    <Link to="/turnos" className={styles.btnPrimary}>
+                        <Search size={16} aria-hidden="true" /> Buscar turnos
                     </Link>
                 </div>
-            </div>
+            </main>
         );
     }
 
     return (
-        <div className={styles.page}>
+        <main className={styles.page}>
             <div className={styles.pageHeader}>
                 <div>
-                    <h1 className={styles.title}>Preselección de Turnos</h1>
+                    <h1 className={styles.title}>Preselección de turnos</h1>
                     <p className={styles.subtitle}>
                         {items.length} turno{items.length !== 1 ? 's' : ''} preseleccionado{items.length !== 1 ? 's' : ''}
                     </p>
                 </div>
-                <button className="btn btn-ghost btn-sm" onClick={vaciar}>
-                    <Trash2 size={14} /> Vaciar
+                <button className={styles.btnGhostSm} onClick={vaciar}>
+                    <Trash2 size={14} aria-hidden="true" /> Vaciar
                 </button>
             </div>
 
             <div className={styles.layout}>
-                <div className={styles.itemsList}>
+                <div className={styles.itemsList} aria-label="Turnos preseleccionados">
                     {items.map((turno) => (
-                        <div key={turno._cartId} className={styles.itemCard}>
+                        <article key={turno._cartId} className={styles.itemCard}>
                             <div className={styles.itemHeader}>
                                 <div className={styles.medicoInfo}>
-                                    <div className={styles.avatar}><User size={16} /></div>
+                                    <div className={styles.avatar} aria-hidden="true"><User size={16} /></div>
                                     <div>
                                         <p className={styles.medicoName}>{turno.medico?.nombre}</p>
                                         <p className={styles.servicio}>{turno.practica?.nombre}</p>
@@ -122,26 +122,26 @@ export default function Carrito() {
                                 <button
                                     className={styles.removeBtn}
                                     onClick={() => quitar(turno._cartId)}
-                                    aria-label="Eliminar de preselección"
+                                    aria-label={`Eliminar turno con ${turno.medico?.nombre} de la preselección`}
                                 >
-                                    <Trash2 size={16} />
+                                    <Trash2 size={16} aria-hidden="true" />
                                 </button>
                             </div>
                             <div className={styles.itemDetails}>
-                                <span><Calendar size={14} /> {formatDate(turno.fechaYHora)}</span>
-                                <span><Clock size={14} /> {formatTime(turno.fechaYHora)}</span>
-                                <span><MapPin size={14} /> {turno.sede?.nombre}</span>
+                                <span><Calendar size={14} aria-hidden="true" /> <time dateTime={turno.fechaYHora}>{formatDate(turno.fechaYHora)}</time></span>
+                                <span><Clock size={14} aria-hidden="true" /> <time dateTime={turno.fechaYHora}>{formatTime(turno.fechaYHora)}</time></span>
+                                <span><MapPin size={14} aria-hidden="true" /> {turno.sede?.nombre}</span>
                             </div>
                             <div className={styles.itemCosto}>
                                 {formatCurrency(turno.costo)}
                             </div>
-                        </div>
+                        </article>
                     ))}
                 </div>
 
                 <div className={styles.summary}>
                     <div className={styles.summaryCard}>
-                        <h3 className={styles.summaryTitle}>Resumen</h3>
+                        <h2 className={styles.summaryTitle}>Resumen</h2>
                         <div className={styles.summaryRow}>
                             <span>Turnos preseleccionados</span>
                             <span>{items.length}</span>
@@ -151,13 +151,13 @@ export default function Carrito() {
                             <span className={styles.totalValue}>{formatCurrency(total)}</span>
                         </div>
                         <button
-                            className="btn btn-primary btn-lg"
+                            className={styles.btnPrimaryLg}
                             onClick={() => setConfirmando(true)}
                         >
-                            Reservar Todos
+                            Reservar todos
                         </button>
-                        <Link to="/turnos" className="btn btn-secondary">
-                            Seguir Buscando
+                        <Link to="/turnos" className={styles.btnSecondary}>
+                            Seguir buscando
                         </Link>
                     </div>
                 </div>
@@ -165,22 +165,22 @@ export default function Carrito() {
 
             {confirmando && (
                 <div className={styles.modalOverlay}>
-                    <div className={styles.modal}>
-                        <h3 className={styles.modalTitle}>Confirmar Reserva</h3>
-                        <p className={styles.modalText}>
+                    <div className={styles.modal} role="alertdialog" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
+                        <h2 id="modal-titulo" className={styles.modalTitle}>Confirmar reserva</h2>
+                        <p id="modal-texto" className={styles.modalText}>
                             ¿Estás seguro de reservar {items.length} turno{items.length !== 1 ? 's' : ''} por un total estimado de {formatCurrency(total)}?
                         </p>
                         <div className={styles.modalActions}>
-                            <button className="btn btn-ghost" onClick={() => setConfirmando(false)} disabled={reservando}>
+                            <button className={styles.btnGhost} onClick={() => setConfirmando(false)} disabled={reservando}>
                                 Cancelar
                             </button>
-                            <button className="btn btn-primary" onClick={handleReservarTodos} disabled={reservando}>
+                            <button className={styles.btnPrimary} onClick={handleReservarTodos} disabled={reservando} aria-busy={reservando}>
                                 {reservando ? 'Reservando...' : 'Confirmar'}
                             </button>
                         </div>
                     </div>
                 </div>
             )}
-        </div>
+        </main>
     );
 }

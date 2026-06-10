@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import { useCarrito } from '../../context/ContextoCarrito';
 import turnosService from '../../services/turnoService.js';
 import { MOCK_TURNOS, MOCK_MEDICOS, MOCK_PRACTICAS, MOCK_SEDES } from '../../mockdata/turnos.mock';
@@ -7,7 +6,6 @@ import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, Check, Shoppin
 import styles from './BuscadorTurnos.module.css';
 
 export default function BuscadorTurnos() {
-    //const { usuario } = useAutenticacion(); lo voy a necesitar despues para el tema de los planes
     const { agregar, quitar, estaEnCarrito } = useCarrito();
 
     const [medicos] = useState(MOCK_MEDICOS);
@@ -15,11 +13,7 @@ export default function BuscadorTurnos() {
     const [sedes] = useState(MOCK_SEDES);
 
     const [fechaSeleccionada, setFechaSeleccionada] = useState(new Date());
-    const [filtros, setFiltros] = useState({
-        medicoId: '',
-        practicaId: '',
-        sedeId: '',
-    });
+    const [filtros, setFiltros] = useState({ medicoId: '', practicaId: '', sedeId: '' });
     const [sortBy, setSortBy] = useState('fecha');
     const [sortOrder, setSortOrder] = useState('asc');
     const [turnos, setTurnos] = useState([]);
@@ -42,18 +36,12 @@ export default function BuscadorTurnos() {
 
     const buscar = useCallback(() => {
         setLoading(true);
-
         const fechaDesde = fechaSeleccionada.toISOString().split('T')[0];
-        const fechaHasta = fechaDesde; // mismo día
+        const fechaHasta = fechaDesde;
 
-        turnosService.getTurnosDisponibles({
-            ...filtros,
-            fechaDesde,
-            fechaHasta,
-        })
+        turnosService.getTurnosDisponibles({ ...filtros, fechaDesde, fechaHasta })
             .then(data => setTurnos(filtrarYOrdenar(data)))
             .catch(() => {
-                // fallback al mock
                 const base = MOCK_TURNOS.filter(t => {
                     const f = new Date(t.fechaYHora);
                     return (
@@ -96,57 +84,77 @@ export default function BuscadorTurnos() {
     const hayFiltrosActivos = Object.values(filtros).some(v => v !== '');
 
     return (
-        <div className={styles.page}>
+        <main className={styles.page}>
             <h1 className={styles.title}>Buscar Turnos</h1>
             <p className={styles.subtitle}>Encontrá turnos disponibles según tu cobertura</p>
 
             <div className={styles.filtersSection}>
                 <button
-                    className={`btn btn-ghost ${styles.filtersToggle}`}
+                    className={styles.filtrosToggle}
                     onClick={() => setFiltersOpen(!filtersOpen)}
+                    aria-expanded={filtersOpen}
+                    aria-controls="filtros-form"
                 >
-                    <SlidersHorizontal size={16} />
+                    <SlidersHorizontal size={16} aria-hidden="true" />
                     Filtros
                     {hayFiltrosActivos && (
-                        <span className={styles.filterBadge}>
+                        <span
+                            className={styles.filterBadge}
+                            aria-label={`${Object.values(filtros).filter(Boolean).length} filtros activos`}
+                        >
                             {Object.values(filtros).filter(Boolean).length}
                         </span>
                     )}
                 </button>
 
                 {filtersOpen && (
-                    <form className={styles.filtersGrid} onSubmit={handleSearch}>
-                        <div className="input-group">
-                            <label>Profesional</label>
-                            <select className="input-field" value={filtros.medicoId} onChange={e => handleFilterChange('medicoId', e.target.value)}>
+                    <form id="filtros-form" className={styles.filtersGrid} onSubmit={handleSearch}>
+                        <div className={styles.inputGroup}>
+                            <label htmlFor="filtro-medico">Profesional</label>
+                            <select
+                                id="filtro-medico"
+                                className={styles.inputField}
+                                value={filtros.medicoId}
+                                onChange={e => handleFilterChange('medicoId', e.target.value)}
+                            >
                                 <option value="">Todos los profesionales</option>
                                 {medicos.map(m => <option key={m.id} value={m.id}>{m.nombre}</option>)}
                             </select>
                         </div>
 
-                        <div className="input-group">
-                            <label>Práctica</label>
-                            <select className="input-field" value={filtros.practicaId} onChange={e => handleFilterChange('practicaId', e.target.value)}>
+                        <div className={styles.inputGroup}>
+                            <label htmlFor="filtro-practica">Práctica</label>
+                            <select
+                                id="filtro-practica"
+                                className={styles.inputField}
+                                value={filtros.practicaId}
+                                onChange={e => handleFilterChange('practicaId', e.target.value)}
+                            >
                                 <option value="">Todas las prácticas</option>
                                 {practicas.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
                             </select>
                         </div>
 
-                        <div className="input-group">
-                            <label>Sede</label>
-                            <select className="input-field" value={filtros.sedeId} onChange={e => handleFilterChange('sedeId', e.target.value)}>
+                        <div className={styles.inputGroup}>
+                            <label htmlFor="filtro-sede">Sede</label>
+                            <select
+                                id="filtro-sede"
+                                className={styles.inputField}
+                                value={filtros.sedeId}
+                                onChange={e => handleFilterChange('sedeId', e.target.value)}
+                            >
                                 <option value="">Todas las sedes</option>
                                 {sedes.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
                             </select>
                         </div>
 
                         <div className={styles.filterActions}>
-                            <button type="submit" className="btn btn-primary">
-                                <Search size={16} /> Buscar
+                            <button type="submit" className={styles.btnPrimary}>
+                                <Search size={16} aria-hidden="true" /> Buscar
                             </button>
                             {hayFiltrosActivos && (
-                                <button type="button" className="btn btn-ghost" onClick={handleClearFilters}>
-                                    <X size={16} /> Limpiar
+                                <button type="button" className={styles.btnGhost} onClick={handleClearFilters}>
+                                    <X size={16} aria-hidden="true" /> Limpiar
                                 </button>
                             )}
                         </div>
@@ -155,62 +163,91 @@ export default function BuscadorTurnos() {
             </div>
 
             <div className={styles.dayNav}>
-                <button className="btn btn-secondary btn-sm" onClick={irADiaAnterior}>
-                    <ChevronLeft size={16} /> Anterior
+                <button className={styles.btnSecondary} onClick={irADiaAnterior}>
+                    <ChevronLeft size={16} aria-hidden="true" /> Anterior
                 </button>
-                <span className={styles.dayLabel}>{formatearFecha(fechaSeleccionada)}</span>
-                <button className="btn btn-secondary btn-sm" onClick={irADiaSiguiente}>
-                    Siguiente <ChevronRight size={16} />
+                <span className={styles.dayLabel} aria-live="polite">
+                    {formatearFecha(fechaSeleccionada)}
+                </span>
+                <button className={styles.btnSecondary} onClick={irADiaSiguiente}>
+                    Siguiente <ChevronRight size={16} aria-hidden="true" />
                 </button>
             </div>
 
             <div className={styles.sortBar}>
                 <div className={styles.sortButtons}>
                     <span className={styles.sortLabel}>Ordenar por:</span>
-                    <button className={`btn btn-sm ${sortBy === 'fecha' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => handleSort('fecha')}>
+                    <button
+                        className={sortBy === 'fecha' ? styles.btnSortActivo : styles.btnSort}
+                        onClick={() => handleSort('fecha')}
+                        aria-pressed={sortBy === 'fecha'}
+                    >
                         Fecha {sortBy === 'fecha' && (sortOrder === 'asc' ? '↑' : '↓')}
                     </button>
-                    <button className={`btn btn-sm ${sortBy === 'costo' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => handleSort('costo')}>
+                    <button
+                        className={sortBy === 'costo' ? styles.btnSortActivo : styles.btnSort}
+                        onClick={() => handleSort('costo')}
+                        aria-pressed={sortBy === 'costo'}
+                    >
                         Costo {sortBy === 'costo' && (sortOrder === 'asc' ? '↑' : '↓')}
                     </button>
                 </div>
             </div>
 
             {loading ? (
-                <p className={styles.resultCount}>Cargando...</p>
+                <div className={styles.loadingGrid} aria-busy="true" aria-label="Cargando turnos">
+                    {[...Array(6)].map((_, i) => (
+                        <div key={i} className={styles.skeletonCard}>
+                            <div className={styles.skeletonLine} style={{ width: '60%' }} />
+                            <div className={styles.skeletonLine} style={{ width: '80%' }} />
+                            <div className={styles.skeletonLine} style={{ width: '50%' }} />
+                            <div className={styles.skeletonLine} style={{ width: '40%' }} />
+                            <div className={styles.skeletonBtn} />
+                        </div>
+                    ))}
+                </div>
             ) : turnos.length > 0 ? (
                 <div className={styles.resultsGrid}>
                     {turnos.map((turno) => {
                         const enCarrito = estaEnCarrito(turno);
                         const cartId = `${turno.medico.id}-${turno.practica.id}-${turno.sede.id}-${turno.fechaYHora}`;
                         return (
-                            <div key={cartId} className={styles.turnoCard}>
+                            <article key={cartId} className={styles.turnoCard}>
                                 <p className={styles.turnoMedico}>{turno.medico.nombre}</p>
                                 <p className={styles.turnoDetalle}>{turno.practica.nombre} — {turno.practica.duracionMins} min</p>
                                 <p className={styles.turnoDetalle}>{turno.sede.nombre}</p>
                                 <p className={styles.turnoDetalle}>
-                                    {new Date(turno.fechaYHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} hs
+                                    <time dateTime={turno.fechaYHora}>
+                                        {new Date(turno.fechaYHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} hs
+                                    </time>
                                 </p>
                                 <p className={styles.turnoCosto}>
                                     {turno.costo === 0 ? 'Sin cargo' : `$${turno.costo}`}
                                 </p>
                                 <button
-                                    className={`btn btn-sm ${enCarrito ? 'btn-success' : 'btn-primary'}`}
-                                    style={{ marginTop: 'var(--space-3)', width: '100%' }}
+                                    className={enCarrito ? styles.btnSuccess : styles.btnPrimary}
+                                    style={{ marginTop: '0.75rem', width: '100%' }}
                                     onClick={() => enCarrito ? quitar(cartId) : agregar({ ...turno, _cartId: cartId })}
+                                    aria-label={enCarrito
+                                        ? `Quitar turno con ${turno.medico.nombre} de la preselección`
+                                        : `Preseleccionar turno con ${turno.medico.nombre}`
+                                    }
                                 >
-                                    {enCarrito ? <><Check size={14} /> Preseleccionado</> : <><ShoppingCart size={14} /> Preseleccionar</>}
+                                    {enCarrito
+                                        ? <><Check size={14} aria-hidden="true" /> Preseleccionado</>
+                                        : <><ShoppingCart size={14} aria-hidden="true" /> Preseleccionar</>
+                                    }
                                 </button>
-                            </div>
+                            </article>
                         );
                     })}
                 </div>
             ) : (
                 <div className={styles.emptyState}>
-                    <Search size={40} strokeWidth={1.5} />
+                    <Search size={40} strokeWidth={1.5} aria-hidden="true" />
                     <p>No hay turnos disponibles para este día.<br />Probá con otro día o modificá los filtros.</p>
                 </div>
             )}
-        </div>
+        </main>
     );
 }
