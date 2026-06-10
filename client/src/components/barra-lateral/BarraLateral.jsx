@@ -12,7 +12,7 @@ import './BarraLateral.css';
 
 const ENLACES_PACIENTE = [
   { ruta: '/dashboard', etiqueta: 'Inicio', icono: Home },
-  { ruta: '/buscar-turnos', etiqueta: 'Buscar Turnos', icono: Search },
+  { ruta: '/turnos', etiqueta: 'Buscar Turnos', icono: Search },
   { ruta: '/mis-turnos', etiqueta: 'Mis Turnos', icono: Calendar },
   { ruta: '/reservas', etiqueta: 'Mis Reservas', icono: ClipboardList },
   { ruta: '/notificaciones', etiqueta: 'Notificaciones', icono: Bell },
