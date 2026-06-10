@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
-import turnosService from '../../services/turnosService';
+import turnosService from '../../services/turnoService.js';
 import { MOCK_TURNOS, MOCK_MEDICOS, MOCK_PRACTICAS, MOCK_SEDES } from '../../mockdata/turnos.mock';
 import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './BuscadorTurnos.module.css';
