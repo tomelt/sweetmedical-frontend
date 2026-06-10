@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useCarrito } from '../../context/ContextoCarrito';
 import turnosService from '../../services/turnoService';
 import { ShoppingCart, Trash2, Calendar, Clock, MapPin, User, Search, CheckCircle } from 'lucide-react';
