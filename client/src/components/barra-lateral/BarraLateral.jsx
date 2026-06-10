@@ -45,9 +45,11 @@ const BarraLateral = () => {
       <button
         className="barra-boton-mobile"
         onClick={() => setMenuAbierto(true)}
-        aria-label="Abrir menú"
+        aria-label="Abrir menú de navegación"
+        aria-expanded={menuAbierto}
+        aria-controls="barra-lateral-menu"
       >
-        <Menu size={24} />
+        <Menu size={24} aria-hidden="true" />
       </button>
 
       {menuAbierto && (
@@ -58,11 +60,14 @@ const BarraLateral = () => {
         />
       )}
 
-      <aside className={`barra-lateral ${menuAbierto ? 'barra-lateral-abierta' : ''}`}>
+      <aside
+        id="barra-lateral-menu"
+        className={`barra-lateral ${menuAbierto ? 'barra-lateral-abierta' : ''}`}
+      >
 
         <header className="barra-marca">
           <figure className="barra-logo" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
               <rect width="32" height="32" rx="8" fill="#dc2626" />
               <path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6zm0 2c4.418 0 8 3.582 8 8s-3.582 8-8 8-8-3.582-8-8 3.582-8 8-8z" fill="white" opacity="0.3"/>
               <circle cx="16" cy="16" r="2" fill="white"/>
@@ -72,9 +77,9 @@ const BarraLateral = () => {
           <button
             className="barra-boton-cerrar"
             onClick={() => setMenuAbierto(false)}
-            aria-label="Cerrar menú"
+            aria-label="Cerrar menú de navegación"
           >
-            <X size={20} />
+            <X size={20} aria-hidden="true" />
           </button>
         </header>
 
@@ -90,7 +95,7 @@ const BarraLateral = () => {
                 onClick={() => setMenuAbierto(false)}
                 aria-current={estaActivo ? 'page' : undefined}
               >
-                <Icono size={18} />
+                <Icono size={18} aria-hidden="true" />
                 <span>{enlace.etiqueta}</span>
               </Link>
             );
@@ -116,7 +121,7 @@ const BarraLateral = () => {
             onClick={manejarCerrarSesion}
             aria-label="Cerrar sesión"
           >
-            <LogOut size={18} />
+            <LogOut size={18} aria-hidden="true" />
           </button>
         </footer>
 

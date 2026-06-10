@@ -27,8 +27,7 @@ const Perfil = () => {
   const datos = esMedico ? datosMedico : datosPaciente;
 
   return (
-    <article className="perfil-pagina">
-
+    <main className="perfil-pagina">
       <header className="perfil-encabezado">
         <h1 className="perfil-titulo">Mi Perfil</h1>
         <p className="perfil-subtitulo">Tu información personal</p>
@@ -48,7 +47,7 @@ const Perfil = () => {
 
       <Tarjeta>
         <h3 className="perfil-datos-titulo">Información personal</h3>
-        <ul className="perfil-lista">
+        <ul className="perfil-lista" aria-label="Datos del perfil">
           {datos.map((dato) => {
             const Icono = dato.icono;
             return (
@@ -61,8 +60,7 @@ const Perfil = () => {
           })}
         </ul>
       </Tarjeta>
-
-    </article>
+    </main>
   );
 };
 
