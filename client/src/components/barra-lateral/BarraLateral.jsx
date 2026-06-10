@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import { obtenerPrimerNombre } from '../../utils';
+import { useCarrito } from '../../context/ContextoCarrito';
+import { ShoppingCart } from 'lucide-react';
 import './BarraLateral.css';
 
 const ENLACES_PACIENTE = [
@@ -15,6 +17,8 @@ const ENLACES_PACIENTE = [
   { ruta: '/reservas', etiqueta: 'Mis Reservas', icono: ClipboardList },
   { ruta: '/notificaciones', etiqueta: 'Notificaciones', icono: Bell },
   { ruta: '/perfil', etiqueta: 'Mi Perfil', icono: User },
+
+  { ruta: '/carrito', etiqueta: 'Preselección', icono: ShoppingCart }
 ];
 
 const ENLACES_MEDICO = [
@@ -24,7 +28,7 @@ const ENLACES_MEDICO = [
   { ruta: '/medico/servicios', etiqueta: 'Servicios', icono: Stethoscope },
   { ruta: '/medico/pacientes', etiqueta: 'Pacientes', icono: Users },
   { ruta: '/notificaciones', etiqueta: 'Notificaciones', icono: Bell },
-  { ruta: '/perfil', etiqueta: 'Mi Perfil', icono: User },
+  { ruta: '/perfil', etiqueta: 'Mi Perfil', icono: User }
 ];
 
 const BarraLateral = () => {
@@ -32,6 +36,7 @@ const BarraLateral = () => {
   const ubicacion = useLocation();
   const navegar = useNavigate();
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const { items } = useCarrito();
 
   const enlaces = esMedico ? ENLACES_MEDICO : ENLACES_PACIENTE;
 
@@ -82,17 +87,31 @@ const BarraLateral = () => {
           {enlaces.map((enlace) => {
             const Icono = enlace.icono;
             const estaActivo = ubicacion.pathname === enlace.ruta;
+            const esCarrito = enlace.ruta === '/carrito';
             return (
-              <Link
-                key={enlace.ruta}
-                to={enlace.ruta}
-                className={`barra-enlace ${estaActivo ? 'barra-enlace-activo' : ''}`}
-                onClick={() => setMenuAbierto(false)}
-                aria-current={estaActivo ? 'page' : undefined}
-              >
-                <Icono size={18} />
-                <span>{enlace.etiqueta}</span>
-              </Link>
+                <Link
+                    key={enlace.ruta}
+                    to={enlace.ruta}
+                    className={`barra-enlace ${estaActivo ? 'barra-enlace-activo' : ''}`}
+                    onClick={() => setMenuAbierto(false)}
+                    aria-current={estaActivo ? 'page' : undefined}
+                >
+                  <Icono size={18} />
+                  <span>{enlace.etiqueta}</span>
+                  {esCarrito && items.length > 0 && (
+                      <span style={{
+                        background: '#dc2626',
+                        color: 'white',
+                        fontSize: '0.7rem',
+                        padding: '1px 6px',
+                        borderRadius: '9999px',
+                        marginLeft: 'auto',
+                        fontWeight: 600,
+                      }}>
+                        {items.length}
+                      </span>
+                  )}
+                </Link>
             );
           })}
         </nav>

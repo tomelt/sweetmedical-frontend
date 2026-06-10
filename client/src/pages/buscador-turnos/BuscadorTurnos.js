@@ -1,12 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
+import { useCarrito } from '../../context/ContextoCarrito';
 import turnosService from '../../services/turnoService.js';
 import { MOCK_TURNOS, MOCK_MEDICOS, MOCK_PRACTICAS, MOCK_SEDES } from '../../mockdata/turnos.mock';
-import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, Check, ShoppingCart } from 'lucide-react';
 import styles from './BuscadorTurnos.module.css';
 
 export default function BuscadorTurnos() {
     const { usuario } = useAutenticacion();
+    const { agregar, quitar, estaEnCarrito } = useCarrito();
 
     const [medicos] = useState(MOCK_MEDICOS);
     const [practicas] = useState(MOCK_PRACTICAS);
@@ -91,7 +93,7 @@ export default function BuscadorTurnos() {
         weekday: 'long', day: 'numeric', month: 'long'
     });
 
-    const hasActiveFilters = Object.values(filtros).some(v => v !== '');
+    const hayFiltrosActivos = Object.values(filtros).some(v => v !== '');
 
     return (
         <div className={styles.page}>
@@ -105,7 +107,7 @@ export default function BuscadorTurnos() {
                 >
                     <SlidersHorizontal size={16} />
                     Filtros
-                    {hasActiveFilters && (
+                    {hayFiltrosActivos && (
                         <span className={styles.filterBadge}>
                             {Object.values(filtros).filter(Boolean).length}
                         </span>
@@ -142,7 +144,7 @@ export default function BuscadorTurnos() {
                             <button type="submit" className="btn btn-primary">
                                 <Search size={16} /> Buscar
                             </button>
-                            {hasActiveFilters && (
+                            {hayFiltrosActivos && (
                                 <button type="button" className="btn btn-ghost" onClick={handleClearFilters}>
                                     <X size={16} /> Limpiar
                                 </button>
@@ -178,19 +180,30 @@ export default function BuscadorTurnos() {
                 <p className={styles.resultCount}>Cargando...</p>
             ) : turnos.length > 0 ? (
                 <div className={styles.resultsGrid}>
-                    {turnos.map((turno, i) => (
-                        <div key={turno.medico.id + i} className={styles.turnoCard}>
-                            <p className={styles.turnoMedico}>{turno.medico.nombre}</p>
-                            <p className={styles.turnoDetalle}>{turno.practica.nombre} — {turno.practica.duracionMins} min</p>
-                            <p className={styles.turnoDetalle}>{turno.sede.nombre}</p>
-                            <p className={styles.turnoDetalle}>
-                                {new Date(turno.fechaYHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} hs
-                            </p>
-                            <p className={styles.turnoCosto}>
-                                {turno.costo === 0 ? 'Sin cargo' : `$${turno.costo}`}
-                            </p>
-                        </div>
-                    ))}
+                    {turnos.map((turno, i) => {
+                        const enCarrito = estaEnCarrito(turno);
+                        const cartId = turno.medico.id + turno.fechaYHora;
+                        return (
+                            <div key={cartId} className={styles.turnoCard}>
+                                <p className={styles.turnoMedico}>{turno.medico.nombre}</p>
+                                <p className={styles.turnoDetalle}>{turno.practica.nombre} — {turno.practica.duracionMins} min</p>
+                                <p className={styles.turnoDetalle}>{turno.sede.nombre}</p>
+                                <p className={styles.turnoDetalle}>
+                                    {new Date(turno.fechaYHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })} hs
+                                </p>
+                                <p className={styles.turnoCosto}>
+                                    {turno.costo === 0 ? 'Sin cargo' : `$${turno.costo}`}
+                                </p>
+                                <button
+                                    className={`btn btn-sm ${enCarrito ? 'btn-success' : 'btn-primary'}`}
+                                    style={{ marginTop: 'var(--space-3)', width: '100%' }}
+                                    onClick={() => enCarrito ? quitar(cartId) : agregar({ ...turno, _cartId: cartId })}
+                                >
+                                    {enCarrito ? <><Check size={14} /> Preseleccionado</> : <><ShoppingCart size={14} /> Preseleccionar</>}
+                                </button>
+                            </div>
+                        );
+                    })}
                 </div>
             ) : (
                 <div className={styles.emptyState}>

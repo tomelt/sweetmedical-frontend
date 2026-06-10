@@ -7,6 +7,7 @@ import Notificaciones from './pages/notificaciones/Notificaciones';
 import Pacientes from './pages/medico-pacientes/Pacientes';
 import Disposicion from './components/disposicion/Disposicion';
 import BuscarTurnos from './pages/buscador-turnos/BuscadorTurnos';
+import Carrito from './pages/carrito/Carrito';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -34,6 +35,7 @@ function App() {
         <Route path="/notificaciones" element={<Notificaciones />} />
         <Route path="/medico/pacientes" element={<Pacientes />} />
         <Route path="/turnos" element={<BuscarTurnos />} />
+        <Route path="/carrito" element={<Carrito />} />
       </Route>
     </Routes>
   );
