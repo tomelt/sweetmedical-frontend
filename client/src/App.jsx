@@ -7,6 +7,8 @@ import Perfil from './pages/perfil/Perfil';
 import Notificaciones from './pages/notificaciones/Notificaciones';
 import Pacientes from './pages/medico-pacientes/Pacientes';
 import Disposicion from './components/disposicion/Disposicion';
+import BuscarTurnos from './pages/buscador-turnos/BuscadorTurnos';
+import Carrito from './pages/carrito/Carrito';
 import Disponibilidades from './pages/disponibilidades/Disponibilidades';
 import Servicios from './pages/servicios/Servicios';
 import ModificarDisponibilidad from './pages/disponibilidades/modificarDisponibilidad/ModificarDisponibilidad';
@@ -38,6 +40,8 @@ function App() {
         <Route path="/notificaciones" element={<Notificaciones />} />
         <Route path="/mis-turnos" element={<MisTurnos />} />
         <Route path="/medico/pacientes" element={<Pacientes />} />
+        <Route path="/turnos" element={<BuscarTurnos />} />
+        <Route path="/carrito" element={<Carrito />} />
         <Route path="/medico/disponibilidad" element={<Disponibilidades />} />
         <Route path="/medico/servicios" element={<Servicios />} />
         <Route path="/disponibilidad/modificar/:id" element={<ModificarDisponibilidad />} />

@@ -1,0 +1,172 @@
+.page {
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.filtersSection {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.filtersToggle {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.filterBadge {
+    background: var(--primary);
+    color: var(--white);
+    font-size: var(--text-xs);
+    padding: 1px 7px;
+    border-radius: var(--radius-full);
+    margin-left: var(--space-2);
+}
+
+.filtersGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    justify-content: center;
+}
+
+.filterActions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: var(--space-2);
+}
+
+.dayNav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.dayLabel {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: capitalize;
+    min-width: 220px;
+    text-align: center;
+}
+
+.sortBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.resultCount {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.sortButtons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.sortLabel {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-right: var(--space-1);
+}
+
+.resultsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-4);
+}
+
+.turnoCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.turnoCard:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.turnoMedico {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.turnoDetalle {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-1);
+}
+
+.turnoCosto {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.emptyState {
+    text-align: center;
+    padding: var(--space-16);
+    color: var(--text-muted);
+}
+
+.emptyState p {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 768px) {
+    .filtersGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .resultsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .sortBar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dayNav {
+        justify-content: space-between;
+    }
+}
