@@ -1,0 +1,91 @@
+.disponibilidad-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    width: 100%;
+}
+
+.disponibilidad-card:hover {
+    background-color: #fff5f5;
+}
+
+.disponibilidad-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 !important;
+}
+
+.disponibilidad-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.disponibilidad-info p {
+    margin: 0;
+    color: #4e342e;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.disponibilidad-dia {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #dc2626;
+}
+
+.disponibilidad-horario {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.disponibilidad-sede {
+    font-size: 0.8rem;
+    color: #795548;
+}
+
+.disponibilidad-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.disponibilidad-buttons button {
+    min-width: 90px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: none;
+}
+
+.icon-edit {
+    color: #3c4e76;
+}
+
+.icon-delete {
+    color: #d84f4f;
+}
+
+@media (max-width: 480px) {
+    .disponibilidad-content {
+        flex-direction: row;         
+        align-items: center;
+    }
+
+    .disponibilidad-info p {
+        font-size: 0.8rem;          
+    }
+
+    .disponibilidad-buttons button {
+        min-width: 70px;
+        font-size: 0.7rem;
+        padding: 2px 8px;
+    }
+}

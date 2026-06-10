@@ -1,0 +1,61 @@
+.practica-item {
+    border-bottom: 1px solid #f0f0f0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+}
+
+.practica-item .accordion-button {
+    background-color: #d2daed;
+    color:  #111827;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.practica-item .accordion-button:not(.collapsed) {
+    background-color: #d2daed;
+    color:  #222e48;
+    box-shadow: none !important;
+}
+
+.practica-item .accordion-button:focus {
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.practica-item .accordion-button::after {
+    filter: invert(20%) sepia(70%) saturate(500%) hue-rotate(190deg);
+}
+
+.practica-datos {
+    display: flex;
+    justify-content: space-around;  
+    align-items: center;
+    padding: 12px 20px;
+    background-color:  #f1f3f8;
+}
+
+.practica-dato {
+    margin: 0;
+    color: #666;
+    font-size: 0.85rem;
+    text-align: center;            
+}
+
+@media (max-width: 480px) {
+    .practica-item .accordion-button {
+        font-size: 0.9rem;
+        padding: 10px 14px;
+    }
+
+    .practica-datos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}

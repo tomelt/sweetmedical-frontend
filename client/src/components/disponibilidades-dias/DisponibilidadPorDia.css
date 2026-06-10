@@ -1,0 +1,37 @@
+.disponibilidad-grupo {
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.disponibilidad-grupo .accordion-button {
+    background-color: #111827;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: "Poppins", sans-serif;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.disponibilidad-grupo .accordion-button:not(.collapsed) {
+    background-color: #dc2626;
+    color: #ffffff;
+    box-shadow: none !important;
+}
+
+.disponibilidad-grupo .accordion-button::after {
+    filter: brightness(0) invert(1);   
+}
+
+.disponibilidad-body {
+    padding: 0 !important;
+}
+
+@media (max-width: 480px) {
+    .disponibilidad-grupo .accordion-button {
+        font-size: 0.95rem;
+        padding: 10px 16px;
+    }
+}
