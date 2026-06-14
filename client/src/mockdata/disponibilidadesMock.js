@@ -6,8 +6,8 @@ const DISPONIBILIDADES_MOCK = [
         horaHasta: "17:00",
         sede: {
             id:11,
-            nombre: "Sede1",
-            direccion: "Dir1"
+            nombre: "Hospital Italiano de Buenos Aires",
+            direccion: "Perón 4190, CABA"
         }
     },
 
@@ -18,8 +18,8 @@ const DISPONIBILIDADES_MOCK = [
         horaHasta: "15:00",
         sede: {
             id:12,
-            nombre: "Sede2",
-            direccion: "Dir2"
+            nombre: "Sanatorium Mater Dei",
+            direccion: "San Martín de Tours 2952, CABA"
         }
     },
 
@@ -30,8 +30,8 @@ const DISPONIBILIDADES_MOCK = [
         horaHasta: "12:00",
         sede: {
             id:13,
-            nombre: "Sede3",
-            direccion: "Dir3"
+            nombre: "Hospital General de Agudos Dr. Fernández",
+            direccion: "Av. Cerviño 3356, CABA"
         }
     },
      {
@@ -41,8 +41,8 @@ const DISPONIBILIDADES_MOCK = [
         horaHasta: "22:00",
         sede: {
             id:13,
-            nombre: "Sede3",
-            direccion: "Dir3"
+            nombre: "Hospital General de Agudos Dr. Fernández",
+            direccion: "Av. Cerviño 3356, CABA"
         }
     }
 ]
