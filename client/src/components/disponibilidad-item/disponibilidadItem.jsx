@@ -1,7 +1,7 @@
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
+import DomainIcon from '@mui/icons-material/Domain';
 import RoomIcon from '@mui/icons-material/Room';
 import IconButton from '@mui/material/IconButton';
 import { useNavigate } from 'react-router-dom';
@@ -13,10 +13,12 @@ const DisponibilidadItem = ({ disponibilidad }) => {
   return (
     <article className="disponibilidad-card" role="article" aria-label="información de la disponibilidad">
       <header className="disponibilidad-card-header">
-        <p className="disponibilidad-time">
-          <AccessTimeIcon fontSize="small" />
+        <div className="disponibilidad-time">
+        <AccessTimeIcon className="disp-icon" fontSize="small" />
+        <p className="horario">
           {disponibilidad.horaDesde} - {disponibilidad.horaHasta}
         </p>
+        </div>
         <menu className="disponibilidad-buttons"> 
           <li>
           <IconButton
@@ -39,12 +41,12 @@ const DisponibilidadItem = ({ disponibilidad }) => {
         </menu>
       </header>
 
-      <adress className="disponibilidad-sede">
-        <LocalHospitalIcon className="sede-icon" />
+      <address className="disponibilidad-sede">
+        <DomainIcon className="disp-icon" />
         <p className="sede-nombre">{disponibilidad.sede.nombre}</p>
-      </adress>
+      </address>
       <address className="disponibilidad-direccion">
-        <RoomIcon fontSize="small" className="dir-icon" />
+        <RoomIcon fontSize="small" className="disp-icon" />
         <p>{disponibilidad.sede.direccion}</p>
       </address>
     </article>

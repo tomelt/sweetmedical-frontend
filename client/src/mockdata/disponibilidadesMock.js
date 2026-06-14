@@ -5,7 +5,7 @@ const DISPONIBILIDADES_MOCK = [
         horaDesde: "14:00",
         horaHasta: "17:00",
         sede: {
-            id:11,
+            id: 11,
             nombre: "Hospital Italiano de Buenos Aires",
             direccion: "Perón 4190, CABA"
         }
@@ -17,7 +17,7 @@ const DISPONIBILIDADES_MOCK = [
         horaDesde: "13:00",
         horaHasta: "15:00",
         sede: {
-            id:12,
+            id: 12,
             nombre: "Sanatorium Mater Dei",
             direccion: "San Martín de Tours 2952, CABA"
         }
@@ -29,7 +29,18 @@ const DISPONIBILIDADES_MOCK = [
         horaDesde: "8:00",
         horaHasta: "12:00",
         sede: {
-            id:13,
+            id: 13,
+            nombre: "Hospital General de Agudos Dr. Fernández",
+            direccion: "Av. Cerviño 3356, CABA"
+        }
+    },
+    {
+        id: "4",
+        diaSemana: "Jueves",
+        horaDesde: "17:00",
+        horaHasta: "19:00",
+        sede: {
+            id: 13,
             nombre: "Hospital General de Agudos Dr. Fernández",
             direccion: "Av. Cerviño 3356, CABA"
         }
@@ -37,8 +48,8 @@ const DISPONIBILIDADES_MOCK = [
      {
         id: "4",
         diaSemana: "Jueves",
-        horaDesde: "17:00",
-        horaHasta: "22:00",
+        horaDesde: "19:00",
+        horaHasta: "23:00",
         sede: {
             id:13,
             nombre: "Hospital General de Agudos Dr. Fernández",
@@ -48,11 +59,11 @@ const DISPONIBILIDADES_MOCK = [
 ]
 
 export function getDisponibilidades() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(DISPONIBILIDADES_MOCK);
-    }, 500);
-  });
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(DISPONIBILIDADES_MOCK);
+        }, 2000);
+    });
 }
 
 export default DISPONIBILIDADES_MOCK;
