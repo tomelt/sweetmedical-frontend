@@ -26,7 +26,7 @@ export function getPracticas() {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(PRACTICAS_MOCK);
-    }, 500);
+    }, 2000);
   });
 }
 

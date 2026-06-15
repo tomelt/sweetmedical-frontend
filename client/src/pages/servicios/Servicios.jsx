@@ -7,23 +7,26 @@ import { getEspecialidades } from "../../mockdata/servicios/especialidadesMock"
 import ServiciosItem from "../../components/servicios-item/ServiciosItem"
 import IconButton from "@mui/material/IconButton"
 import AddIcon from "@mui/icons-material/Add"
+import Skeleton from "../../components/disponibilidad-skeleton/Skeleton"
 
 const Servicios = () => {
    const navigate = useNavigate()
    const [especialidadesMedico, setEspecialidadesMedico] = useState([])
    const [practicas, setPracticas] = useState([])
    const [especialidades, setEspecialidades] = useState([])
+   const [loading, setLoading] = useState(true);
 
    useEffect(() => {
-      getEspecialidadesMedico().then((data) => setEspecialidadesMedico(data))
-   }, [])
-
-   useEffect(() => {
-      getPracticas().then((data) => setPracticas(data))
-   }, [])
-
-   useEffect(() => {
-      getEspecialidades().then((data) => setEspecialidades(data))
+      Promise.all([
+         getEspecialidadesMedico(),
+         getPracticas(),
+         getEspecialidades()
+      ]).then(([especialidadesMedico, practicas, especialidades]) => {
+         setEspecialidadesMedico(especialidadesMedico)
+         setPracticas(practicas)
+         setEspecialidades(especialidades)
+         setLoading(false)
+      })
    }, [])
 
    return (
@@ -43,20 +46,27 @@ const Servicios = () => {
             </IconButton>
          </header>
 
-         {especialidadesMedico.map((especialidad) => {
-            const espSist = especialidades.find((e) => especialidad.id === e.id)
-            if (!espSist) return null
-            const practicasMedico = practicas.filter((p) =>
-               espSist.practicas.some((esp) => esp.id === p.id)
-            )
-            return (
-               <ServiciosItem
-                  key={especialidad.id}
-                  especialidad={especialidad}
-                  practicas={practicasMedico}
-               />
-            )
-         })}
+         {
+            loading
+               ?
+               (<Skeleton />)
+               :
+               (especialidadesMedico.map((especialidad) => {
+                  const espSist = especialidades.find((e) => especialidad.id === e.id)
+                  if (!espSist) return null
+                  const practicasMedico = practicas.filter((p) =>
+                     espSist.practicas.some((esp) => esp.id === p.id)
+                  )
+                  return (
+                     <ServiciosItem
+                        key={especialidad.id}
+                        especialidad={especialidad}
+                        practicas={practicasMedico}
+                     />
+                  )
+               })
+               )
+         }
       </main>
    )
 }
