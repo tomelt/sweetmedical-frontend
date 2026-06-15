@@ -1,20 +1,55 @@
-import React from 'react';
-import Accordion from 'react-bootstrap/Accordion';
-import "./PracticaItem.css";
+import "./PracticaItem.css"
+import { useNavigate } from "react-router-dom"
+import AccessTimeIcon from "@mui/icons-material/AccessTime"
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney"
+import QrCodeIcon from "@mui/icons-material/QrCode"
+import IconButton from "@mui/material/IconButton"
+import EditIcon from "@mui/icons-material/Edit"
+import DeleteIcon from "@mui/icons-material/Delete"
 
-const PracticaItem = ({ practica, eventKey }) => {
+const PracticaItem = ({ practica }) => {
+    const navigate = useNavigate()
+
     return (
-        <Accordion.Item eventKey={eventKey} className="practica-item">
-            <Accordion.Header className="practica-header">
-                <span className="practica-nombre">{practica.nombre}</span>
-            </Accordion.Header>
-            <Accordion.Body className="practica-datos">
-                <p className="practica-dato">Código: {practica.codigo}</p>
-                <p className="practica-dato">Duración: {practica.duracionTurnoEnMins} min</p>
-                <p className="practica-dato">Costo: ${practica.costo}</p>
-            </Accordion.Body>
-        </Accordion.Item>
-    );
-};
+        <article className="practica-card" role="listitem" aria-label={practica.nombre}>
+            <h3 className="practica-nombre">{practica.nombre}</h3>
 
-export default PracticaItem;
+            <dl className="practica-info">
+                <div className="practica-info-row">
+                    <QrCodeIcon fontSize="small" aria-hidden="true" />
+                    <dt className="sr-only">Código</dt>
+                    <dd>Código: {practica.codigo}</dd>
+                </div>
+                <div className="practica-info-row">
+                    <AccessTimeIcon fontSize="small" aria-hidden="true" />
+                    <dt className="sr-only">Duración</dt>
+                    <dd>Duración: {practica.duracionTurnoEnMins} min</dd>
+                </div>
+                <div className="practica-info-row">
+                    <AttachMoneyIcon fontSize="small" aria-hidden="true" />
+                    <dt className="sr-only">Costo</dt>
+                    <dd>Costo: ${practica.costo}</dd>
+                </div>
+            </dl>
+
+            <footer className="practica-actions">
+                <IconButton
+                    aria-label={`Editar ${practica.nombre}`}
+                    size="small"
+                    onClick={() => navigate(`/servicios/modificar`)}
+                >
+                    <EditIcon className="icon-edit" fontSize="small" />
+                </IconButton>
+                <IconButton
+                    aria-label={`Eliminar ${practica.nombre}`}
+                    size="small"
+                    onClick={() => navigate(`/servicios/modificar`)}
+                >
+                    <DeleteIcon className="icon-delete" fontSize="small" />
+                </IconButton>
+            </footer>
+        </article>
+    )
+}
+
+export default PracticaItem
