@@ -1,24 +1,38 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Disponibilidades.css'
-import { getDisponibilidades } from '../../mockdata/disponibilidadesMock';
+// import { getDisponibilidades } from '../../mockdata/disponibilidadesMock';
+import { getDisponibilidades } from '../../services/disponibilidadesService';
 import DisponibilidadPorDia from '../../components/disponibilidades-dias/DisponibilidadPorDia';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import AddIcon from '@mui/icons-material/Add';
 import IconButton from '@mui/material/IconButton';
 import Skeleton from "../../components/disponibilidad-skeleton/Skeleton"
+
 const Disponibilidades = () => {
+    
+    //TODO: AVERIGUAR DE DONDE SACO EL MEDICO ID PARA QUE NO QUEDE HARCODEADO
+    // POSIBLEMENTE UN CONTEXT QUE SE CREA CON EL LOGGIN
+    const medicoId = '6a31babeec99ed3bbb0cdb73'
+    //------------------------------------------------------------------------
+    
     const navigate = useNavigate();
-    const dias = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
+    const dias = ["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES", "SABADO", "DOMINGO"];
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        getDisponibilidades().then((data) => {
+        getDisponibilidades(medicoId).then((data) => {
             setDisponibilidades(data);
-            setLoading(false);
+        })    .catch((error) => {
+            //TODO: VER QUE HACER CON LOS ERRORES
+            // ACA SE TRATAN LOS 4XX Y 5XX??
+            console.error("Error al cargar disponibilidades", error);
         })
-    }, [])
+        .finally(() => {
+            setLoading(false);
+        });
+    }, [medicoId])
 
     return (
         <div className="disponibilidades-page">
