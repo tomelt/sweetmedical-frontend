@@ -13,7 +13,7 @@ const Disponibilidades = () => {
     
     //TODO: AVERIGUAR DE DONDE SACO EL MEDICO ID PARA QUE NO QUEDE HARCODEADO
     // POSIBLEMENTE UN CONTEXT QUE SE CREA CON EL LOGGIN
-    const medicoId = '6a31babeec99ed3bbb0cdb73'
+    const medicoId = '6a39a0e1273713e16856d5d8'
     //------------------------------------------------------------------------
     
     const navigate = useNavigate();
@@ -46,7 +46,7 @@ const Disponibilidades = () => {
                 <IconButton
                     className="disp-header-btn"
                     aria-label="agregar disponibilidad"
-                    onClick={() => navigate('/servicios/modificar')}
+                    onClick={() => navigate('/medico/disponibilidad/nuevaDisponibilidad')}
                 >
                     <AddIcon />
                 </IconButton>

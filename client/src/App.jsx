@@ -15,6 +15,7 @@ import ModificarDisponibilidad from './pages/disponibilidades/modificarDisponibi
 import ModificarServicios from './pages/servicios/modificarServicios/ModificarServicios';
 import AgendaMedico from './pages/agenda/AgendaMedico';
 import MisTurnos from './pages/mis-turnos/MisTurnos';
+import NuevaDisponibilidad from './pages/disponibilidades/nuevaDisponibilidad/NuevaDisponibilidad';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -47,6 +48,7 @@ function App() {
         <Route path="/disponibilidad/modificar/:id" element={<ModificarDisponibilidad />} />
         <Route path="/servicios/modificar" element={<ModificarServicios />} />
         <Route path="/medico/agenda" element={<AgendaMedico />} />
+        <Route path="/medico/disponibilidad/nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
       </Route>
     </Routes>
   );

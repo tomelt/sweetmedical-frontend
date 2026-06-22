@@ -1,0 +1,52 @@
+
+.modificar-container {
+    max-width: 500px;
+    margin: 40px auto !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.modificar-titulo {
+    color: #dc2626;
+    text-align: center;
+    font-weight: 700;
+    font-family: "Poppins", sans-serif;
+    margin: 0 0 20px 0;
+}
+
+.modificar-form {
+    display: grid;
+    grid-template-columns: 140px 1fr; 
+    align-items: center;
+    gap: 12px;
+}
+
+.modificar-buttons {
+    grid-column: 1 / -1;  
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+    .modificar-container {
+        margin: 20px auto !important;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .modificar-container {
+        margin: 12px !important;
+        max-width: 100%;
+    }
+
+    .modificar-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .modificar-buttons button {
+        width: 100%;
+    }
+}
