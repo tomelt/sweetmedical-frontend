@@ -1,9 +1,11 @@
 import './NuevaDisponibilidad.css'
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import { postDisponibilidad } from '../../../services/disponibilidadesService';
+import { getSedes, postDisponibilidad } from '../../../services/disponibilidadesService';
+import { formatHora } from '../../../utils/tiemposUtils';
+import { DIAS_SEMANA } from '../../../utils/diasSemana';
 
 const NuevaDisponibilidad = () => {
     //TODO: AVERIGUAR DE DONDE SACO EL MEDICO ID PARA QUE NO QUEDE HARCODEADO
@@ -15,20 +17,14 @@ const NuevaDisponibilidad = () => {
     const navigate = useNavigate();
     const { state } = useLocation();
     const disp = state?.disponibilidad;
-     const [error, setError] = useState(null);
-
-    const formatHora = (hora) => {
-        if (!hora) return '';
-        const [h, m] = hora.split(':');
-        return `${h.padStart(2, '0')}:${m.padStart(2, '0')}`;
-    };
+    const [error, setError] = useState(null);
+    const [sedes, setSedes] = useState([]);
 
     const [form, setForm] = useState({
         diaSemana: '',
         horaDesde: formatHora(disp?.horaDesde),
         horaHasta: formatHora(disp?.horaHasta),
-        sede: '',
-        direccion: ''
+        sede: ''
     });
 
     const handleGuardar = () => {
@@ -36,24 +32,33 @@ const NuevaDisponibilidad = () => {
             diaSemana: form.diaSemana,
             horaDesde: form.horaDesde,
             horaHasta: form.horaHasta,
-            sede: form.sede,
-            direccion: form.direccion
+            sedeId: form.sede,
         };
 
         postDisponibilidad(medicoId, body)
-        .then(() =>
-            { navigate('/medico/disponibilidad')})
-        .catch ((err) => {
-            setError('Ocurrió un error al guardar la disponibilidad.');
-        })
+            .then(() => { navigate('/medico/disponibilidad') })
+            .catch((err) => {
+                setError('Ocurrió un error al guardar la disponibilidad.');
+            })
     };
+
+    useEffect(() => {
+        getSedes().then((data) => {
+            setSedes(data);
+        }).catch((error) => {
+            //TODO: VER QUE HACER CON LOS ERRORES
+            // ACA SE TRATAN LOS 4XX Y 5XX??
+            console.error("Error al cargar disponibilidades", error);
+        })
+        //LOADER MIENTRAS ESPERA LAS SEDES??
+    }, [])
 
     return (
         <Card className='modificar-container'>
             <CardContent>
                 <h2 className='modificar-titulo'>Nueva disponibilidad</h2>
-                
-                {error && <p className="error-msg">{error}</p>} 
+
+                {error && <p className="error-msg">{error}</p>}
 
                 <form className='modificar-form'>
                     <label className="form-label">Día</label>
@@ -63,13 +68,9 @@ const NuevaDisponibilidad = () => {
                         onChange={(e) => setForm({ ...form, diaSemana: e.target.value })}
                     >
                         <option value="">Seleccioná un día</option>
-                        <option>Lunes</option>
-                        <option>Martes</option>
-                        <option>Miercoles</option>
-                        <option>Jueves</option>
-                        <option>Viernes</option>
-                        <option>Sabado</option>
-                        <option>Domingo</option>
+                        {DIAS_SEMANA.map((dia) => (
+                            <option key={dia}>{dia}</option>
+                        ))}
                     </select>
 
                     <label className="form-label">Hora desde</label>
@@ -81,12 +82,18 @@ const NuevaDisponibilidad = () => {
                         onChange={(e) => setForm({ ...form, horaHasta: e.target.value })} />
 
                     <label className="form-label">Sede</label>
-                    <input type="text" className="form-control" value={form.sede}
-                        onChange={(e) => setForm({ ...form, sede: e.target.value })} />
-
-                    <label className="form-label">Dirección</label>
-                    <input type="text" className="form-control" value={form.direccion}
-                        onChange={(e) => setForm({ ...form, direccion: e.target.value })} />
+                    <select
+                        className="form-select"
+                        value={form.sede}
+                        onChange={(e) => setForm({ ...form, sede: e.target.value })}
+                    >
+                        <option value="">Seleccioná una sede</option>
+                        {sedes.map((sede) => (
+                            <option key={sede._id} value={sede._id}>
+                                {sede.nombre} - {sede.direccion}
+                            </option>
+                        ))}
+                    </select>
 
                     <div className='modificar-buttons'>
                         <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
