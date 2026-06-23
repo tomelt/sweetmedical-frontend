@@ -32,8 +32,8 @@ const NuevaDisponibilidad = () => {
 
         postDisponibilidad(medicoId, body)
             .then(() => {
-                fetchDisponibilidades();
-                navigate('/medico/disponibilidad');
+                return fetchDisponibilidades()
+                .then(() => navigate('/medico/disponibilidad'))
             })
             .catch(() => setError('Ocurrió un error al guardar la disponibilidad.'));
     };

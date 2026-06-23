@@ -35,7 +35,7 @@ const ModificarDisponibilidad = () => {
 
         patchDisponibilidad(medicoId, id, body)
             .then(() => {
-                fetchDisponibilidades()
+                return fetchDisponibilidades()
                 .then(() =>  navigate('/medico/disponibilidad') )
             })
             .catch(() => setError('Ocurrió un error al modificar la disponibilidad.'));

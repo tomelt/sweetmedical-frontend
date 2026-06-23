@@ -19,8 +19,8 @@ const DisponibilidadItem = ({ disponibilidad }) => {
   const handlerDelete = () => {
     deleteDisponibilidad(medicoId, disponibilidad.id)
       .then(() => {     
-        fetchDisponibilidades();
-        navigate('/medico/disponibilidad');
+        return fetchDisponibilidades()
+        .then(() => navigate('/medico/disponibilidad'))
       })
       .catch(() => setError('Ocurrió un error al eliminar la disponibilidad.'));
   }
