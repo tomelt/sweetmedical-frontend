@@ -1,39 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import './Disponibilidades.css'
-// import { getDisponibilidades } from '../../mockdata/disponibilidadesMock';
-import { getDisponibilidades } from '../../services/disponibilidadesService';
+import { useNavigate } from 'react-router-dom';
 import DisponibilidadPorDia from '../../components/disponibilidades-dias/DisponibilidadPorDia';
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import Skeleton from "../../components/disponibilidad-skeleton/Skeleton"
 import AddIcon from '@mui/icons-material/Add';
 import IconButton from '@mui/material/IconButton';
-import Skeleton from "../../components/disponibilidad-skeleton/Skeleton"
+import { useDisponibilidades } from '../../context/DisponibilidadesContext';
+import { DIAS_SEMANA } from '../../utils/diasSemana';
 
 const Disponibilidades = () => {
-    
-    //TODO: AVERIGUAR DE DONDE SACO EL MEDICO ID PARA QUE NO QUEDE HARCODEADO
-    // POSIBLEMENTE UN CONTEXT QUE SE CREA CON EL LOGGIN
-    const medicoId = '6a39a0e1273713e16856d5d8'
-    //------------------------------------------------------------------------
-    
+
+    const { disponibilidades, loading } = useDisponibilidades();
     const navigate = useNavigate();
-    const dias = ["LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES", "SABADO", "DOMINGO"];
-    const [disponibilidades, setDisponibilidades] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        getDisponibilidades(medicoId).then((data) => {
-            setDisponibilidades(data);
-        })    .catch((error) => {
-            //TODO: VER QUE HACER CON LOS ERRORES
-            // ACA SE TRATAN LOS 4XX Y 5XX??
-            console.error("Error al cargar disponibilidades", error);
-        })
-        .finally(() => {
-            setLoading(false);
-        });
-    }, [medicoId])
-
+    
     return (
         <div className="disponibilidades-page">
             <header className="disp-header">
@@ -58,7 +36,7 @@ const Disponibilidades = () => {
                         ?
                         (<Skeleton />)
                         :
-                        (dias.map((dia) => {
+                        (DIAS_SEMANA.map((dia) => {
                             const dispDelDia = disponibilidades.filter(d => d.diaSemana === dia);
                             if (dispDelDia.length === 0) return null;
                             return (

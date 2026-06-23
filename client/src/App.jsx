@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useAutenticacion } from './context/ContextoAutenticacion';
 import Login from './pages/login/Login';
@@ -16,6 +16,7 @@ import ModificarServicios from './pages/servicios/modificarServicios/ModificarSe
 import AgendaMedico from './pages/agenda/AgendaMedico';
 import MisTurnos from './pages/mis-turnos/MisTurnos';
 import NuevaDisponibilidad from './pages/disponibilidades/nuevaDisponibilidad/NuevaDisponibilidad';
+import { DisponibilidadesProvider } from './context/DisponibilidadesContext';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -43,12 +44,22 @@ function App() {
         <Route path="/medico/pacientes" element={<Pacientes />} />
         <Route path="/turnos" element={<BuscarTurnos />} />
         <Route path="/carrito" element={<Carrito />} />
-        <Route path="/medico/disponibilidad" element={<Disponibilidades />} />
         <Route path="/medico/servicios" element={<Servicios />} />
         <Route path="/disponibilidad/modificar/:id" element={<ModificarDisponibilidad />} />
         <Route path="/servicios/modificar" element={<ModificarServicios />} />
         <Route path="/medico/agenda" element={<AgendaMedico />} />
-        <Route path="/medico/disponibilidad/nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
+        
+        <Route  
+          path="/medico/disponibilidad"
+          element={
+            <DisponibilidadesProvider>
+              <Outlet />
+            </DisponibilidadesProvider>
+         }>
+            <Route index element={<Disponibilidades />} />
+            <Route path="nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
+        </Route>
+      
       </Route>
     </Routes>
   );
