@@ -1,15 +1,25 @@
 import "./PracticaItem.css"
 import { useNavigate } from "react-router-dom"
+import { useState } from "react"
 import AccessTimeIcon from "@mui/icons-material/AccessTime"
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney"
 import QrCodeIcon from "@mui/icons-material/QrCode"
 import IconButton from "@mui/material/IconButton"
 import EditIcon from "@mui/icons-material/Edit"
 import DeleteIcon from "@mui/icons-material/Delete"
+import { deletePractica } from "../../services/serviciosService"
+import { useServicios } from "../../context/ServiciosContext"
 
 const PracticaItem = ({ practica }) => {
     const navigate = useNavigate()
+    const { medicoId, fetchPracticasMedico } = useServicios()
+    const [error, setError] = useState(null);
 
+    const handleEliminar = () => {
+        deletePractica(medicoId, practica._id)
+            .then(() => fetchPracticasMedico())
+            .catch(() => setError('Ocurrió un error al modificar la práctica.'));
+    };
     return (
         <article className="practica-card" role="listitem" aria-label={practica.nombre}>
             <h3 className="practica-nombre">{practica.nombre}</h3>
@@ -36,14 +46,14 @@ const PracticaItem = ({ practica }) => {
                 <IconButton
                     aria-label={`Editar ${practica.nombre}`}
                     size="small"
-                    onClick={() => navigate(`/servicios/modificar`)}
+                    onClick={() => navigate(`/medico/servicios/practica/modificar`, { state: { practica }})}
                 >
                     <EditIcon className="icon-edit" fontSize="small" />
                 </IconButton>
                 <IconButton
                     aria-label={`Eliminar ${practica.nombre}`}
                     size="small"
-                    onClick={() => navigate(`/servicios/modificar`)}
+                    onClick={handleEliminar}
                 >
                     <DeleteIcon className="icon-delete" fontSize="small" />
                 </IconButton>

@@ -1,0 +1,75 @@
+import './ModificarPractica.css'
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import { useServicios } from '../../../context/ServiciosContext';
+import { patchPractica } from '../../../services/serviciosService';
+
+const ModificarPractica = () => {
+    const { medicoId, fetchPracticasMedico } = useServicios();
+    const navigate = useNavigate();
+    const { state } = useLocation();
+    const practica = state?.practica;
+    const [error, setError] = useState(null);
+
+    const [form, setForm] = useState({
+        duracionTurnoEnMins: practica?.duracionTurnoEnMins || '',
+        costo: practica?.costo || ''
+    });
+
+    const handleGuardar = () => {
+        console.log('practica:', practica);
+        
+        const body = {
+          duracionTurnoEnMins: Number(form.duracionTurnoEnMins),  
+          costo: Number(form.costo)
+        };
+
+        patchPractica(medicoId, practica._id, body)
+            .then(() => fetchPracticasMedico())
+            .then(() => navigate('/medico/servicios'))
+            .catch(() => setError('Ocurrió un error al modificar la práctica.'));
+    };
+
+    return (
+        <div className='mod-practica-wrapper'>
+            <header className='mod-practica-header'>
+                <h2 className='mod-practica-titulo'>Modificar práctica</h2>
+                <p className='mod-practica-subtitulo'>{practica?.nombre}</p>
+            </header>
+            <Card className='modificar-container'>
+                <CardContent>
+                    {error && <p className="error-msg">{error}</p>}
+
+                    <form className='modificar-form'>
+                        <label className="form-label">Duración (min)</label>
+                        <input
+                            type="number"
+                            className="form-control"
+                            value={form.duracionTurnoEnMins}
+                            min="1"
+                            onChange={(e) => setForm({ ...form, duracionTurnoEnMins: e.target.value })}
+                        />
+
+                        <label className="form-label">Costo ($)</label>
+                        <input
+                            type="number"
+                            className="form-control"
+                            value={form.costo}
+                            min="0"
+                            onChange={(e) => setForm({ ...form, costo: e.target.value })}
+                        />
+
+                        <div className='modificar-buttons'>
+                            <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
+                            <button type="button" className="btn btn-danger" onClick={handleGuardar}>Guardar</button>
+                        </div>
+                    </form>
+                </CardContent>
+            </Card>
+        </div>
+    );
+};
+
+export default ModificarPractica;

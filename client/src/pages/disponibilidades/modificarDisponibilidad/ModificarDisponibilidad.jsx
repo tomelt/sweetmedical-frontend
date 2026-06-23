@@ -31,8 +31,6 @@ const ModificarDisponibilidad = () => {
             sedeId: form.sede,
         };
 
-          console.log('body:', body);  
-
         patchDisponibilidad(medicoId, id, body)
             .then(() => {
                 return fetchDisponibilidades()

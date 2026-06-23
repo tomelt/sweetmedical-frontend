@@ -12,13 +12,13 @@ import Carrito from './pages/carrito/Carrito';
 import Disponibilidades from './pages/disponibilidades/Disponibilidades';
 import Servicios from './pages/servicios/Servicios';
 import ModificarDisponibilidad from './pages/disponibilidades/modificarDisponibilidad/ModificarDisponibilidad';
-import ModificarServicios from './pages/servicios/modificarServicios/ModificarServicios';
 import AgendaMedico from './pages/agenda/AgendaMedico';
 import MisTurnos from './pages/mis-turnos/MisTurnos';
 import NuevaDisponibilidad from './pages/disponibilidades/nuevaDisponibilidad/NuevaDisponibilidad';
 import { DisponibilidadesProvider } from './context/DisponibilidadesContext';
 import { ServiciosProvider } from './context/ServiciosContext';
 import GestionarEspecialidades from './pages/servicios/gestionarEspecialidades/GestionarEspecialidades';
+import ModificarPractica from './pages/servicios/modificarPractica/ModificarPractica';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -59,7 +59,7 @@ function App() {
           <Route path="nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
           <Route path="modificar/:id" element={<ModificarDisponibilidad />} />
         </Route>
-        
+
         <Route
           path="/medico/servicios"
           element={
@@ -69,8 +69,9 @@ function App() {
           }
         >
           <Route index element={<Servicios />} />
-          <Route path="modificar" element={<ModificarServicios />} />
-           <Route path="nuevaEspecialidad" element={<GestionarEspecialidades />} />
+          <Route path="nuevaEspecialidad" element={<GestionarEspecialidades />} />
+          <Route path="nuevaPractica" element={<GestionarEspecialidades />} />
+          <Route path="practica/modificar" element={<ModificarPractica />} />
         </Route>
 
       </Route>

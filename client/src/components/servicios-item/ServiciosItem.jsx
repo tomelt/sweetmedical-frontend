@@ -23,7 +23,7 @@ const ServiciosItem = ({ especialidad, practicas }) => {
             <button
               className="agregar-practica-card"
               aria-label={`Agregar práctica a ${especialidad.nombre}`}
-              onClick={() => navigate(`/servicios/modificar`)}
+              onClick={() => navigate(`medicos/servicios/nuevaPractica`)}
             >
               <div className="agregar-practica-icon" aria-hidden="true">
                 <AddIcon fontSize="small" />
