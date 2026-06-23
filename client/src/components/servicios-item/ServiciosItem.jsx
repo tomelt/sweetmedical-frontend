@@ -17,7 +17,7 @@ const ServiciosItem = ({ especialidad, practicas }) => {
         <Accordion.Body>
           <div className="practicas-grid" role="list" aria-label={`Prácticas de ${especialidad.nombre}`}>
             {practicas.map((p) => (
-              <PracticaItem key={p.id} practica={p} />
+              <PracticaItem key={p._id} practica={p} />
             ))}
 
             <button

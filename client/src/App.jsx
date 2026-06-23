@@ -58,20 +58,20 @@ function App() {
           <Route path="nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
           <Route path="modificar/:id" element={<ModificarDisponibilidad />} />
         </Route>
-      </Route>
-
-      <Route 
-        path="/medico/servicios"
-        element = {
-          <ServiciosProvider>
-            <Outlet />
-          </ServiciosProvider>
-        }
-      >
-          <Route index element={<Servicios />} />
-      </Route>
         
-        <Route path="/servicios/modificar" element={<ModificarServicios />} />
+        <Route
+          path="/medico/servicios"
+          element={
+            <ServiciosProvider>
+              <Outlet />
+            </ServiciosProvider>
+          }
+        >
+          <Route index element={<Servicios />} />
+          <Route path="modificar" element={<ModificarServicios />} />
+        </Route>
+
+      </Route>
     </Routes>
   );
 }
