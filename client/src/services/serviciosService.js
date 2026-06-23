@@ -27,6 +27,18 @@ export const getPracticas = (medicoId) => {
         })
 }
 
+export const getEspecialidadesSistema = () => {
+
+    return axios.get(`${API_BASE_URL}/servicios/especialidades`, { headers: { 'Cache-Control': 'no-cache' } })
+        .then((response) => {
+            return response.data;
+        })
+        .catch((error) => {
+            console.error("Error fetching especialidades del sistema", error);
+            throw error;
+        })
+}
+
 //POST ------------------------------------------------------------------------------------------------
 export const postEspecialidad = (medicoId, body) => {
 

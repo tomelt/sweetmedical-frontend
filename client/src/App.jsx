@@ -18,6 +18,7 @@ import MisTurnos from './pages/mis-turnos/MisTurnos';
 import NuevaDisponibilidad from './pages/disponibilidades/nuevaDisponibilidad/NuevaDisponibilidad';
 import { DisponibilidadesProvider } from './context/DisponibilidadesContext';
 import { ServiciosProvider } from './context/ServiciosContext';
+import GestionarEspecialidades from './pages/servicios/gestionarEspecialidades/GestionarEspecialidades';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -69,6 +70,7 @@ function App() {
         >
           <Route index element={<Servicios />} />
           <Route path="modificar" element={<ModificarServicios />} />
+           <Route path="nuevaEspecialidad" element={<GestionarEspecialidades />} />
         </Route>
 
       </Route>
