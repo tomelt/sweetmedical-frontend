@@ -26,7 +26,9 @@ const ModificarPractica = () => {
           costo: Number(form.costo)
         };
 
-        patchPractica(medicoId, practica._id, body)
+        console.log('body:', body);
+
+        return patchPractica(medicoId, practica._id, body)
             .then(() => fetchPracticasMedico())
             .then(() => navigate('/medico/servicios'))
             .catch(() => setError('Ocurrió un error al modificar la práctica.'));

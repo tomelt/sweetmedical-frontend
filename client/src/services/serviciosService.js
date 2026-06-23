@@ -90,6 +90,8 @@ export const deletePractica = (medicoId, practicaId) => {
 //PATCH -----------------------------------------------------------------------------------------------
 export const patchPractica = (medicoId, practicaId, practicaModificada) => {
 
+    console.log('route:', `${API_BASE_URL}/medicos/${medicoId}/practicas/${practicaId}` );
+
     return axios.patch(
         `${API_BASE_URL}/medicos/${medicoId}/practicas/${practicaId}`,
         practicaModificada,

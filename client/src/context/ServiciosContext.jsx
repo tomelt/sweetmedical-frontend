@@ -18,20 +18,20 @@ export const ServiciosProvider = ({ children }) => {
 
     };
 
-    const fetchPraticasMedico = () => {
+    const fetchPracticasMedico = () => {
         return getPracticas(medicoId)
             .then((data) => setPracticasMedico(data))
             .catch((error) => console.error(error))
     };
 
     useEffect(() => {
-        Promise.all([fetchEspecialidadesMedico(), fetchPraticasMedico()])
+        Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()])
             .then(() => setLoading(false))
             .catch((error) => console.error(error));
     }, []);
 
     return (
-        <ServiciosContext.Provider value={{ medicoId, especialidadesMedico, practicasMedico, loading, fetchEspecialidadesMedico, fetchPraticasMedico }}>
+        <ServiciosContext.Provider value={{ medicoId, especialidadesMedico, practicasMedico, loading, fetchEspecialidadesMedico, fetchPracticasMedico }}>
             {children}
         </ServiciosContext.Provider>
     );
