@@ -56,6 +56,8 @@ export const postEspecialidad = (medicoId, body) => {
 
 export const postPractica = (medicoId, body) => {
 
+    console.log('route:', `${API_BASE_URL}/medicos/${medicoId}/practicas` );
+
     return axios.post(`${API_BASE_URL}/medicos/${medicoId}/practicas`,
         body,
         { headers: { 'Cache-Control': 'no-cache' } })
