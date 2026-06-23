@@ -8,9 +8,13 @@ import ServiciosItem from "../../components/servicios-item/ServiciosItem"
 import IconButton from "@mui/material/IconButton"
 import AddIcon from "@mui/icons-material/Add"
 import Skeleton from "../../components/disponibilidad-skeleton/Skeleton"
+import { useServicios } from "../../context/ServiciosContext"
 
 const Servicios = () => {
+
+   const { especialidadesMedico, practicasMedico, loading} = useServicios()
    const navigate = useNavigate()
+
    const [especialidadesMedico, setEspecialidadesMedico] = useState([])
    const [practicas, setPracticas] = useState([])
    const [especialidades, setEspecialidades] = useState([])

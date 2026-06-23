@@ -19,7 +19,7 @@ export const DisponibilidadesProvider = ({ children }) => {
     };
 
     const fetchSedes = () => {
-        getSedes()
+        return getSedes()
         .then((data) =>  setSedes(data))
         .catch((error) => {
             console.error("Error al cargar las sedes", error);

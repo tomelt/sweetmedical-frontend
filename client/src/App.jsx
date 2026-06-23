@@ -17,6 +17,7 @@ import AgendaMedico from './pages/agenda/AgendaMedico';
 import MisTurnos from './pages/mis-turnos/MisTurnos';
 import NuevaDisponibilidad from './pages/disponibilidades/nuevaDisponibilidad/NuevaDisponibilidad';
 import { DisponibilidadesProvider } from './context/DisponibilidadesContext';
+import { ServiciosProvider } from './context/ServiciosContext';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -44,8 +45,6 @@ function App() {
         <Route path="/medico/pacientes" element={<Pacientes />} />
         <Route path="/turnos" element={<BuscarTurnos />} />
         <Route path="/carrito" element={<Carrito />} />
-        <Route path="/medico/servicios" element={<Servicios />} />
-        <Route path="/servicios/modificar" element={<ModificarServicios />} />
         <Route path="/medico/agenda" element={<AgendaMedico />} />
 
         <Route
@@ -59,8 +58,20 @@ function App() {
           <Route path="nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
           <Route path="modificar/:id" element={<ModificarDisponibilidad />} />
         </Route>
-
       </Route>
+
+      <Route 
+        path="/medico/servicios"
+        element = {
+          <ServiciosProvider>
+            <Outlet />
+          </ServiciosProvider>
+        }
+      >
+          <Route index element={<Servicios />} />
+      </Route>
+        
+        <Route path="/servicios/modificar" element={<ModificarServicios />} />
     </Routes>
   );
 }

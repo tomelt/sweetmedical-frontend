@@ -25,11 +25,12 @@ export const getSedes = (medicoId) => {
             return response.data;
         })
         .catch((error) => {
-            console.error("Error fetching disponibilidades", error);
+            console.error("Error fetching sedes", error);
             throw error;
         })
 
 }
+
 // POSTS --------------------------------------------------------------------------------------------------------------------------------
 export const postDisponibilidad = (medicoId, disponibilidad) => {
 
@@ -41,7 +42,7 @@ export const postDisponibilidad = (medicoId, disponibilidad) => {
             return response.data;
         })
         .catch((error) => {
-            console.error("Error posting disponibilidades", error);
+            console.error("Error posting disponibilidad", error);
             throw error;
         })
 
@@ -53,7 +54,7 @@ export const deleteDisponibilidad = (medicoId, disponibilidadId) => {
 
     return axios.delete(`${API_BASE_URL}/medicos/${medicoId}/disponibilidades/${disponibilidadId}`, { headers: { 'Cache-Control': 'no-cache' } })
         .catch((error) => {
-            console.error("Error fetching disponibilidades", error);
+            console.error("Error deleting disponibilidad", error);
             throw error;
         })
 }
@@ -69,7 +70,7 @@ export const patchDisponibilidad = (medicoId, disponibilidadId, disponibilidadMo
             return response.data;
         })
         .catch((error) => {
-            console.error("Error fetching disponibilidades", error);
+            console.error("Error updating disponibilidad", error);
             throw error;
         })
 }
