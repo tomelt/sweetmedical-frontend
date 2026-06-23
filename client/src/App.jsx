@@ -45,21 +45,21 @@ function App() {
         <Route path="/turnos" element={<BuscarTurnos />} />
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/medico/servicios" element={<Servicios />} />
-        <Route path="/disponibilidad/modificar/:id" element={<ModificarDisponibilidad />} />
         <Route path="/servicios/modificar" element={<ModificarServicios />} />
         <Route path="/medico/agenda" element={<AgendaMedico />} />
-        
-        <Route  
+
+        <Route
           path="/medico/disponibilidad"
           element={
             <DisponibilidadesProvider>
               <Outlet />
             </DisponibilidadesProvider>
-         }>
-            <Route index element={<Disponibilidades />} />
-            <Route path="nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
+          }>
+          <Route index element={<Disponibilidades />} />
+          <Route path="nuevaDisponibilidad" element={<NuevaDisponibilidad />} />
+          <Route path="modificar/:id" element={<ModificarDisponibilidad />} />
         </Route>
-      
+
       </Route>
     </Routes>
   );

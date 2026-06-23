@@ -41,7 +41,7 @@ const DisponibilidadItem = ({ disponibilidad }) => {
             <IconButton
               aria-label="modificar disponibilidad"
               size="small"
-              onClick={() => navigate(`/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}
+              onClick={() => navigate(`/medico/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}
             >
               <EditIcon className="icon-edit" fontSize="small" />
             </IconButton>

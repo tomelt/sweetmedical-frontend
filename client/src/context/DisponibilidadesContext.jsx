@@ -12,7 +12,7 @@ export const DisponibilidadesProvider = ({ children }) => {
 
     const fetchDisponibilidades = () => {
         setLoading(true);
-        getDisponibilidades(medicoId)
+        return getDisponibilidades(medicoId)
             .then((data) => setDisponibilidades(data))
             .catch((error) => console.error(error))
             .finally(() => setLoading(false));

@@ -14,7 +14,7 @@ const DisponibilidadPorDia = ({ dia, disponibilidades }) => {
 
             <ol className="disponibilidad-cards-row">
                 {disponibilidades.map(disp => (
-                    <li key={disp._id}>
+                    <li key={disp.id}>
                         <DisponibilidadItem disponibilidad={disp} />
                     </li>
                 ))}
