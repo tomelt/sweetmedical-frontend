@@ -1,42 +1,59 @@
+import './disponibilidadItem.css';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { deleteDisponibilidad } from '../../services/disponibilidadesService';
+import { useDisponibilidades } from '../../context/DisponibilidadesContext';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import DomainIcon from '@mui/icons-material/Domain';
 import RoomIcon from '@mui/icons-material/Room';
 import IconButton from '@mui/material/IconButton';
-import { useNavigate } from 'react-router-dom';
-import './disponibilidadItem.css';
 
 const DisponibilidadItem = ({ disponibilidad }) => {
+
+  const { medicoId, fetchDisponibilidades } = useDisponibilidades();
   const navigate = useNavigate();
+  const [error, setError] = useState(null);
+  
+  const handlerDelete = () => {
+    deleteDisponibilidad(medicoId, disponibilidad.id)
+      .then(() => {     
+        fetchDisponibilidades();
+        navigate('/medico/disponibilidad');
+      })
+      .catch(() => setError('Ocurrió un error al eliminar la disponibilidad.'));
+  }
 
   return (
     <article className="disponibilidad-card" role="article" aria-label="información de la disponibilidad">
       <header className="disponibilidad-card-header">
         <div className="disponibilidad-time">
-        <AccessTimeIcon className="disp-icon" fontSize="small" />
-        <p className="horario">
-          {disponibilidad.horaDesde} - {disponibilidad.horaHasta}
-        </p>
+          <AccessTimeIcon className="disp-icon" fontSize="small" />
+          <p className="horario">
+            {disponibilidad.horaDesde} - {disponibilidad.horaHasta}
+          </p>
+
+          {error && <p className="error-msg">{error}</p>}
         </div>
-        <menu className="disponibilidad-buttons"> 
+        <menu className="disponibilidad-buttons">
           <li>
-          <IconButton
-            aria-label="modificar disponibilidad"
-            size="small"
-            onClick={() => navigate(`/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}
-          >
-            <EditIcon className="icon-edit" fontSize="small" />
-          </IconButton>
+            <IconButton
+              aria-label="modificar disponibilidad"
+              size="small"
+              onClick={() => navigate(`/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}
+            >
+              <EditIcon className="icon-edit" fontSize="small" />
+            </IconButton>
           </li>
           <li>
-          <IconButton
-            aria-label="eliminar disponibilidad"
-            size="small"
-            onClick={() => navigate('/servicios/modificar')}
-          >
-            <DeleteIcon className="icon-delete" fontSize="small" />
-          </IconButton>
+            <IconButton
+              aria-label="eliminar disponibilidad"
+              size="small"
+              onClick={handlerDelete} 
+            >
+              <DeleteIcon className="icon-delete" fontSize="small" />
+            </IconButton>
           </li>
         </menu>
       </header>

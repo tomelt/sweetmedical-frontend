@@ -48,3 +48,12 @@ export const postDisponibilidad = (medicoId, disponibilidad) => {
 
 }
 
+// DELETE -----------------------------------------------------------------------------------------------
+export const deleteDisponibilidad = (medicoId, disponibilidadId) => {
+
+    return  axios.delete(`${API_BASE_URL}/medicos/${medicoId}/disponibilidades/${disponibilidadId}`, {headers: {'Cache-Control': 'no-cache'}})
+            .catch((error) => {
+                console.error("Error fetching disponibilidades", error);
+                throw error;
+            })
+}
