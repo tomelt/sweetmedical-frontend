@@ -22,7 +22,6 @@ const GestionarEspecialidades = () => {
     const handleAgregar = (espId) => {
         postEspecialidad(medicoId, { _id: espId })
             .then(() => fetchEspecialidadesMedico())
-            .then(() => navigate('/medico/servicios'))
             .catch(() => setError('Ocurrió un error al agregar la especialidad.'));
     };
 

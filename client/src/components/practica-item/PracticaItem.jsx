@@ -65,8 +65,8 @@ const PracticaItem = ({ practica }) => {
                 </footer>
             </article>
 
-            <Popup    
-                open={popupOpen}                                       
+            <Popup
+                open={popupOpen}
                 title="Eliminar práctica"
                 message={`¿Querés eliminar "${practica.nombre}"? Esta acción no se puede deshacer.`}
                 confirmText="Eliminar"

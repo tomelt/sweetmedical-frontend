@@ -7,6 +7,7 @@ import { DIAS_SEMANA } from '../../../utils/diasSemana';
 import { useDisponibilidades } from '../../../context/DisponibilidadesContext';
 import { patchDisponibilidad } from '../../../services/disponibilidadesService';
 import { formatHora } from '../../../utils/tiemposUtils';
+import Popup from '../../../components/popup/Popup';
 
 const ModificarDisponibilidad = () => {
     const { medicoId, fetchDisponibilidades, sedes } = useDisponibilidades();
@@ -15,6 +16,7 @@ const ModificarDisponibilidad = () => {
     const { state } = useLocation();
     const disp = state?.disponibilidad;
     const [error, setError] = useState(null);
+    const [popupOpen, setPopupOpen] = useState(false)
 
     const [form, setForm] = useState({
         diaSemana: disp?.diaSemana || '',
@@ -23,7 +25,7 @@ const ModificarDisponibilidad = () => {
         sede: sedes.find(s => s._id === disp?.sede?.id)?._id || disp?.sede?.id || ''
     });
 
-    const handleGuardar = () => {
+    const handleGuardar = () => { 
         const body = {
             diaSemana: form.diaSemana,
             horaDesde: form.horaDesde,
@@ -36,10 +38,12 @@ const ModificarDisponibilidad = () => {
                 return fetchDisponibilidades()
                 .then(() =>  navigate('/medico/disponibilidad') )
             })
-            .catch(() => setError('Ocurrió un error al modificar la disponibilidad.'));
+            .catch(() => setError('Ocurrió un error al modificar la disponibilidad.'))
+            .finally(() => setPopupOpen(false))
     };
     
     return (
+        <>
         <div className='mod-disp-wrapper'>
             <header className='mod-disp-header'>
                 <h2 className='mod-disp-titulo'>Modificar disponibilidad</h2>
@@ -86,12 +90,23 @@ const ModificarDisponibilidad = () => {
 
                         <div className='modificar-buttons'>
                             <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
-                            <button type="button" className="btn btn-danger" onClick={handleGuardar}>Guardar</button>
+                            <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)}>Guardar</button>
                         </div>
                     </form>
                 </CardContent>
             </Card>
         </div>
+
+        <Popup
+        open={popupOpen}
+        title="Modificar diponibilidad"
+        message={`¿Querés modificar la disponibilidad? `}
+        confirmText="Guardar"
+        onConfirm={handleGuardar}
+        onCancel={() => setPopupOpen(false)}
+      />
+
+      </>
     );
 };
 

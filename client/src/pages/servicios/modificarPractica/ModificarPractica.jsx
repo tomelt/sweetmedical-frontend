@@ -5,6 +5,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import { useServicios } from '../../../context/ServiciosContext';
 import { patchPractica } from '../../../services/serviciosService';
+import Popup from '../../../components/popup/Popup';
 
 const ModificarPractica = () => {
     const { medicoId, fetchPracticasMedico } = useServicios();
@@ -12,6 +13,7 @@ const ModificarPractica = () => {
     const { state } = useLocation();
     const practica = state?.practica;
     const [error, setError] = useState(null);
+    const [popupOpen, setPopupOpen] = useState(false)
 
     const [form, setForm] = useState({
         duracionTurnoEnMins: practica?.duracionTurnoEnMins || '',
@@ -19,58 +21,66 @@ const ModificarPractica = () => {
     });
 
     const handleGuardar = () => {
-        console.log('practica:', practica);
-        
         const body = {
-          duracionTurnoEnMins: Number(form.duracionTurnoEnMins),  
-          costo: Number(form.costo)
+            duracionTurnoEnMins: Number(form.duracionTurnoEnMins),
+            costo: Number(form.costo)
         };
 
-        console.log('body:', body);
-
-        return patchPractica(medicoId, practica._id, body)
+        patchPractica(medicoId, practica._id, body)
             .then(() => fetchPracticasMedico())
             .then(() => navigate('/medico/servicios'))
-            .catch(() => setError('Ocurrió un error al modificar la práctica.'));
+            .catch(() => setError('Ocurrió un error al modificar la práctica.'))
+            .finally(() => setPopupOpen(false));
     };
 
     return (
-        <div className='mod-practica-wrapper'>
-            <header className='mod-practica-header'>
-                <h2 className='mod-practica-titulo'>Modificar práctica</h2>
-                <p className='mod-practica-subtitulo'>{practica?.nombre}</p>
-            </header>
-            <Card className='modificar-container'>
-                <CardContent>
-                    {error && <p className="error-msg">{error}</p>}
+        <>
+            <div className='mod-practica-wrapper'>
+                <header className='mod-practica-header'>
+                    <h2 className='mod-practica-titulo'>Modificar práctica</h2>
+                    <p className='mod-practica-subtitulo'>{practica?.nombre}</p>
+                </header>
+                <Card className='modificar-container'>
+                    <CardContent>
+                        {error && <p className="error-msg">{error}</p>}
 
-                    <form className='modificar-form'>
-                        <label className="form-label">Duración (min)</label>
-                        <input
-                            type="number"
-                            className="form-control"
-                            value={form.duracionTurnoEnMins}
-                            min="1"
-                            onChange={(e) => setForm({ ...form, duracionTurnoEnMins: e.target.value })}
-                        />
+                        <form className='modificar-form'>
+                            <label className="form-label">Duración (min)</label>
+                            <input
+                                type="number"
+                                className="form-control"
+                                value={form.duracionTurnoEnMins}
+                                min="1"
+                                onChange={(e) => setForm({ ...form, duracionTurnoEnMins: e.target.value })}
+                            />
 
-                        <label className="form-label">Costo ($)</label>
-                        <input
-                            type="number"
-                            className="form-control"
-                            value={form.costo}
-                            min="0"
-                            onChange={(e) => setForm({ ...form, costo: e.target.value })}
-                        />
+                            <label className="form-label">Costo ($)</label>
+                            <input
+                                type="number"
+                                className="form-control"
+                                value={form.costo}
+                                min="0"
+                                onChange={(e) => setForm({ ...form, costo: e.target.value })}
+                            />
 
-                        <div className='modificar-buttons'>
-                            <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                            <button type="button" className="btn btn-danger" onClick={handleGuardar}>Guardar</button>
-                        </div>
-                    </form>
-                </CardContent>
-            </Card>
-        </div>
+                            <div className='modificar-buttons'>
+                                <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
+                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} >Guardar</button>
+                            </div>
+                        </form>
+                    </CardContent>
+                </Card>
+            </div>
+
+            <Popup
+                open={popupOpen}
+                title="Modificar práctica"
+                message={`¿Querés guardar los cambios en "${practica?.nombre}"?`}
+                confirmText="Guardar"
+                onConfirm={handleGuardar}
+                onCancel={() => setPopupOpen(false)}
+            />
+        </>
     );
 };
 
