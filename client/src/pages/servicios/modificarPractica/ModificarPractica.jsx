@@ -20,6 +20,14 @@ const ModificarPractica = () => {
         costo: practica?.costo || ''
     });
 
+    const huboCambios =
+        Number(form.duracionTurnoEnMins) !== practica?.duracionTurnoEnMins ||
+        Number(form.costo) !== practica?.costo;
+
+    const formularioCompleto = form.duracionTurnoEnMins !== '' && form.costo !== '';
+
+    const puedeGuardar = formularioCompleto && huboCambios;
+
     const handleGuardar = () => {
         const body = {
             duracionTurnoEnMins: Number(form.duracionTurnoEnMins),
@@ -65,7 +73,7 @@ const ModificarPractica = () => {
 
                             <div className='modificar-buttons'>
                                 <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} >Guardar</button>
+                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
                             </div>
                         </form>
                     </CardContent>

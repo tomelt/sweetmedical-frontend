@@ -11,7 +11,7 @@ const Disponibilidades = () => {
 
     const { disponibilidades, loading } = useDisponibilidades();
     const navigate = useNavigate();
-    
+
     return (
         <div className="disponibilidades-page">
             <header className="disp-header">
@@ -37,10 +37,13 @@ const Disponibilidades = () => {
                         (<Skeleton />)
                         :
                         (DIAS_SEMANA.map((dia) => {
-                            const dispDelDia = disponibilidades.filter(d => d.diaSemana === dia);
-                            if (dispDelDia.length === 0) return null;
+                            const dispsDelDia = disponibilidades
+                                .filter(d => d.diaSemana === dia)
+                                .sort((disp1, disp2) => disp1.horaDesde.localeCompare(disp2.horaDesde));
+
+                            if (dispsDelDia.length === 0) return null;
                             return (
-                                <DisponibilidadPorDia key={dia} dia={dia} disponibilidades={dispDelDia} />
+                                <DisponibilidadPorDia key={dia} dia={dia} disponibilidades={dispsDelDia} />
                             );
                         })
                         )

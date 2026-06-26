@@ -3,7 +3,6 @@ import './DisponibilidadPorDia.css'
 import DisponibilidadItem from "../disponibilidad-item/disponibilidadItem"
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
-
 const DisponibilidadPorDia = ({ dia, disponibilidades }) => {
     return (
         <section className="disponibilidad-grupo" role="region" aria-label={`disponibilidades del ${dia}`}>

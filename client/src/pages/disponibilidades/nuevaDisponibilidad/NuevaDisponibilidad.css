@@ -98,6 +98,14 @@
     border-color: #b91c1c;
 }
 
+.modificar-buttons .btn-danger:disabled {
+    background-color: #d1d5db;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
 .error-msg {
     grid-column: 1 / -1;
     font-family: 'DM Sans', sans-serif;
@@ -121,7 +129,7 @@
     }
 
     .modificar-form {
-        grid-template-columns: 1fr;     
+        grid-template-columns: 1fr;
     }
 
     .form-label {

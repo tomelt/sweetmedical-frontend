@@ -21,6 +21,7 @@ const NuevaDisponibilidad = () => {
         horaHasta: '',
         sede: ''
     });
+    const formularioCompleto = form.diaSemana && form.horaDesde && form.horaHasta && form.sede;
 
     const handleGuardar = () => {
         const body = {
@@ -88,7 +89,7 @@ const NuevaDisponibilidad = () => {
 
                             <div className='modificar-buttons'>
                                 <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
-                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)}>Guardar</button>
+                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
                             </div>
                         </form>
                     </CardContent>

@@ -5,7 +5,7 @@ const DisponibilidadesContext = createContext();
 
 export const DisponibilidadesProvider = ({ children }) => {
     const medicoId = '6a39a0e1273713e16856d5d8'
-   
+
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [loading, setLoading] = useState(true);
     const [sedes, setSedes] = useState([]);
@@ -20,15 +20,15 @@ export const DisponibilidadesProvider = ({ children }) => {
 
     const fetchSedes = () => {
         return getSedes()
-        .then((data) =>  setSedes(data))
-        .catch((error) => {
-            console.error("Error al cargar las sedes", error);
-        })
+            .then((data) => setSedes(data))
+            .catch((error) => {
+                console.error("Error al cargar las sedes", error);
+            })
     };
 
-    useEffect(() => { 
+    useEffect(() => {
         fetchDisponibilidades();
-        fetchSedes();       
+        fetchSedes();
     }, []);
 
     return (

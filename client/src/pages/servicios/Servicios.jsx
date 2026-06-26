@@ -8,7 +8,7 @@ import { useServicios } from "../../context/ServiciosContext"
 
 const Servicios = () => {
 
-   const { especialidadesMedico, practicasMedico, loading} = useServicios()
+   const { especialidadesMedico, practicasMedico, loading } = useServicios()
    const navigate = useNavigate()
 
    return (
@@ -34,7 +34,7 @@ const Servicios = () => {
                (<Skeleton />)
                :
                (especialidadesMedico.map((espMedico) => {
-                  const practicas = practicasMedico.filter((p) => 
+                  const practicas = practicasMedico.filter((p) =>
                      p.especialidad === espMedico.especialidad._id
                   )
                   return (

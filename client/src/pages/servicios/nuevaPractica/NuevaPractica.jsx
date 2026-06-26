@@ -46,7 +46,7 @@ const NuevaPractica = () => {
         };
 
         postPractica(medicoId, body)
-            .then(() => { fetchPracticasMedico()})
+            .then(() => { fetchPracticasMedico() })
             .then(() => navigate('/medico/servicios'))
             .catch(() => setError('Ocurrió un error al agregar la práctica.'))
             .finally(() => setPopupOpen(false));

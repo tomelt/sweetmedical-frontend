@@ -9,7 +9,7 @@ const Popup = ({
     onConfirm,
     onCancel,
 }) => {
-    if (!open) return null        
+    if (!open) return null
 
     return (
         <div className="popup-overlay" onClick={onCancel}>
