@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getEspecialidadesSistema, postEspecialidad, deleteEspecialidad } from '../../../services/serviciosService';
 import { useServicios } from '../../../context/ServiciosContext';
+import Popup from '../../../components/popup/Popup';
 
 const GestionarEspecialidades = () => {
     const { medicoId, fetchEspecialidadesMedico, especialidadesMedico } = useServicios();
     const navigate = useNavigate();
     const [especialidades, setEspecialidades] = useState([]);
     const [error, setError] = useState(null);
+    const [popupConfig, setPopupConfig] = useState({ open: false, espId: null, nombre: '' });
 
     useEffect(() => {
         getEspecialidadesSistema()
@@ -25,10 +27,19 @@ const GestionarEspecialidades = () => {
             .catch(() => setError('Ocurrió un error al agregar la especialidad.'));
     };
 
-    const handleEliminar = (espId) => {
-        deleteEspecialidad(medicoId, espId)
+    const handleEliminar = () => {
+        deleteEspecialidad(medicoId, popupConfig.espId)
             .then(() => fetchEspecialidadesMedico())
-            .catch(() => setError('Ocurrió un error al eliminar la especialidad.'));
+            .catch(() => setError('Ocurrió un error al eliminar la especialidad.'))
+            .finally(() => setPopupConfig({ open: false, espId: null, nombre: '' }));
+    };
+
+    const handleEliminarClick = (espId, nombre) => {
+        setPopupConfig({ open: true, espId, nombre });
+    };
+
+    const handleCancelarEliminar = () => {
+        setPopupConfig({ open: false, espId: null, nombre: '' });
     };
 
     return (
@@ -56,10 +67,14 @@ const GestionarEspecialidades = () => {
                                             ))}
                                         </ul>
                                     </div>
-                                    
+
                                     <button
                                         className={`esp-card-btn ${tiene ? 'esp-card-btn--eliminar' : ''}`}
-                                        onClick={() => tiene ? handleEliminar(esp._id || esp.id) : handleAgregar(esp._id || esp.id)}
+                                        onClick={() =>
+                                            tiene
+                                                ? handleEliminarClick(esp._id || esp.id, esp.nombre)
+                                                : handleAgregar(esp._id || esp.id)
+                                        }
                                         aria-label={tiene ? `Eliminar ${esp.nombre}` : `Agregar ${esp.nombre}`}
                                     >
                                         {tiene ? '✕ Eliminar' : '+ Agregar'}
@@ -76,6 +91,16 @@ const GestionarEspecialidades = () => {
                     </footer>
                 </section>
             </div>
+
+            <Popup
+                open={popupConfig.open}
+                title="Eliminar especialidad"
+                message={`¿Querés quitar "${popupConfig.nombre}" de tu perfil?`}
+                confirmText="Sí, eliminar"
+                cancelText="Cancelar"
+                onConfirm={handleEliminar}
+                onCancel={handleCancelarEliminar}
+            />
         </div>
     );
 };
