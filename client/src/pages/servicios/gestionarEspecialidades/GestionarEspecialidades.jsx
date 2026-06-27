@@ -6,7 +6,7 @@ import { useServicios } from '../../../context/ServiciosContext';
 import Popup from '../../../components/popup/Popup';
 
 const GestionarEspecialidades = () => {
-    const { medicoId, fetchEspecialidadesMedico, especialidadesMedico } = useServicios();
+    const { medicoId, fetchEspecialidadesMedico, especialidadesMedico, fetchPracticasMedico } = useServicios();
     const navigate = useNavigate();
     const [especialidades, setEspecialidades] = useState([]);
     const [error, setError] = useState(null);
@@ -29,7 +29,7 @@ const GestionarEspecialidades = () => {
 
     const handleEliminar = () => {
         deleteEspecialidad(medicoId, popupConfig.espId)
-            .then(() => fetchEspecialidadesMedico())
+            .then(() => Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()]))
             .catch(() => setError('Ocurrió un error al eliminar la especialidad.'))
             .finally(() => setPopupConfig({ open: false, espId: null, nombre: '' }));
     };
