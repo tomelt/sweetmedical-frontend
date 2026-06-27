@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.nueva-esp-page {
+    min-height: 100vh;
+    background-color: #f3f4f6;
+    padding: 40px 0;
+}
+
+.nueva-esp-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nueva-esp-header {
+    background-color: #1a2332;
+    padding: 20px 24px;
+}
+
+.nueva-esp-titulo {
+    color: #ffffff;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.nueva-esp-content {
+    background-color: #ffffff;
+    padding: 24px;
+}
+
+.especialidades-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.esp-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background-color: #fff;
+    transition: box-shadow 0.2s ease;
+}
+
+.esp-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.esp-card--tiene {
+    background-color: #f9fafb;
+}
+
+.esp-card-info {
+    flex: 1;
+}
+
+.esp-card-nombre {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a2332;
+    margin: 0 0 8px 0;
+}
+
+.esp-card-practicas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.esp-card-practicas li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: #6b7280;
+    background-color: #f3f4f6;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.esp-card-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    background-color: #1a2332;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.esp-card-btn:hover:not(:disabled) {
+    background-color: #dc2626;
+}
+
+.esp-card-btn--eliminar {
+    background-color: #dc2626;
+}
+
+.esp-card-btn--eliminar:hover {
+    background-color: #b91c1c;
+}
+
+.esp-card-btn--tiene {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.nueva-esp-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.btn-volver {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background-color: transparent;
+    color: #1a2332;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-volver:hover {
+    background-color: #1a2332;
+    color: #ffffff;
+    border-color: #1a2332;
+}
+
+.error-msg {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #dc2626;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .nueva-esp-wrapper {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .nueva-esp-page {
+        padding: 0;
+    }
+
+    .nueva-esp-wrapper {
+        max-width: 100%;
+        border-radius: 0;
+    }
+
+    .esp-card {
+        flex-direction: column;
+    }
+
+    .esp-card-btn {
+        width: 100%;
+    }
+}

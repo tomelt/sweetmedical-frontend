@@ -1,33 +1,87 @@
-import './disponibilidadItem.css'
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import { Link } from "react-router-dom"
+import './disponibilidadItem.css';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import IconButton from '@mui/material/IconButton';
+import { deleteDisponibilidad } from '../../services/disponibilidadesService';
+import { useDisponibilidades } from '../../context/DisponibilidadesContext';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
+import DomainIcon from '@mui/icons-material/Domain';
+import RoomIcon from '@mui/icons-material/Room';
+import IconButton from '@mui/material/IconButton';
+import Popup from '../popup/Popup';
 
 const DisponibilidadItem = ({ disponibilidad }) => {
+
+  const { medicoId, fetchDisponibilidades } = useDisponibilidades();
   const navigate = useNavigate();
+  const [error, setError] = useState(null);
+  const [popupOpen, setPopupOpen] = useState(false)
+
+  const handlerDelete = () => {
+    deleteDisponibilidad(medicoId, disponibilidad.id)
+      .then(() => {
+        return fetchDisponibilidades()
+          .then(() => navigate('/medico/disponibilidad'))
+      })
+      .catch(() => setError('Ocurrió un error al eliminar la disponibilidad.'))
+      .finally(() => setPopupOpen(false))
+  }
 
   return (
-    <Card className='disponibilidad-card' role="article" aria-label="información de la disponibilidad">
-      <CardContent className='disponibilidad-content'>
-        <div className='disponibilidad-info' role="group" aria-label="datos de disponibilidad">
-          <p> {disponibilidad.diaSemana}</p>
-          <p> {disponibilidad.horaDesde} - {disponibilidad.horaHasta} </p>
-          <p> {disponibilidad.sede.nombre}, {disponibilidad.sede.direccion} </p>
-        </div>
-        <div className='disponibilidad-buttons' role="group" aria-label="acciones">
-          <IconButton aria-label="modificar disponibilidad" onClick={() => navigate(`/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}>
-            <EditIcon className='icon-edit' />
-          </IconButton>
-          <IconButton  aria-label="eliminar disponibilidad" onClick={() => navigate(`/servicios/modificar`)}>
-            <DeleteIcon className='icon-delete'/>
-          </IconButton>
-        </div>
-      </CardContent>
-    </Card>
+    <>
+      <article className="disponibilidad-card" role="article" aria-label="información de la disponibilidad">
+        <header className="disponibilidad-card-header">
+          <div className="disponibilidad-time">
+            <AccessTimeIcon className="disp-icon" fontSize="small" />
+            <p className="horario">
+              {disponibilidad.horaDesde} - {disponibilidad.horaHasta}
+            </p>
+
+            {error && <p className="error-msg">{error}</p>}
+          </div>
+          <menu className="disponibilidad-buttons">
+            <li>
+              <IconButton
+                aria-label="modificar disponibilidad"
+                size="small"
+                onClick={() => navigate(`/medico/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}
+              >
+                <EditIcon className="icon-edit" fontSize="small" />
+              </IconButton>
+            </li>
+            <li>
+              <IconButton
+                aria-label="eliminar disponibilidad"
+                size="small"
+                onClick={() => setPopupOpen(true)}
+              >
+                <DeleteIcon className="icon-delete" fontSize="small" />
+              </IconButton>
+            </li>
+          </menu>
+        </header>
+
+        <address className="disponibilidad-sede">
+          <DomainIcon className="disp-icon" />
+          <p className="sede-nombre">{disponibilidad.sede.nombre}</p>
+        </address>
+        <address className="disponibilidad-direccion">
+          <RoomIcon fontSize="small" className="disp-icon" />
+          <p>{disponibilidad.sede.direccion}</p>
+        </address>
+      </article>
+
+
+      <Popup
+        open={popupOpen}
+        title="Eliminar diponibilidad"
+        message={`¿Querés eliminar la disponibilidad? Esta acción no se puede deshacer.`}
+        confirmText="Eliminar"
+        onConfirm={handlerDelete}
+        onCancel={() => setPopupOpen(false)}
+      />
+    </>
   );
 };
 

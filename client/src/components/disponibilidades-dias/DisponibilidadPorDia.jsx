@@ -1,21 +1,25 @@
 import React from "react"
 import './DisponibilidadPorDia.css'
 import DisponibilidadItem from "../disponibilidad-item/disponibilidadItem"
-import Accordion from 'react-bootstrap/Accordion'
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
-const DisponibilidadPorDia  = ({key, dia, disponibilidades, eventKey}) => {
-    return(
-         <Accordion.Item eventKey={eventKey} className="disponibilidad-grupo"  role="region" aria-label="disponibilidades del dia">
-            <Accordion.Header className="disponibilidad-dia-titulo">
-                {dia}
-            </Accordion.Header>
-            <Accordion.Body className="disponibilidad-body" aria-label="disponibilidad">
-                {disponibilidades.map((disp) => (
-                    <DisponibilidadItem key={disp.id} disponibilidad={disp} />
+const DisponibilidadPorDia = ({ dia, disponibilidades }) => {
+    return (
+        <section className="disponibilidad-grupo" role="region" aria-label={`disponibilidades del ${dia}`}>
+            <header className="disponibilidad-dia-label">
+                <h2 className="disponibilidad-dia-titulo">{dia}</h2>
+                <CalendarMonthIcon className="disponibilidad-dia-icon" />
+            </header>
+
+            <ol className="disponibilidad-cards-row">
+                {disponibilidades.map(disp => (
+                    <li key={disp.id}>
+                        <DisponibilidadItem disponibilidad={disp} />
+                    </li>
                 ))}
-            </Accordion.Body>
-        </Accordion.Item>
+            </ol>
+        </section>
     );
-}
+};
 
 export default DisponibilidadPorDia

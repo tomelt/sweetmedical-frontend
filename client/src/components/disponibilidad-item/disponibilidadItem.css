@@ -1,91 +1,121 @@
-.disponibilidad-card {
+.disponibilidad-buttons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 20px;
-    border-bottom: 1px solid #f0f0f0;
-    background-color: #ffffff;
-    transition: background-color 0.2s ease;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    width: 100%;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.disponibilidad-buttons li {
+    display: contents;
+}
+
+.disponibilidad-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 1rem 1.25rem;
+    border-left: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.15s ease;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.disponibilidad-card:first-child {
+    border-left: none;
 }
 
 .disponibilidad-card:hover {
-    background-color: #fff5f5;
+    background-color: #f9fafb;
 }
 
-.disponibilidad-content {
+.disponibilidad-card:hover .disponibilidad-buttons {
+    opacity: 1;
+}
+
+.disponibilidad-card-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    width: 100%;
-    padding: 0 !important;
+    justify-content: space-between;
 }
 
-.disponibilidad-info {
+.disponibilidad-time {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.disponibilidad-info p {
+    align-items: center;
+    gap: 8px;
     margin: 0;
-    color: #4e342e;
-    font-family: "Segoe UI", sans-serif;
 }
 
-.disponibilidad-dia {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #dc2626;
-}
-
-.disponibilidad-horario {
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.disponibilidad-sede {
-    font-size: 0.8rem;
-    color: #795548;
-}
-
-.disponibilidad-buttons {
+.disponibilidad-sede,
+.disponibilidad-direccion {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    align-items: flex-start;
+    gap: 8px;
+    font-style: normal;
+    margin: 0;
 }
 
-.disponibilidad-buttons button {
-    min-width: 90px;
-    padding: 3px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    text-transform: none;
+.horario,
+.sede-nombre,
+.disponibilidad-direccion p {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111827;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.horario {
+    font-weight: 700;
+}
+
+.disp-icon {
+    font-size: 16px !important;
+    flex-shrink: 0;
+    color: #6b7280;
+    margin-top: 1px;
+}
+
+.disponibilidad-sede .disp-icon {
+    color: #6b7280;
 }
 
 .icon-edit {
-    color: #3c4e76;
+    color: #374151 !important;
+    font-size: 18px !important;
 }
 
 .icon-delete {
-    color: #d84f4f;
+    color: #dc2626 !important;
+    font-size: 18px !important;
 }
 
-@media (max-width: 480px) {
-    .disponibilidad-content {
-        flex-direction: row;         
-        align-items: center;
+@media (max-width: 768px) {
+    .disponibilidad-card {
+        border-left: none;
+        border-top: 1px solid #e0e0e0;
+        min-width: unset;
     }
 
-    .disponibilidad-info p {
-        font-size: 0.8rem;          
+    .disponibilidad-card:first-child {
+        border-top: none;
     }
 
-    .disponibilidad-buttons button {
-        min-width: 70px;
-        font-size: 0.7rem;
-        padding: 2px 8px;
+    .disponibilidad-buttons {
+        opacity: 1;
+    }
+
+    .horario,
+    .sede-nombre,
+    .disponibilidad-direccion p {
+        font-size: 15px;
+    }
+
+    .disponibilidad-dia-titulo {
+        font-size: 22px;
     }
 }

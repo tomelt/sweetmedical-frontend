@@ -1,46 +1,144 @@
-/* ModificarDisponibilidad.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
 
-.modificar-container {
-    max-width: 500px;
-    margin: 40px auto !important;
-    border-radius: 12px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+.mod-disp-page {
+    min-height: 100vh;
+    background-color: #f3f4f6;
+    padding: 40px 0;
 }
 
-.modificar-titulo {
-    color: #dc2626;
-    text-align: center;
+.mod-disp-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mod-disp-header {
+    background-color: #1a2332;
+    padding: 20px 24px;
+}
+
+.mod-disp-titulo {
+    color: #ffffff;
+    font-family: 'Fraunces', serif;
     font-weight: 700;
-    font-family: "Poppins", sans-serif;
-    margin: 0 0 20px 0;
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.modificar-container {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
 .modificar-form {
     display: grid;
-    grid-template-columns: 140px 1fr; 
+    grid-template-columns: 140px 1fr;
     align-items: center;
     gap: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #1a2332;
+}
+
+.form-label {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    color: #1a2332;
+}
+
+.form-control,
+.form-select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: #1a2332;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #1a2332;
+    box-shadow: 0 0 0 2px rgba(26, 35, 50, 0.1);
+    outline: none;
 }
 
 .modificar-buttons {
-    grid-column: 1 / -1;  
+    grid-column: 1 / -1;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 16px;
 }
 
+.modificar-buttons .btn-outline-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    border-color: #d1d5db;
+    color: #1a2332;
+    transition: all 0.2s ease;
+}
+
+.modificar-buttons .btn-outline-secondary:hover {
+    background-color: #1a2332;
+    border-color: #1a2332;
+    color: #ffffff;
+}
+
+.modificar-buttons .btn-danger {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: #dc2626;
+    border-color: #dc2626;
+    transition: all 0.2s ease;
+}
+
+.modificar-buttons .btn-danger:hover {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.modificar-buttons .btn-danger:disabled {
+    background-color: #d1d5db;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.error-msg {
+    grid-column: 1 / -1;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #dc2626;
+    margin-bottom: 8px;
+}
+
 @media (max-width: 768px) {
-    .modificar-container {
-        margin: 20px auto !important;
+    .mod-disp-wrapper {
         max-width: 90%;
+        margin: 20px auto;
     }
 }
 
 @media (max-width: 480px) {
-    .modificar-container {
-        margin: 12px !important;
+    .mod-disp-wrapper {
         max-width: 100%;
+        margin: 12px;
+        border-radius: 8px;
+    }
+
+    .modificar-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-label {
+        margin-bottom: 0;
     }
 
     .modificar-buttons {

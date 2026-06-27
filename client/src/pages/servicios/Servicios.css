@@ -1,54 +1,47 @@
-s.servicios-container {
-    min-height: 100vh;
-    width: 100%;
-    padding: 32px 40px;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.servicios-container {
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 1rem;
+    font-family: 'DM Sans', sans-serif;
 }
 
-.servicios-button {
-    width: 100%;
+.servicios-header {
     display: flex;
-    justify-content: flex-end;
-    gap: 4px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
 }
 
-.servicios-edit-icon {
+.servicios-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
     color: #111827;
+    margin: 0;
+}
+
+.servicios-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin: 4px 0 0;
 }
 
 @media (max-width: 768px) {
     .servicios-container {
-        padding: 20px 16px;
-        gap: 12px;
+        padding: 1rem;
+    }
+
+    .servicios-title {
+        font-size: 1.25rem;
     }
 }
 
 @media (max-width: 480px) {
     .servicios-container {
-        padding: 12px 8px;
-        gap: 8px;
-    }
-}
-
-
-@media (max-width: 768px) {
-    .servicios-button {
-        gap: 2px;
-    }
-
-    .servicios-edit-icon {
-        font-size: 1.2rem !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .servicios-button {
-        gap: 0;
-    }
-
-    .servicios-edit-icon {
-        font-size: 1rem !important;
+        padding: 0.75rem;
     }
 }

@@ -1,37 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.disponibilidad-cards-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.disponibilidad-cards-row li {
+    display: contents;
+}
+
 .disponibilidad-grupo {
-    border-left: none !important;
-    border-right: none !important;
-    border-radius: 0 !important;
-    border-bottom: 1px solid #f0f0f0 !important;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
 }
 
-.disponibilidad-grupo .accordion-button {
-    background-color: #111827;
-    color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 700;
-    font-family: "Poppins", sans-serif;
-    box-shadow: none !important;
-    border: none !important;
+.disponibilidad-dia-label {
+    background-color: #f4f5f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid #e0e0e0;
 }
 
-.disponibilidad-grupo .accordion-button:not(.collapsed) {
-    background-color: #dc2626;
-    color: #ffffff;
-    box-shadow: none !important;
+.disponibilidad-dia-titulo {
+    font-size: 20px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: #111827;
 }
 
-.disponibilidad-grupo .accordion-button::after {
-    filter: brightness(0) invert(1);   
+.disponibilidad-dia-icon {
+    color: #9ca3af !important;
+    font-size: 20px !important;
 }
 
-.disponibilidad-body {
-    padding: 0 !important;
+.disponibilidad-cards-row {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    overflow-x: auto;
 }
 
-@media (max-width: 480px) {
-    .disponibilidad-grupo .accordion-button {
-        font-size: 0.95rem;
-        padding: 10px 16px;
+@media (max-width: 768px) {
+    .disponibilidad-grupo {
+        grid-template-columns: 1fr;
+    }
+
+    .disponibilidad-dia-label {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 0.75rem 1rem;
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+        gap: 8px;
+    }
+
+    .disponibilidad-dia-titulo {
+        font-size: 16px;
+    }
+
+    .disponibilidad-cards-row {
+        flex-direction: column;
     }
 }

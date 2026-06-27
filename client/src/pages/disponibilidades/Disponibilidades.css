@@ -1,51 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.disponibilidades-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f4f5f7;
+}
+
+.disp-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.disp-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.disp-header-title {
+  font-family: 'Fraunces', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.disp-header p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0;
+}
+
+.disp-header-btn {
+  color: #111827 !important;
+  flex-shrink: 0;
+}
+
 .disponibilidades {
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    padding-top: 40px;
-    padding-left: 40px;
-    padding-right: 40px;
-}
-
-.disponibilidades .accordion {
-    width: 100%;
-}
-
-.fab-agregar {
-    position: fixed !important;
-    bottom: 32px !important;
-    right: 32px !important;
-    background-color: #111827 !important;
-    color: #ffffff !important;
-}
-
-.fab-agregar:hover {
-    background-color: #8e0000 !important;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 @media (max-width: 768px) {
-    .fab-agregar {
-        bottom: 24px !important;
-        right: 24px !important;
-    }
-}
+  .disp-header {
+    padding: 1rem;
+  }
 
-@media (max-width: 480px) {
-    .fab-agregar {
-        bottom: 16px !important;
-        right: 16px !important;
-    }
-}
+  .disp-header-title {
+    font-size: 18px;
+  }
 
-@media (max-width: 768px) {
-    .disponibilidades {
-        padding: 20px;
-    }
-}
+  .disp-header p {
+    font-size: 12px;
+  }
 
-@media (max-width: 480px) {
-    .disponibilidades {
-        padding: 12px;
-    }
+  .disponibilidades {
+    padding: 1rem;
+  }
 }

@@ -1,51 +1,57 @@
-import React, { useEffect, useState } from 'react';
 import './Disponibilidades.css'
-import { getDisponibilidades } from '../../mockdata/disponibilidadesMock';
+import { useNavigate } from 'react-router-dom';
 import DisponibilidadPorDia from '../../components/disponibilidades-dias/DisponibilidadPorDia';
-import { ThemeProvider } from "@mui/material/styles";
-import Accordion from 'react-bootstrap/Accordion';
-import Fab from '@mui/material/Fab';
+import Skeleton from "../../components/disponibilidad-skeleton/Skeleton"
 import AddIcon from '@mui/icons-material/Add';
-import { Navigate, useNavigate } from 'react-router-dom';
+import IconButton from '@mui/material/IconButton';
+import { useDisponibilidades } from '../../context/DisponibilidadesContext';
+import { DIAS_SEMANA } from '../../utils/diasSemana';
+
 const Disponibilidades = () => {
-    const navigate = useNavigate()
 
-    const dias = [
-        "Lunes",
-        "Martes",
-        "Miercoles",
-        "Jueves",
-        "Viernes",
-        "Sabado",
-        "Domingo"
-    ]
-
-    const [disponibilidades, setDisponibilidades] = useState([])
-
-    useEffect(() => {
-        getDisponibilidades().then((data) => {
-            setDisponibilidades(data);
-        })
-    }, [])
+    const { disponibilidades, loading } = useDisponibilidades();
+    const navigate = useNavigate();
 
     return (
-        <div className='disponibilidades' role="main" aria-label="disponibilidades del médico">
-            <Accordion aria-label="disponibilidades agrupadas por día">
-                {dias.map((dia, index) => {
-                    const dispDelDia = disponibilidades.filter((d) => d.diaSemana === dia)
-                    if (dispDelDia.length === 0) return null;
-                    return (
-                        <DisponibilidadPorDia key={dia} dia={dia} disponibilidades={dispDelDia} eventKey={String(index)} />
-                    )
+        <div className="disponibilidades-page">
+            <header className="disp-header">
+                <div className="disp-header-text">
+                    <h1 className="disp-header-title">
+                        Mis disponibilidades
+                    </h1>
+                    <p> Definí tus horarios de atención y configurá las sedes donde querés atender. </p>
+                </div>
+                <IconButton
+                    className="disp-header-btn"
+                    aria-label="agregar disponibilidad"
+                    onClick={() => navigate('/medico/disponibilidad/nuevaDisponibilidad')}
+                >
+                    <AddIcon />
+                </IconButton>
+            </header>
 
-                })}
-            </Accordion>
+            <main className="disponibilidades" role="main" aria-label="disponibilidades del médico">
+                {
+                    loading
+                        ?
+                        (<Skeleton />)
+                        :
+                        (DIAS_SEMANA.map((dia) => {
+                            const dispsDelDia = disponibilidades
+                                .filter(d => d.diaSemana === dia)
+                                .sort((disp1, disp2) => disp1.horaDesde.localeCompare(disp2.horaDesde));
 
-            <Fab className='fab-agregar'  aria-label="agregar disponibilidad" onClick={() => navigate(`/servicios/modificar`)}>
-                <AddIcon />
-            </Fab>
+                            if (dispsDelDia.length === 0) return null;
+                            return (
+                                <DisponibilidadPorDia key={dia} dia={dia} disponibilidades={dispsDelDia} />
+                            );
+                        })
+                        )
+                }
+
+            </main>
         </div>
-    )
-}
+    );
+};
 
 export default Disponibilidades;
