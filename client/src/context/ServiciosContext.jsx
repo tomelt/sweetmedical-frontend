@@ -12,6 +12,7 @@ export const ServiciosProvider = ({ children }) => {
 
 
     const fetchEspecialidadesMedico = () => {
+        
         return getEspecialidades(medicoId)
             .then((data) => setEspecialidadesMedico(data))
             .catch((error) => console.error(error))
@@ -26,8 +27,8 @@ export const ServiciosProvider = ({ children }) => {
 
     useEffect(() => {
         Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()])
-            .then(() => setLoading(false))
-            .catch((error) => console.error(error));
+            .catch((error) => console.error(error))
+            .finally(() => setLoading(false));
     }, []);
 
     return (

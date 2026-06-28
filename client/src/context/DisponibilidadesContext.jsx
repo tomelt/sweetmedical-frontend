@@ -9,6 +9,7 @@ export const DisponibilidadesProvider = ({ children }) => {
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [loading, setLoading] = useState(true);
     const [sedes, setSedes] = useState([]);
+    const [loadingSedes, setLoadingSedes] = useState(true);
 
     const fetchDisponibilidades = () => {
         setLoading(true);
@@ -19,11 +20,13 @@ export const DisponibilidadesProvider = ({ children }) => {
     };
 
     const fetchSedes = () => {
+        setLoadingSedes(true);
         return getSedes()
             .then((data) => setSedes(data))
             .catch((error) => {
                 console.error("Error al cargar las sedes", error);
             })
+            .finally(() => setLoadingSedes(false));
     };
 
     useEffect(() => {
@@ -32,7 +35,7 @@ export const DisponibilidadesProvider = ({ children }) => {
     }, []);
 
     return (
-        <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId }}>
+        <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId, loadingSedes }}>
             {children}
         </DisponibilidadesContext.Provider>
     );

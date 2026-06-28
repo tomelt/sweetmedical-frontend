@@ -4,18 +4,21 @@ import { useNavigate } from 'react-router-dom';
 import { getEspecialidadesSistema, postEspecialidad, deleteEspecialidad } from '../../../services/serviciosService';
 import { useServicios } from '../../../context/ServiciosContext';
 import Popup from '../../../components/popup/Popup';
+import Spinner from '../../../components/spinner/Spinner';
 
 const GestionarEspecialidades = () => {
-    const { medicoId, fetchEspecialidadesMedico, especialidadesMedico, fetchPracticasMedico } = useServicios();
+    const { medicoId, fetchEspecialidadesMedico, especialidadesMedico, fetchPracticasMedico, loading } = useServicios();
     const navigate = useNavigate();
     const [especialidades, setEspecialidades] = useState([]);
     const [error, setError] = useState(null);
     const [popupConfig, setPopupConfig] = useState({ open: false, espId: null, nombre: '' });
+    const [loadingEspecialidades, setLoadingEspecialidades] = useState(true);
 
     useEffect(() => {
         getEspecialidadesSistema()
             .then((data) => setEspecialidades(data))
-            .catch(() => setError('No se pudieron cargar las especialidades.'));
+            .catch(() => setError('No se pudieron cargar las especialidades.'))
+            .finally(() => setLoadingEspecialidades(false))
     }, []);
 
     const yaLaTiene = (espId) =>
@@ -52,38 +55,42 @@ const GestionarEspecialidades = () => {
                 <section className='nueva-esp-content'>
                     {error && <p className="error-msg" role="alert">{error}</p>}
 
-                    <ol className='especialidades-lista'>
-                        {especialidades.map((esp) => {
-                            const tiene = yaLaTiene(esp._id || esp.id);
-                            return (
-                                <li key={esp._id || esp.id} className={`esp-card ${tiene ? 'esp-card--tiene' : ''}`}>
-                                    <div className='esp-card-info'>
-                                        <h3 className='esp-card-nombre'>{esp.nombre}</h3>
-                                        <ul className='esp-card-practicas' aria-label={`Prácticas de ${esp.nombre}`}>
-                                            {esp.practicas.map((p) => (
-                                                <li key={p._id || p.id || p}>
-                                                    {p.nombre || p}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
+                    {(loading || loadingEspecialidades)
+                        ? <Spinner />
+                        : (
+                            <ol className='especialidades-lista'>
+                                {especialidades.map((esp) => {
+                                    const tiene = yaLaTiene(esp._id || esp.id);
+                                    return (
+                                        <li key={esp._id || esp.id} className={`esp-card ${tiene ? 'esp-card--tiene' : ''}`}>
+                                            <div className='esp-card-info'>
+                                                <h3 className='esp-card-nombre'>{esp.nombre}</h3>
+                                                <ul className='esp-card-practicas' aria-label={`Prácticas de ${esp.nombre}`}>
+                                                    {esp.practicas.map((p) => (
+                                                        <li key={p._id || p.id || p}>
+                                                            {p.nombre || p}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
 
-                                    <button
-                                        className={`esp-card-btn ${tiene ? 'esp-card-btn--eliminar' : ''}`}
-                                        onClick={() =>
-                                            tiene
-                                                ? handleEliminarClick(esp._id || esp.id, esp.nombre)
-                                                : handleAgregar(esp._id || esp.id)
-                                        }
-                                        aria-label={tiene ? `Eliminar ${esp.nombre}` : `Agregar ${esp.nombre}`}
-                                    >
-                                        {tiene ? '✕ Eliminar' : '+ Agregar'}
-                                    </button>
-                                </li>
-                            );
-                        })}
-                    </ol>
-
+                                            <button
+                                                className={`esp-card-btn ${tiene ? 'esp-card-btn--eliminar' : ''}`}
+                                                onClick={() =>
+                                                    tiene
+                                                        ? handleEliminarClick(esp._id || esp.id, esp.nombre)
+                                                        : handleAgregar(esp._id || esp.id)
+                                                }
+                                                aria-label={tiene ? `Eliminar ${esp.nombre}` : `Agregar ${esp.nombre}`}
+                                            >
+                                                {tiene ? '✕ Eliminar' : '+ Agregar'}
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        )}
+                        
                     <footer className='nueva-esp-actions'>
                         <button className='btn-volver' onClick={() => navigate('/medico/servicios')}>
                             Volver

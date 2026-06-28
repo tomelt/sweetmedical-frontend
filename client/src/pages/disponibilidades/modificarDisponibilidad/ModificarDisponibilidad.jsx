@@ -1,6 +1,6 @@
 import './ModificarDisponibilidad.css'
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import { DIAS_SEMANA } from '../../../utils/diasSemana';
@@ -8,9 +8,10 @@ import { useDisponibilidades } from '../../../context/DisponibilidadesContext';
 import { patchDisponibilidad } from '../../../services/disponibilidadesService';
 import { formatHora } from '../../../utils/tiemposUtils';
 import Popup from '../../../components/popup/Popup';
+import Spinner from '../../../components/spinner/Spinner';
 
 const ModificarDisponibilidad = () => {
-    const { medicoId, fetchDisponibilidades, sedes } = useDisponibilidades();
+    const { medicoId, fetchDisponibilidades, sedes, loadingSedes } = useDisponibilidades();
     const { id } = useParams();
     const navigate = useNavigate();
     const { state } = useLocation();
@@ -22,8 +23,17 @@ const ModificarDisponibilidad = () => {
         diaSemana: disp?.diaSemana || '',
         horaDesde: formatHora(disp?.horaDesde),
         horaHasta: formatHora(disp?.horaHasta),
-        sede: sedes.find(s => s._id === disp?.sede?.id)?._id || disp?.sede?.id || ''
+        sede: ''
     });
+
+    useEffect(() => {
+        if (!loadingSedes) {
+            setForm(prev => ({
+                ...prev,
+                sede: sedes.find(s => s._id === disp?.sede?.id)?._id || disp?.sede?.id || ''
+            }));
+        }
+    },  [loadingSedes, sedes, disp?.sede?.id]);
 
     const huboCambios =
         form.diaSemana !== disp?.diaSemana ||
@@ -58,54 +68,57 @@ const ModificarDisponibilidad = () => {
                 <header className='mod-disp-header'>
                     <h2 className='mod-disp-titulo'>Modificar disponibilidad</h2>
                 </header>
+                {loadingSedes
+                    ? <Spinner />
+                    : (
+                        < Card className='modificar-container'>
+                            <CardContent>
+                                {error && <p className="error-msg">{error}</p>}
 
-                <Card className='modificar-container'>
-                    <CardContent>
-                        {error && <p className="error-msg">{error}</p>}
+                                <form className='modificar-form'>
+                                    <label className="form-label">Día</label>
+                                    <select
+                                        className="form-select"
+                                        value={form.diaSemana}
+                                        onChange={(e) => setForm({ ...form, diaSemana: e.target.value })}
+                                    >
+                                        <option value="">Seleccioná un día</option>
+                                        {DIAS_SEMANA.map((dia) => (
+                                            <option key={dia} value={dia}>{dia}</option>
+                                        ))}
+                                    </select>
 
-                        <form className='modificar-form'>
-                            <label className="form-label">Día</label>
-                            <select
-                                className="form-select"
-                                value={form.diaSemana}
-                                onChange={(e) => setForm({ ...form, diaSemana: e.target.value })}
-                            >
-                                <option value="">Seleccioná un día</option>
-                                {DIAS_SEMANA.map((dia) => (
-                                    <option key={dia} value={dia}>{dia}</option>
-                                ))}
-                            </select>
+                                    <label className="form-label">Hora desde</label>
+                                    <input type="time" className="form-control" value={form.horaDesde}
+                                        onChange={(e) => setForm({ ...form, horaDesde: e.target.value })} />
 
-                            <label className="form-label">Hora desde</label>
-                            <input type="time" className="form-control" value={form.horaDesde}
-                                onChange={(e) => setForm({ ...form, horaDesde: e.target.value })} />
+                                    <label className="form-label">Hora hasta</label>
+                                    <input type="time" className="form-control" value={form.horaHasta}
+                                        onChange={(e) => setForm({ ...form, horaHasta: e.target.value })} />
 
-                            <label className="form-label">Hora hasta</label>
-                            <input type="time" className="form-control" value={form.horaHasta}
-                                onChange={(e) => setForm({ ...form, horaHasta: e.target.value })} />
+                                    <label className="form-label">Sede</label>
+                                    <select
+                                        className="form-select"
+                                        value={form.sede}
+                                        onChange={(e) => setForm({ ...form, sede: e.target.value })}
+                                    >
+                                        <option value="">Seleccioná una sede</option>
+                                        {sedes.map((sede) => (
+                                            <option key={sede._id} value={sede._id}>
+                                                {sede.nombre} - {sede.direccion}
+                                            </option>
+                                        ))}
+                                    </select>
 
-                            <label className="form-label">Sede</label>
-                            <select
-                                className="form-select"
-                                value={form.sede}
-                                onChange={(e) => setForm({ ...form, sede: e.target.value })}
-                            >
-                                <option value="">Seleccioná una sede</option>
-                                {sedes.map((sede) => (
-                                    <option key={sede._id} value={sede._id}>
-                                        {sede.nombre} - {sede.direccion}
-                                    </option>
-                                ))}
-                            </select>
-
-                            <div className='modificar-buttons'>
-                                <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
-                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
-                            </div>
-                        </form>
-                    </CardContent>
-                </Card>
-            </div>
+                                    <div className='modificar-buttons'>
+                                        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
+                                        <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
+                                    </div>
+                                </form>
+                            </CardContent>
+                        </Card>
+                    )}
+            </div >
 
             <Popup
                 open={popupOpen}

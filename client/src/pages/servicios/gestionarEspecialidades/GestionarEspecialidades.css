@@ -30,6 +30,9 @@
 .nueva-esp-content {
     background-color: #ffffff;
     padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .especialidades-lista {

@@ -114,6 +114,14 @@
     margin-bottom: 8px;
 }
 
+.spinner {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    width: 100%;
+    background-color: #ffffff;
+}
+
 @media (max-width: 768px) {
     .nueva-disp-wrapper {
         max-width: 90%;
