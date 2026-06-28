@@ -112,7 +112,7 @@ const ModificarDisponibilidad = () => {
 
                                     <div className='modificar-buttons'>
                                         <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
-                                        <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
+                                        <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
                                     </div>
                                 </form>
                             </CardContent>
@@ -123,8 +123,8 @@ const ModificarDisponibilidad = () => {
             <Popup
                 open={popupOpen}
                 title="Modificar diponibilidad"
-                message={`¿Querés modificar la disponibilidad? `}
-                confirmText="Guardar"
+                message={`Confirme que desea modificar esta disponibilidad. Tenga en cuenta que los turnos ya reservados no se verán afectados por este cambio.`}
+                confirmText="Modificar"
                 onConfirm={handleGuardar}
                 onCancel={() => setPopupOpen(false)}
             />

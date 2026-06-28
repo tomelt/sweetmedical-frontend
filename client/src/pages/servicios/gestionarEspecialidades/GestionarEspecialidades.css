@@ -17,6 +17,7 @@
 .nueva-esp-header {
     background-color: #1a2332;
     padding: 20px 24px;
+    text-align: center;
 }
 
 .nueva-esp-titulo {
@@ -106,7 +107,7 @@
 }
 
 .esp-card-btn:hover:not(:disabled) {
-    background-color: #dc2626;
+    background-color:  #94a3b8;
 }
 
 .esp-card-btn--eliminar {

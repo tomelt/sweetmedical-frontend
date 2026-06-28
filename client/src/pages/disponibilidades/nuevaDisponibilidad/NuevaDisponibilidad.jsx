@@ -47,7 +47,7 @@ const NuevaDisponibilidad = () => {
         <>
             <div className='nueva-disp-wrapper'>
                 <header className='nueva-disp-header'>
-                    <h2 className='nueva-disp-titulo'>Nueva disponibilidad</h2>
+                    <h2 className='nueva-disp-titulo'>Agregar disponibilidad</h2>
                 </header>
                 {loadingSedes
                     ? (<div className ='spinner'> <Spinner/> </div>)
@@ -93,7 +93,7 @@ const NuevaDisponibilidad = () => {
 
                                     <div className='modificar-buttons'>
                                         <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>Cancelar</button>
-                                        <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
+                                        <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
                                     </div>
                                 </form>
                             </CardContent>
@@ -103,8 +103,8 @@ const NuevaDisponibilidad = () => {
             <Popup
                 open={popupOpen}
                 title="Agregar disponibilidad"
-                message={`¿Querés agregar la disponibilidad?`}
-                confirmText="Agregar"
+                message={`Confirme que desea agregar esta disponibilidad. A partir de ese momento, los pacientes podrán reservar turnos en este horario.`}
+                confirmText="Confirmar"
                 onConfirm={handleGuardar}
                 onCancel={() => setPopupOpen(false)}
             />

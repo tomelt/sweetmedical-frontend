@@ -76,7 +76,7 @@ const DisponibilidadItem = ({ disponibilidad }) => {
       <Popup
         open={popupOpen}
         title="Eliminar diponibilidad"
-        message={`¿Querés eliminar la disponibilidad? Esta acción no se puede deshacer.`}
+        message={`Confirme que desea eliminar esta disponibilidad. Los turnos ya reservados no se verán afectados, pero no se podrán reservar nuevos turnos en este horario.`}
         confirmText="Eliminar"
         onConfirm={handlerDelete}
         onCancel={() => setPopupOpen(false)}

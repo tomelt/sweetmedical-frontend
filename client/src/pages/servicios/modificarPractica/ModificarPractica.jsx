@@ -73,7 +73,7 @@ const ModificarPractica = () => {
 
                             <div className='modificar-buttons'>
                                 <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
+                                <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
                             </div>
                         </form>
                     </CardContent>
@@ -83,8 +83,8 @@ const ModificarPractica = () => {
             <Popup
                 open={popupOpen}
                 title="Modificar práctica"
-                message={`¿Querés guardar los cambios en "${practica?.nombre}"?`}
-                confirmText="Guardar"
+                message={`Confirme que desea modificar la práctica ${practica?.nombre}. Tenga en cuenta que estos cambios solo se verán reflejados en los turnos futuros.`}
+                confirmText="Modificar"
                 onConfirm={handleGuardar}
                 onCancel={() => setPopupOpen(false)}
             />

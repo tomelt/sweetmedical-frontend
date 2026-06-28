@@ -102,9 +102,8 @@ const GestionarEspecialidades = () => {
             <Popup
                 open={popupConfig.open}
                 title="Eliminar especialidad"
-                message={`¿Querés quitar "${popupConfig.nombre}" de tu perfil?`}
-                confirmText="Sí, eliminar"
-                cancelText="Cancelar"
+                message={`Confirme que desea eliminar la especialidad ${popupConfig.nombre} de su perfil. Esta acción eliminará también todas las prácticas asociadas y no podrá deshacerse.`}
+                confirmText="Eliminar"
                 onConfirm={handleEliminar}
                 onCancel={handleCancelarEliminar}
             />

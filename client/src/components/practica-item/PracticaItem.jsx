@@ -68,7 +68,7 @@ const PracticaItem = ({ practica }) => {
             <Popup
                 open={popupOpen}
                 title="Eliminar práctica"
-                message={`¿Querés eliminar "${practica.nombre}"? Esta acción no se puede deshacer.`}
+                message={`Confirme que desea eliminar la práctica ${practica.nombre}. Los turnos ya reservados no se verán afectados, pero no se podrán reservar nuevos turnos para esta práctica.`}
                 confirmText="Eliminar"
                 onConfirm={handleEliminar}
                 onCancel={() => setPopupOpen(false)}

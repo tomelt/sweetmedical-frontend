@@ -23,6 +23,7 @@ const Servicios = () => {
             <IconButton
                aria-label="Agregar especialidad"
                onClick={() => navigate("/medico/servicios/nuevaEspecialidad")}
+               sx={{ color: '#111827' }}
             >
                <AddIcon />
             </IconButton>

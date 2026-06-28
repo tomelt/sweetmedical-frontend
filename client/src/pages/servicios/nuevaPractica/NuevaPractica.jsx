@@ -26,6 +26,8 @@ const NuevaPractica = () => {
         costo: ''
     });
 
+    const formularioCompleto = form.practicaId && form.duracionTurnoEnMins && form.costo;
+
     const practicasDisponibles = () => {
         const espMedico = especialidadesMedico.find(
             e => e.especialidad._id === especialidadId || e.especialidad.id === especialidadId
@@ -104,7 +106,7 @@ const NuevaPractica = () => {
 
                                     <div className='modificar-buttons'>
                                         <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                                        <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!form.practicaId}>Guardar</button>
+                                        <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
                                     </div>
                                 </form>
                             </CardContent>
@@ -114,9 +116,9 @@ const NuevaPractica = () => {
 
             <Popup
                 open={popupOpen}
-                title="Confirmar nueva práctica"
-                message="¿Querés guardar esta práctica?"
-                confirmText="Guardar"
+                title="Agregar práctica"
+                message="Confirme que desea agregar esta práctica. A partir de ese momento, los pacientes podrán reservar turnos para la misma."
+                confirmText="Confirmar"
                 onConfirm={handleGuardar}
                 onCancel={() => setPopupOpen(false)}
             />
