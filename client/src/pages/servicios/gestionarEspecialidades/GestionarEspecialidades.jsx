@@ -6,6 +6,7 @@ import { useServicios } from '../../../context/ServiciosContext';
 import Popup from '../../../components/popup/Popup';
 import Spinner from '../../../components/spinner/Spinner';
 import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
+import { mensajeDeError } from '../../../utils/erroresUtils';
 
 const GestionarEspecialidades = () => {
     const { medicoId, fetchEspecialidadesMedico, especialidadesMedico, fetchPracticasMedico, loading } = useServicios();
@@ -28,34 +29,18 @@ const GestionarEspecialidades = () => {
     const handleAgregar = (espId) => {
         postEspecialidad(medicoId, { _id: espId })
             .then(() => fetchEspecialidadesMedico())
-            .catch((err) => {
-                if (err.tipo === 'conexion' || err.status >= 500) {
-                    setError('No pudimos agregar la especialidad. Intentá más tarde.');
-                } else {
-                    setError(err.message);
-                }
-            });
+            .catch((err) => setError(mensajeDeError(err, 'No pudimos agregar la especialidad. Intentá más tarde.')))
     };
 
     const handleEliminar = () => {
         deleteEspecialidad(medicoId, popupConfig.espId)
             .then(() => Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()]))
-            .catch((err) => {
-                if (err.tipo === 'conexion' || err.status >= 500) {
-                    setError('No pudimos eliminar la especialidad. Intentá más tarde.');
-                } else {
-                    setError(err.message);
-                }
-            })
+            .catch((err) => setError(mensajeDeError(err, 'No pudimos eliminar la especialidad. Intentá más tarde.')))
             .finally(() => setPopupConfig({ open: false, espId: null, nombre: '' }));
     };
 
     const handleEliminarClick = (espId, nombre) => {
         setPopupConfig({ open: true, espId, nombre });
-    };
-
-    const handleCancelarEliminar = () => {
-        setPopupConfig({ open: false, espId: null, nombre: '' });
     };
 
     return (
@@ -118,7 +103,7 @@ const GestionarEspecialidades = () => {
                 message={`Confirme que desea eliminar la especialidad ${popupConfig.nombre} de su perfil. Esta acción eliminará también todas las prácticas asociadas y no podrá deshacerse.`}
                 confirmText="Eliminar"
                 onConfirm={handleEliminar}
-                onCancel={handleCancelarEliminar}
+                onCancel={() => { setPopupConfig({ open: false, espId: null, nombre: '' });}}
             />
         </div>
     );

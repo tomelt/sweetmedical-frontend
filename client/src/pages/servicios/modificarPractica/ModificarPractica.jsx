@@ -1,25 +1,26 @@
 import './ModificarPractica.css'
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useState } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import { useServicios } from '../../../context/ServiciosContext';
 import { patchPractica } from '../../../services/serviciosService';
 import Popup from '../../../components/popup/Popup';
 import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
+import { mensajeDeError } from '../../../utils/erroresUtils';
+import useFormConPopup from '../../../hooks/useFormConPopup';
 
 const ModificarPractica = () => {
     const { medicoId, fetchPracticasMedico } = useServicios();
     const navigate = useNavigate();
     const { state } = useLocation();
     const practica = state?.practica;
-    const [error, setError] = useState(null);
-    const [popupOpen, setPopupOpen] = useState(false)
 
-    const [form, setForm] = useState({
+    const { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar } = useFormConPopup({
         duracionTurnoEnMins: practica?.duracionTurnoEnMins || '',
         costo: practica?.costo || ''
     });
+
+    if (!practica) return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
 
     const huboCambios =
         Number(form.duracionTurnoEnMins) !== practica?.duracionTurnoEnMins ||
@@ -27,8 +28,6 @@ const ModificarPractica = () => {
 
     const formularioCompleto = form.duracionTurnoEnMins !== '' && form.costo !== '';
     const puedeGuardar = formularioCompleto && huboCambios;
-    
-    if (!practica) return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
 
     const handleGuardar = () => {
         const body = {
@@ -36,28 +35,18 @@ const ModificarPractica = () => {
             costo: Number(form.costo)
         };
 
-        patchPractica(medicoId, practica._id, body)
-            .then(() => fetchPracticasMedico())
-            .then(() => navigate('/medico/servicios'))
-            .catch((err) => {
-                if (err.tipo === 'conexion' || err.status >= 500) {
-                    setError('No pudimos guardar los cambios. Intentá más tarde.');
-                } else {
-                    setError(err.message);
-                }
-            })
-            .finally(() => setPopupOpen(false));
-    };
+        const promesa = patchPractica(medicoId, practica._id, body)
+            .then(() => fetchPracticasMedico());
 
-    if (!practica)
-        return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
+        ejecutarGuardar(promesa, () => navigate('/medico/servicios'));
+    };
 
     return (
         <>
             <div className='mod-practica-wrapper'>
                 <header className='mod-practica-header'>
                     <h2 className='mod-practica-titulo'>Modificar práctica</h2>
-                    <p className='mod-practica-subtitulo'>{practica?.nombre}</p>
+                    <p className='mod-practica-subtitulo'>{practica.nombre}</p>
                 </header>
                 <Card className='modificar-container'>
                     <CardContent>
@@ -94,7 +83,7 @@ const ModificarPractica = () => {
             <Popup
                 open={popupOpen}
                 title="Modificar práctica"
-                message={`Confirme que desea modificar la práctica ${practica?.nombre}. Tenga en cuenta que estos cambios solo se verán reflejados en los turnos futuros.`}
+                message={`Confirme que desea modificar la práctica ${practica.nombre}. Tenga en cuenta que estos cambios solo se verán reflejados en los turnos futuros.`}
                 confirmText="Modificar"
                 onConfirm={handleGuardar}
                 onCancel={() => setPopupOpen(false)}

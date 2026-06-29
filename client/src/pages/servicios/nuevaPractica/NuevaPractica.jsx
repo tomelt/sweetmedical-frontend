@@ -1,5 +1,4 @@
 import './NuevaPractica.css'
-import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -8,26 +7,27 @@ import { postPractica } from '../../../services/serviciosService';
 import Popup from '../../../components/popup/Popup';
 import Spinner from '../../../components/spinner/Spinner';
 import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
+import useFormConPopup from '../../../hooks/useFormConPopup';
 
 const NuevaPractica = () => {
     const { medicoId, especialidadesMedico, practicasMedico, fetchPracticasMedico, loading } = useServicios();
     const navigate = useNavigate();
     const { state } = useLocation();
     const especialidadId = state?.especialidadId;
-    const [error, setError] = useState(null);
-    const [popupOpen, setPopupOpen] = useState(false)
 
-    const espNombre = especialidadesMedico.find(
-        e => e.especialidad._id === especialidadId || e.especialidad.id === especialidadId
-    )?.especialidad.nombre;
-
-    const [form, setForm] = useState({
+    const { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar } = useFormConPopup({
         practicaId: '',
         duracionTurnoEnMins: '',
         costo: ''
     });
 
+    const espNombre = especialidadesMedico.find(
+        e => e.especialidad._id === especialidadId || e.especialidad.id === especialidadId
+    )?.especialidad.nombre;
+
     const formularioCompleto = form.practicaId && form.duracionTurnoEnMins && form.costo;
+
+    if (!especialidadId) return <EstadoMensaje tipo="error" mensaje="No encontramos la especialidad." />;
 
     const practicasDisponibles = () => {
         const espMedico = especialidadesMedico.find(
@@ -41,7 +41,6 @@ const NuevaPractica = () => {
         );
     };
 
-    if (!especialidadId) return <EstadoMensaje tipo="error" mensaje="No encontramos la especialidad." />;
     const disponibles = practicasDisponibles();
 
     const handleGuardar = () => {
@@ -52,17 +51,10 @@ const NuevaPractica = () => {
             costo: Number(form.costo)
         };
 
-        postPractica(medicoId, body)
-            .then(() => fetchPracticasMedico())
-            .then(() => navigate('/medico/servicios'))
-            .catch((err) => {
-                if (err.tipo === 'conexion' || err.status >= 500) {
-                    setError('No pudimos guardar la práctica. Intentá más tarde.');
-                } else {
-                    setError(err.message);
-                }
-            })
-            .finally(() => setPopupOpen(false));
+        const promesa = postPractica(medicoId, body)
+            .then(() => fetchPracticasMedico());
+
+        ejecutarGuardar(promesa, () => navigate('/medico/servicios'));
     };
 
     return (
@@ -96,7 +88,7 @@ const NuevaPractica = () => {
                                             onChange={(e) => setForm({ ...form, practicaId: e.target.value })}
                                         >
                                             <option value="">Seleccioná una práctica</option>
-                                            {practicasDisponibles().map((p) => (
+                                            {disponibles.map((p) => (
                                                 <option key={p._id || p.id} value={p._id || p.id}>
                                                     {p.nombre}
                                                 </option>

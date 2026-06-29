@@ -8,7 +8,7 @@ import { patchDisponibilidad } from '../../../services/disponibilidadesService';
 import { formatHora } from '../../../utils/tiemposUtils';
 import Popup from '../../../components/popup/Popup';
 import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
-import useDisponibilidadForm from '../../../hooks/useDisponibilidadForm';
+import useFormConPopup from '../../../hooks/useFormConPopup';
 import SedesEstado from '../../../components/sedes-estado/SedesEstado';
 import DisponibilidadFormulario from '../../../components/disponibilidad-formulario/DisponibilidadFormulario';
 
@@ -19,7 +19,7 @@ const ModificarDisponibilidad = () => {
     const { state } = useLocation();
     const disp = state?.disponibilidad;
 
-    const { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar } = useDisponibilidadForm({
+    const { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar } = useFormConPopup({
         diaSemana: disp?.diaSemana || '',
         horaDesde: formatHora(disp?.horaDesde),
         horaHasta: formatHora(disp?.horaHasta),

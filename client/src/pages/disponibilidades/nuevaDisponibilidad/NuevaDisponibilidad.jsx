@@ -5,7 +5,7 @@ import CardContent from '@mui/material/CardContent';
 import { useDisponibilidades } from '../../../context/DisponibilidadesContext';
 import { postDisponibilidad } from '../../../services/disponibilidadesService';
 import Popup from '../../../components/popup/Popup';
-import useDisponibilidadForm from '../../../hooks/useDisponibilidadForm';
+import useFormConPopup from '../../../hooks/useFormConPopup';
 import DisponibilidadFormulario from '../../../components/disponibilidad-formulario/DisponibilidadFormulario';
 import SedesEstado from '../../../components/sedes-estado/SedesEstado';
 
@@ -14,7 +14,7 @@ const NuevaDisponibilidad = () => {
     const { medicoId, fetchDisponibilidades, sedes, loadingSedes, errorSedes } = useDisponibilidades();
     const navigate = useNavigate();
 
-    const { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar } = useDisponibilidadForm(
+    const { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar } = useFormConPopup(
         { diaSemana: '', horaDesde: '', horaHasta: '', sede: '' });
 
     const formularioCompleto = form.diaSemana && form.horaDesde && form.horaHasta && form.sede;

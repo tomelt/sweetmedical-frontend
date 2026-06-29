@@ -11,6 +11,7 @@ import { deletePractica } from "../../services/serviciosService"
 import { useServicios } from "../../context/ServiciosContext"
 import Popup from "../popup/Popup"
 import EstadoMensaje from "../estadoMensaje/EstadoMensaje"
+import { mensajeDeError } from "../../utils/erroresUtils"
 
 const PracticaItem = ({ practica }) => {
     const navigate = useNavigate()
@@ -21,19 +22,13 @@ const PracticaItem = ({ practica }) => {
     const handleEliminar = () => {
         deletePractica(medicoId, practica._id)
             .then(() => fetchPracticasMedico())
-            .catch((err) => {
-                if (err.tipo === 'conexion' || err.status >= 500) {
-                    setError('No pudimos eliminar la práctica.');
-                } else {
-                    setError(err.message);
-                }
-            })
+            .catch((err) => setError(mensajeDeError(err, 'No pudimos eliminar la práctica.')))
             .finally(() => setPopupOpen(false))
     };
 
     return (
         <>
-            <article className="practica-card" role="listitem" aria-label={practica.nombre}>
+            <article className="practica-card" aria-label={practica.nombre}>
                 <h3 className="practica-nombre">{practica.nombre}</h3>
 
                 <dl className="practica-info">

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { mensajeDeError } from '../utils/erroresUtils';
 
-const useDisponibilidadForm = (initialValues) => {
+const useFormConPopup = (initialValues) => {
     const [form, setForm] = useState(initialValues);
     const [error, setError] = useState(null);
     const [popupOpen, setPopupOpen] = useState(false);
@@ -16,4 +16,4 @@ const useDisponibilidadForm = (initialValues) => {
     return { form, setForm, error, popupOpen, setPopupOpen, ejecutarGuardar };
 };
 
-export default useDisponibilidadForm;
+export default useFormConPopup;
