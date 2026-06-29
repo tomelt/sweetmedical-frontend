@@ -7,6 +7,7 @@ import { useServicios } from '../../../context/ServiciosContext';
 import { postPractica } from '../../../services/serviciosService';
 import Popup from '../../../components/popup/Popup';
 import Spinner from '../../../components/spinner/Spinner';
+import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
 
 const NuevaPractica = () => {
     const { medicoId, especialidadesMedico, practicasMedico, fetchPracticasMedico, loading } = useServicios();
@@ -40,6 +41,8 @@ const NuevaPractica = () => {
         );
     };
 
+    if (!especialidadId) return <EstadoMensaje tipo="error" mensaje="No encontramos la especialidad." />;
+
     const handleGuardar = () => {
         const body = {
             especialidadId,
@@ -49,9 +52,15 @@ const NuevaPractica = () => {
         };
 
         postPractica(medicoId, body)
-            .then(() => { fetchPracticasMedico() })
+            .then(() => fetchPracticasMedico())
             .then(() => navigate('/medico/servicios'))
-            .catch(() => setError('Ocurrió un error al agregar la práctica.'))
+            .catch((err) => {
+                if (err.tipo === 'conexion' || err.status >= 500) {
+                    setError('No pudimos guardar la práctica. Intentá más tarde.');
+                } else {
+                    setError(err.message);
+                }
+            })
             .finally(() => setPopupOpen(false));
     };
 

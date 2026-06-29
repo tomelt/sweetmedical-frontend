@@ -33,7 +33,13 @@ const GestionarEspecialidades = () => {
     const handleEliminar = () => {
         deleteEspecialidad(medicoId, popupConfig.espId)
             .then(() => Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()]))
-            .catch(() => setError('Ocurrió un error al eliminar la especialidad.'))
+            .catch((err) => {
+                if (err.tipo === 'conexion' || err.status >= 500) {
+                    setError('No pudimos completar la acción. Intentá más tarde.');
+                } else {
+                    setError(err.message);
+                }
+            })
             .finally(() => setPopupConfig({ open: false, espId: null, nombre: '' }));
     };
 
@@ -90,7 +96,7 @@ const GestionarEspecialidades = () => {
                                 })}
                             </ol>
                         )}
-                        
+
                     <footer className='nueva-esp-actions'>
                         <button className='btn-volver' onClick={() => navigate('/medico/servicios')}>
                             Volver

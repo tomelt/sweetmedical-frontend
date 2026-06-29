@@ -57,7 +57,7 @@ const ModificarDisponibilidad = () => {
         };
 
         patchDisponibilidad(medicoId, id, body)
-            .then(() => fetchDisponibilidades())       
+            .then(() => fetchDisponibilidades())
             .then(() => navigate('/medico/disponibilidad'))
             .catch((err) => {
                 if (err.tipo === 'conexion' || err.status >= 500) {
@@ -69,6 +69,12 @@ const ModificarDisponibilidad = () => {
             .finally(() => setPopupOpen(false));
     };
 
+    const botonVolver = (
+        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>
+            Volver
+        </button>
+    );
+
     return (
         <>
             <div className='mod-disp-wrapper'>
@@ -78,13 +84,19 @@ const ModificarDisponibilidad = () => {
                 {loadingSedes ?
                     <Spinner />
                     : errorSedes ?
-                        (<EstadoMensaje tipo="error" mensaje="No pudimos cargar las sedes. Intentá más tarde." />)
+                        (<section className="estado-con-accion" >
+                            <EstadoMensaje tipo="error" mensaje="No pudimos cargar las sedes. Intentá más tarde." />
+                            {botonVolver}
+                        </section>)
                         : sedes.length === 0 ?
-                            (<EstadoMensaje tipo="vacio" mensaje="No hay sedes disponibles por el momento." />)
+                            (<section className="estado-con-accion">
+                                <EstadoMensaje tipo="vacio" mensaje="No hay sedes disponibles por el momento." />
+                                {botonVolver}
+                            </section>)
                             :
                             (< Card className='modificar-container'>
                                 <CardContent>
-                                    {error && (<EstadoMensaje tipo="error" mensaje={error} /> )}
+                                    {error && (<EstadoMensaje tipo="error" mensaje={error} />)}
 
                                     <form className='modificar-form'>
                                         <label className="form-label">Día</label>

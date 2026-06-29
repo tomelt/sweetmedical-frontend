@@ -6,6 +6,7 @@ import CardContent from '@mui/material/CardContent';
 import { useServicios } from '../../../context/ServiciosContext';
 import { patchPractica } from '../../../services/serviciosService';
 import Popup from '../../../components/popup/Popup';
+import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
 
 const ModificarPractica = () => {
     const { medicoId, fetchPracticasMedico } = useServicios();
@@ -25,7 +26,6 @@ const ModificarPractica = () => {
         Number(form.costo) !== practica?.costo;
 
     const formularioCompleto = form.duracionTurnoEnMins !== '' && form.costo !== '';
-
     const puedeGuardar = formularioCompleto && huboCambios;
 
     const handleGuardar = () => {
@@ -37,9 +37,18 @@ const ModificarPractica = () => {
         patchPractica(medicoId, practica._id, body)
             .then(() => fetchPracticasMedico())
             .then(() => navigate('/medico/servicios'))
-            .catch(() => setError('Ocurrió un error al modificar la práctica.'))
+            .catch((err) => {
+                if (err.tipo === 'conexion' || err.status >= 500) {
+                    setError('No pudimos guardar los cambios. Intentá más tarde.');
+                } else {
+                    setError(err.message);
+                }
+            })
             .finally(() => setPopupOpen(false));
     };
+
+    if (!practica)
+        return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
 
     return (
         <>
