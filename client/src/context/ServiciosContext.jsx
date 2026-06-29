@@ -34,12 +34,14 @@ export const ServiciosProvider = ({ children }) => {
     };
 
     useEffect(() => {
-        if (!medicoId) return;
-        Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()])
-            .catch((error) => console.error(error))
-            .finally(() => setLoading(false));
-    }, []);
+        if (!medicoId) return; 
 
+        setLoading(true);      
+        Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()])
+            .catch((error) => console.error(error))  
+            .finally(() => setLoading(false));
+    }, [medicoId]); 
+    
     return (
         <ServiciosContext.Provider value={{ medicoId, especialidadesMedico, practicasMedico, loading, fetchEspecialidadesMedico, fetchPracticasMedico, errorEspecialidades, errorPracticas }}>
             {children}
