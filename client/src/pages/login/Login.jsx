@@ -1,3 +1,5 @@
+Login.jsx
+
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
@@ -39,6 +41,11 @@ const Login = () => {
       .finally(() => {
         setCargando(false);
       });
+  };
+
+  // Función para ir al registro
+  const irARegistro = () => {
+    navegar('/registro');
   };
 
   return (
@@ -127,6 +134,16 @@ const Login = () => {
             aria-busy={cargando}
           >
             {cargando ? 'Ingresando...' : 'Ingresar'}
+          </button>
+
+          {/* Crear Usuario */}
+          <button
+            type="button"
+            className="login-boton-registro"
+            onClick={irARegistro}
+            disabled={cargando}
+          >
+            Crear Usuario
           </button>
 
           <footer className="login-credenciales-prueba">

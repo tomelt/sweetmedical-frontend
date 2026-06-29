@@ -1,3 +1,5 @@
+Login.css
+
 .login-pagina {
   display: flex;
   min-height: 100vh;
@@ -189,6 +191,37 @@
   font-weight: 600;
   color: #111827;
   margin-bottom: 4px;
+}
+/* BOTÓN CREAR USUARIO - actualizado con colores de la app */
+.login-boton-registro {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+  font-family: inherit;
+}
+
+.login-boton-registro:hover:not(:disabled) {
+  background: #dc2626;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.login-boton-registro:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-boton-registro:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* Responsivo */
