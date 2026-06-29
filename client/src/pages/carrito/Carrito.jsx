@@ -4,9 +4,11 @@ import { useCarrito } from '../../context/ContextoCarrito';
 import turnosService from '../../services/turnoService';
 import { ShoppingCart, Trash2, Calendar, Clock, MapPin, User, Search, CheckCircle } from 'lucide-react';
 import styles from './Carrito.module.css';
+import { useAutenticacion } from '../../context/ContextoAutenticacion';
 
 export default function Carrito() {
     const { items, quitar, vaciar, total } = useCarrito();
+    const { perfil } = useAutenticacion();
     const [confirmando, setConfirmando] = useState(false);
     const [reservando, setReservando] = useState(false);
     const [reservados, setReservados] = useState([]);
@@ -35,7 +37,7 @@ export default function Carrito() {
             try {
                 await turnosService.reservar({
                     medico: turno.medico?.id,
-                    paciente: turno.pacienteId,
+                    paciente: perfil?._id,
                     practica: turno.practica?.id,
                     sede: turno.sede?.id,
                     fechaHora: turno.fechaYHora,

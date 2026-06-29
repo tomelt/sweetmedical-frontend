@@ -4,13 +4,20 @@ import turnosService from '../../services/turnoService.js';
 import { MOCK_TURNOS, MOCK_MEDICOS, MOCK_PRACTICAS, MOCK_SEDES } from '../../mockdata/turnos.mock';
 import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, Check, ShoppingCart } from 'lucide-react';
 import styles from './BuscadorTurnos.module.css';
+import api from '../../utils/api.js';
 
 export default function BuscadorTurnos() {
     const { agregar, quitar, estaEnCarrito } = useCarrito();
 
-    const [medicos] = useState(MOCK_MEDICOS);
-    const [practicas] = useState(MOCK_PRACTICAS);
-    const [sedes] = useState(MOCK_SEDES);
+    const [medicos, setMedicos] = useState([]);
+    const [practicas, setPracticas] = useState([]);
+    const [sedes, setSedes] = useState([]);
+
+    useEffect(() => {
+        api.get('/medicos').then(res => setMedicos(res.data.map(m => ({ id: m._id, nombre: m.nombre }))));
+        api.get('/servicios/practicas').then(res => setPracticas(res.data));
+        api.get('/sedes').then(res => setSedes(res.data.map(s => ({ id: s._id, nombre: s.nombre }))));
+    }, []);
 
     const [fechaSeleccionada, setFechaSeleccionada] = useState(new Date());
     const [filtros, setFiltros] = useState({ medicoId: '', practicaId: '', sedeId: '' });
@@ -23,7 +30,7 @@ export default function BuscadorTurnos() {
     const filtrarYOrdenar = useCallback((todos) => {
         let filtered = [...todos];
         if (filtros.medicoId) filtered = filtered.filter(t => t.medico?.id === filtros.medicoId);
-        if (filtros.practicaId) filtered = filtered.filter(t => t.practica?.id === filtros.practicaId);
+        if (filtros.practicaId) filtered = filtered.filter(t => t.practica?.nombre === filtros.practicaId);
         if (filtros.sedeId) filtered = filtered.filter(t => t.sede?.id === filtros.sedeId);
         filtered.sort((a, b) => {
             let cmp = sortBy === 'costo'
@@ -33,6 +40,8 @@ export default function BuscadorTurnos() {
         });
         return filtered;
     }, [filtros, sortBy, sortOrder]);
+
+    
 
     const buscar = useCallback(() => {
         setLoading(true);
@@ -131,7 +140,7 @@ export default function BuscadorTurnos() {
                                 onChange={e => handleFilterChange('practicaId', e.target.value)}
                             >
                                 <option value="">Todas las prácticas</option>
-                                {practicas.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+                                {practicas.map(p => <option key={p.id} value={p.nombre}>{p.nombre}</option>)}
                             </select>
                         </div>
 

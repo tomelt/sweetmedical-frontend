@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Calendar, Clock, Bell, Stethoscope, Users, ShoppingCart } from 'lucide-react';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
-import { obtenerSaludo, obtenerPrimerNombre } from '../../utils';
+import { obtenerSaludo } from '../../utils';
 import './Dashboard.css';
 
 const TARJETAS_PACIENTE = [
@@ -21,47 +21,43 @@ const TARJETAS_MEDICO = [
 ];
 
 const Dashboard = () => {
-  const { usuario, esMedico } = useAutenticacion();
-  const tarjetas = esMedico ? TARJETAS_MEDICO : TARJETAS_PACIENTE;
+    const { usuario, perfil, esMedico } = useAutenticacion();
+    const tarjetas = esMedico ? TARJETAS_MEDICO : TARJETAS_PACIENTE;
+    const nombre = perfil?.nombre || usuario?.nombre;
 
-  return (
-    <main className="dashboard-pagina">
-      <header className="dashboard-encabezado">
-        <h1 className="dashboard-saludo">
-          {obtenerSaludo()}, {obtenerPrimerNombre(usuario)}
-        </h1>
-        <p className="dashboard-subtitulo">
-          {esMedico
-            ? 'Panel de profesional médico'
-            : 'Gestioná tus turnos médicos de forma simple'}
-        </p>
-      </header>
-
-      <nav className="dashboard-grilla" aria-label="Accesos rápidos">
-        {tarjetas.map((tarjeta) => {
-          const Icono = tarjeta.icono;
-          return (
-            <Link
-              key={tarjeta.ruta}
-              to={tarjeta.ruta}
-              className="dashboard-tarjeta"
-            >
-              <figure
-                className="dashboard-tarjeta-icono"
-                style={{ background: `${tarjeta.color}12`, color: tarjeta.color }}
-                aria-hidden="true"
-              >
-                <Icono size={24} aria-hidden="true" />
-              </figure>
-              <h3 className="dashboard-tarjeta-titulo">{tarjeta.titulo}</h3>
-              <p className="dashboard-tarjeta-descripcion">{tarjeta.descripcion}</p>
-              <span className="dashboard-tarjeta-flecha" aria-hidden="true">→</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </main>
-  );
+    return (
+        <main className="dashboard-pagina">
+            <header className="dashboard-encabezado">
+                <h1 className="dashboard-saludo">
+                    {obtenerSaludo()}, {nombre}
+                </h1>
+                <p className="dashboard-subtitulo">
+                    {esMedico
+                        ? 'Panel de profesional médico'
+                        : 'Gestioná tus turnos médicos de forma simple'}
+                </p>
+            </header>
+            <nav className="dashboard-grilla" aria-label="Accesos rápidos">
+                {tarjetas.map((tarjeta) => {
+                    const Icono = tarjeta.icono;
+                    return (
+                        <Link key={tarjeta.ruta} to={tarjeta.ruta} className="dashboard-tarjeta">
+                            <figure
+                                className="dashboard-tarjeta-icono"
+                                style={{ background: `${tarjeta.color}12`, color: tarjeta.color }}
+                                aria-hidden="true"
+                            >
+                                <Icono size={24} aria-hidden="true" />
+                            </figure>
+                            <h3 className="dashboard-tarjeta-titulo">{tarjeta.titulo}</h3>
+                            <p className="dashboard-tarjeta-descripcion">{tarjeta.descripcion}</p>
+                            <span className="dashboard-tarjeta-flecha" aria-hidden="true">→</span>
+                        </Link>
+                    );
+                })}
+            </nav>
+        </main>
+    );
 };
 
 export default Dashboard;

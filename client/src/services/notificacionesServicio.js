@@ -1,20 +1,23 @@
-// TODO: Reemplazar por axios cuando integres el backend
-// import axios from 'axios';
-// const API = process.env.REACT_APP_API_URL;
+import api from '../utils/api';
 
-import { obtenerNotificacionesPorUsuario } from '../mockdata/notificacionesMock';
-
-export function obtenerNotificacionesServicio(nombreUsuario) {
-  // TODO axios
-  return Promise.resolve(obtenerNotificacionesPorUsuario(nombreUsuario));
+export function obtenerNotificacionesServicio(usuarioId) {
+    return api.get(`/usuarios/${usuarioId}/notificaciones`)
+        .then(res => res.data);
 }
 
-export function marcarLeidaServicio(id) {
-  // TODO axios
-  return Promise.resolve({ id, leida: true });
+export function marcarLeidaServicio(usuarioId, idNotificacion) {
+    return api.patch(`/usuarios/${usuarioId}/notificaciones/${idNotificacion}`)
+        .then(res => res.data);
 }
 
-export function marcarTodasLeidasServicio(nombreUsuario) {
-  // TODO axios
-  return Promise.resolve(true);
+export function marcarTodasLeidasServicio(usuarioId) {
+    return api.get(`/usuarios/${usuarioId}/notificaciones`)
+        .then(res => res.data)
+        .then(notificaciones =>
+            Promise.all(
+                notificaciones
+                    .filter(n => !n.leida)
+                    .map(n => marcarLeidaServicio(usuarioId, n._id))
+            )
+        );
 }
