@@ -1,0 +1,268 @@
+/* ===== PÁGINA REGISTRO ===== */
+.registro-pagina {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== PANEL IZQUIERDO - MARCA (igual que Login) ===== */
+.registro-panel-izquierdo {
+  flex: 1;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.registro-marca {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+}
+
+.registro-logo {
+  margin: 0;
+}
+
+.registro-marca-titulo {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 24px;
+  letter-spacing: -0.03em;
+}
+
+.registro-marca-subtitulo {
+  color: #94a3b8;
+  font-size: 1.125rem;
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+.registro-circulo-decorativo-1 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.registro-circulo-decorativo-2 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+  bottom: -50px;
+  left: -80px;
+}
+
+/* ===== PANEL DERECHO - FORMULARIO (igual que Login) ===== */
+.registro-panel-derecho {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: #f8fafc;
+}
+
+.registro-formulario {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.registro-formulario-encabezado {
+  margin-bottom: 16px;
+}
+
+.registro-formulario-titulo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.registro-formulario-subtitulo {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-top: 8px;
+}
+
+/* ===== CAMPOS (igual que Login) ===== */
+.registro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.registro-campo label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.registro-entrada {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #111827;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.registro-entrada:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.registro-entrada::placeholder {
+  color: #9ca3af;
+}
+
+.registro-entrada-error {
+  border-color: #dc2626;
+}
+
+.registro-entrada-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.registro-select {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #111827;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  appearance: auto;
+}
+
+.registro-select:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* ===== ERRORES (igual que Login) ===== */
+.registro-error-campo {
+  font-size: 0.75rem;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+.registro-error-general {
+  font-size: 0.875rem;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0;
+  animation: aparecerError 0.3s ease-in;
+}
+
+.registro-exito {
+  font-size: 0.875rem;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0;
+  animation: aparecerError 0.3s ease-in;
+}
+
+@keyframes aparecerError {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BOTONES (igual que Login) ===== */
+.registro-boton-enviar {
+  width: 100%;
+  padding: 12px;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+.registro-boton-enviar:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.registro-boton-enviar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.registro-boton-volver {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: #6b7280;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.registro-boton-volver:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #9ca3af;
+}
+
+.registro-boton-volver:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== RESPONSIVE (igual que Login) ===== */
+@media (max-width: 768px) {
+  .registro-pagina {
+    flex-direction: column;
+  }
+
+  .registro-panel-izquierdo {
+    padding: 32px 24px;
+    min-height: auto;
+  }
+
+  .registro-marca-titulo {
+    font-size: 1.5rem;
+  }
+
+  .registro-marca-subtitulo {
+    font-size: 0.875rem;
+  }
+
+  .registro-panel-derecho {
+    padding: 24px;
+  }
+}
