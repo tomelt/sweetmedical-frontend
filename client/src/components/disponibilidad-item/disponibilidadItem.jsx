@@ -10,6 +10,7 @@ import DomainIcon from '@mui/icons-material/Domain';
 import RoomIcon from '@mui/icons-material/Room';
 import IconButton from '@mui/material/IconButton';
 import Popup from '../popup/Popup';
+import EstadoMensaje from '../estadoMensaje/EstadoMensaje';
 
 const DisponibilidadItem = ({ disponibilidad }) => {
 
@@ -20,12 +21,16 @@ const DisponibilidadItem = ({ disponibilidad }) => {
 
   const handlerDelete = () => {
     deleteDisponibilidad(medicoId, disponibilidad.id)
-      .then(() => {
-        return fetchDisponibilidades()
-          .then(() => navigate('/medico/disponibilidad'))
+      .then(() => fetchDisponibilidades())
+      .then(() => navigate('/medico/disponibilidad'))
+      .catch((err) => {
+        if (err.tipo === 'conexion' || err.status >= 500) {
+          setError('No pudimos eliminar la disponibilidad. Intentá más tarde.');
+        } else {
+          setError(err.message);
+        }
       })
-      .catch(() => setError('Ocurrió un error al eliminar la disponibilidad.'))
-      .finally(() => setPopupOpen(false))
+      .finally(() => setPopupOpen(false));
   }
 
   return (
@@ -37,8 +42,6 @@ const DisponibilidadItem = ({ disponibilidad }) => {
             <p className="horario">
               {disponibilidad.horaDesde} - {disponibilidad.horaHasta}
             </p>
-
-            {error && <p className="error-msg">{error}</p>}
           </div>
           <menu className="disponibilidad-buttons">
             <li>
@@ -70,6 +73,9 @@ const DisponibilidadItem = ({ disponibilidad }) => {
           <RoomIcon fontSize="small" className="disp-icon" />
           <p>{disponibilidad.sede.direccion}</p>
         </address>
+
+        {error && (<EstadoMensaje tipo="error" mensaje={error} />)}
+
       </article>
 
 

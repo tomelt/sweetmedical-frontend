@@ -4,8 +4,8 @@ import { getDisponibilidades, getSedes } from '../services/disponibilidadesServi
 const DisponibilidadesContext = createContext();
 
 export const DisponibilidadesProvider = ({ children }) => {
-   const medicoId = '6a39a0e1273713e16856d5d8'
-   // const medicoId = '6a39a131273713e16856d5db'
+    const medicoId = '6a39a0e1273713e16856d5d8'
+    // const medicoId = '6a39a131273713e16856d5db'
 
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [sedes, setSedes] = useState([]);
@@ -18,7 +18,10 @@ export const DisponibilidadesProvider = ({ children }) => {
         setLoading(true);
         return getDisponibilidades(medicoId)
             .then((data) => setDisponibilidades(data))
-            .catch((error) => setErrorDisp(error.message))
+            .catch((error) => {
+                setErrorDisp(error.message);
+                throw error;
+            })
             .finally(() => setLoading(false));
     };
 
@@ -26,7 +29,10 @@ export const DisponibilidadesProvider = ({ children }) => {
         setLoadingSedes(true);
         return getSedes()
             .then((data) => setSedes(data))
-            .catch((error) => {setErrorSedes(error.message)})
+            .catch((error) => { 
+                setErrorSedes(error.message);
+                throw error;
+            })
             .finally(() => setLoadingSedes(false));
     };
 
@@ -36,7 +42,7 @@ export const DisponibilidadesProvider = ({ children }) => {
     }, []);
 
     return (
-        <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId, loadingSedes, errorDisp, errorSedes}}>
+        <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId, loadingSedes, errorDisp, errorSedes }}>
             {children}
         </DisponibilidadesContext.Provider>
     );

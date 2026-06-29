@@ -33,15 +33,18 @@ const NuevaDisponibilidad = () => {
             sedeId: form.sede,
         };
 
-
         postDisponibilidad(medicoId, body)
-            .then(() => {
-                return fetchDisponibilidades()
-                    .then(() => navigate('/medico/disponibilidad'))
-            })
-            .catch(() => setError('Ocurrió un error al guardar la disponibilidad.'))
+            .then(() => fetchDisponibilidades())
+            .then(() => navigate('/medico/disponibilidad'))
+            .catch((error) => {
+                if (error.tipo === 'conexion' || error.status >= 500) {
+                    setError('No pudimos guardar la disponibilidad. Intentá más tarde.');
+                } else {
+                    setError(error.message);
+                }
+            }
+            )
             .finally(() => setPopupOpen(false));
-
     };
 
     return (
@@ -59,7 +62,7 @@ const NuevaDisponibilidad = () => {
                             :
                             (<Card className='modificar-container'>
                                 <CardContent>
-                                    {error && <p className="error-msg">{error}</p>}
+                                    {error && (<EstadoMensaje tipo="error" mensaje={error} /> )}
 
                                     <form className='modificar-form'>
                                         <label className="form-label">Día</label>

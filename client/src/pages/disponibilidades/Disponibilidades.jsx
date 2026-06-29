@@ -22,6 +22,7 @@ const Disponibilidades = () => {
                     </h1>
                     <p> Definí tus horarios de atención y configurá las sedes donde querés atender. </p>
                 </div>
+                {!errorDisp && (
                 <IconButton
                     className="disp-header-btn"
                     aria-label="agregar disponibilidad"
@@ -29,6 +30,7 @@ const Disponibilidades = () => {
                 >
                     <AddIcon />
                 </IconButton>
+                )}
             </header>
 
             <main className="disponibilidades" role="main" aria-label="disponibilidades del médico">
