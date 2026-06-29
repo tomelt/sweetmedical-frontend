@@ -1,5 +1,3 @@
-App.jsx
-
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useAutenticacion } from './context/ContextoAutenticacion';
