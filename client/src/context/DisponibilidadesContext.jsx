@@ -25,7 +25,7 @@ export const DisponibilidadesProvider = ({ children }) => {
                 throw error;
             })
             .finally(() => setLoading(false));
-    }, []);
+    }, [medicoId]);
 
     const fetchSedes = useCallback(() => {
         setLoadingSedes(true);
