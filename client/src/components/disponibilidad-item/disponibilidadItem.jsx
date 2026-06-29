@@ -11,6 +11,7 @@ import RoomIcon from '@mui/icons-material/Room';
 import IconButton from '@mui/material/IconButton';
 import Popup from '../popup/Popup';
 import EstadoMensaje from '../estadoMensaje/EstadoMensaje';
+import { mensajeDeError } from '../../utils/erroresUtils';
 
 const DisponibilidadItem = ({ disponibilidad }) => {
 
@@ -23,19 +24,13 @@ const DisponibilidadItem = ({ disponibilidad }) => {
     deleteDisponibilidad(medicoId, disponibilidad.id)
       .then(() => fetchDisponibilidades())
       .then(() => navigate('/medico/disponibilidad'))
-      .catch((err) => {
-        if (err.tipo === 'conexion' || err.status >= 500) {
-          setError('No pudimos eliminar la disponibilidad. Intentá más tarde.');
-        } else {
-          setError(err.message);
-        }
-      })
+      .catch((err) => setError(mensajeDeError(err, 'No pudimos eliminar la disponibilidad. Intentá más tarde.')))
       .finally(() => setPopupOpen(false));
   }
 
   return (
     <>
-      <article className="disponibilidad-card" role="article" aria-label="información de la disponibilidad">
+      <article className="disponibilidad-card" aria-label="información de la disponibilidad">
         <header className="disponibilidad-card-header">
           <div className="disponibilidad-time">
             <AccessTimeIcon className="disp-icon" fontSize="small" />

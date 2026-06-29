@@ -1,0 +1,111 @@
+.modificar-container {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.modificar-form {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #1a2332;
+}
+
+.form-label {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    color: #1a2332;
+}
+
+.form-control,
+.form-select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: #1a2332;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #1a2332;
+    box-shadow: 0 0 0 2px rgba(26, 35, 50, 0.1);
+    outline: none;
+}
+
+.modificar-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.modificar-buttons .btn-outline-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    border-color: #d1d5db;
+    color: #1a2332;
+    transition: all 0.2s ease;
+}
+
+.modificar-buttons .btn-outline-secondary:hover {
+    background-color: #1a2332;
+    border-color: #1a2332;
+    color: #ffffff;
+}
+
+.modificar-buttons .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: #0f172a;
+    border-color: #090f1b;
+    transition: all 0.2s ease;
+}
+
+.modificar-buttons .btn-primary:hover {
+    background-color: #1b2a4c;
+    border-color: #1b2a4b;
+}
+
+.modificar-buttons .btn-primary:disabled {
+    background-color: #d1d5db;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.estado-con-accion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 24px;
+}
+
+@media (max-width: 480px) {
+    .modificar-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-label {
+        margin-bottom: 0;
+    }
+
+    .modificar-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .modificar-buttons button {
+        width: 100%;
+    }
+}

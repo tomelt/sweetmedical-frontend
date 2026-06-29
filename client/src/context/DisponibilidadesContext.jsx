@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useAutenticacion } from './ContextoAutenticacion';
 import { getDisponibilidades, getSedes } from '../services/disponibilidadesService';
+import { useCallback } from 'react';
 
 const DisponibilidadesContext = createContext();
 
@@ -15,7 +16,7 @@ export const DisponibilidadesProvider = ({ children }) => {
     const [errorDisp, setErrorDisp] = useState(null);
     const [errorSedes, setErrorSedes] = useState(null);
 
-    const fetchDisponibilidades = () => {
+    const fetchDisponibilidades = useCallback(() => {
         setLoading(true);
         return getDisponibilidades(medicoId)
             .then((data) => setDisponibilidades(data))
@@ -24,9 +25,9 @@ export const DisponibilidadesProvider = ({ children }) => {
                 throw error;
             })
             .finally(() => setLoading(false));
-    };
+    }, []);
 
-    const fetchSedes = () => {
+    const fetchSedes = useCallback(() => {
         setLoadingSedes(true);
         return getSedes()
             .then((data) => setSedes(data))
@@ -35,13 +36,13 @@ export const DisponibilidadesProvider = ({ children }) => {
                 throw error;
             })
             .finally(() => setLoadingSedes(false));
-    };
+    }, []);
 
     useEffect(() => {
         if (!medicoId) return;
-        fetchDisponibilidades().catch(() => { });  
+        fetchDisponibilidades().catch(() => { });
         fetchSedes().catch(() => { });
-    }, [medicoId]);
+    }, [medicoId, fetchDisponibilidades, fetchSedes]);
 
     return (
         <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId, loadingSedes, errorDisp, errorSedes }}>
