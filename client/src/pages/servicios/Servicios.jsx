@@ -11,7 +11,7 @@ const Servicios = () => {
 
    const { especialidadesMedico, practicasMedico, loading, errorEspecialidades, errorPracticas } = useServicios()
    const navigate = useNavigate()
-   const error = errorEspecialidades || errorPracticas 
+   const error = errorEspecialidades || errorPracticas
 
    return (
       <main className="servicios-container" aria-label="Servicios del médico">
@@ -22,7 +22,7 @@ const Servicios = () => {
                   Gestioná las especialidades y prácticas que ofrecés.
                </p>
             </div>
-            {!error && (
+            {!error && !loading && (
                <IconButton
                   aria-label="Agregar especialidad"
                   onClick={() => navigate("/medico/servicios/nuevaEspecialidad")}

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useAutenticacion } from './ContextoAutenticacion';
 import { getEspecialidades, getPracticas } from '../services/serviciosService';
 
@@ -14,7 +14,7 @@ export const ServiciosProvider = ({ children }) => {
     const [errorEspecialidades, setErrorEspecialidades] = useState(null);
     const [errorPracticas, setErrorPracticas] = useState(null);
 
-    const fetchEspecialidadesMedico = () => {
+    const fetchEspecialidadesMedico = useCallback(() => {
         return getEspecialidades(medicoId)
             .then((data) => setEspecialidadesMedico(data))
             .catch((error) => {
@@ -22,16 +22,16 @@ export const ServiciosProvider = ({ children }) => {
                 throw error;
             });
 
-    };
+    }, []);
 
-    const fetchPracticasMedico = () => {
+    const fetchPracticasMedico = useCallback(() => {
         return getPracticas(medicoId)
             .then((data) => setPracticasMedico(data))
             .catch((error) => {
                 setErrorPracticas(error.message);
                 throw error;
             });
-    };
+    }, []);
 
     useEffect(() => {
         if (!medicoId) return; 
@@ -40,7 +40,7 @@ export const ServiciosProvider = ({ children }) => {
         Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()])
             .catch((error) => console.error(error))  
             .finally(() => setLoading(false));
-    }, [medicoId]); 
+    }, [medicoId, fetchEspecialidadesMedico, fetchPracticasMedico]); 
     
     return (
         <ServiciosContext.Provider value={{ medicoId, especialidadesMedico, practicasMedico, loading, fetchEspecialidadesMedico, fetchPracticasMedico, errorEspecialidades, errorPracticas }}>

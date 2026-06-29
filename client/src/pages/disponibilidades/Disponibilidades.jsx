@@ -22,14 +22,14 @@ const Disponibilidades = () => {
                     </h1>
                     <p> Definí tus horarios de atención y configurá las sedes donde querés atender. </p>
                 </div>
-                {!errorDisp && (
-                <IconButton
-                    className="disp-header-btn"
-                    aria-label="agregar disponibilidad"
-                    onClick={() => navigate('/medico/disponibilidad/nuevaDisponibilidad')}
-                >
-                    <AddIcon />
-                </IconButton>
+                {!errorDisp && !loading && (
+                    <IconButton
+                        className="disp-header-btn"
+                        aria-label="agregar disponibilidad"
+                        onClick={() => navigate('/medico/disponibilidad/nuevaDisponibilidad')}
+                    >
+                        <AddIcon />
+                    </IconButton>
                 )}
             </header>
 
