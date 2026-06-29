@@ -5,6 +5,7 @@ import { getEspecialidadesSistema, postEspecialidad, deleteEspecialidad } from '
 import { useServicios } from '../../../context/ServiciosContext';
 import Popup from '../../../components/popup/Popup';
 import Spinner from '../../../components/spinner/Spinner';
+import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
 
 const GestionarEspecialidades = () => {
     const { medicoId, fetchEspecialidadesMedico, especialidadesMedico, fetchPracticasMedico, loading } = useServicios();
@@ -27,7 +28,13 @@ const GestionarEspecialidades = () => {
     const handleAgregar = (espId) => {
         postEspecialidad(medicoId, { _id: espId })
             .then(() => fetchEspecialidadesMedico())
-            .catch(() => setError('Ocurrió un error al agregar la especialidad.'));
+            .catch((err) => {
+                if (err.tipo === 'conexion' || err.status >= 500) {
+                    setError('No pudimos agregar la especialidad. Intentá más tarde.');
+                } else {
+                    setError(err.message);
+                }
+            });
     };
 
     const handleEliminar = () => {
@@ -35,7 +42,7 @@ const GestionarEspecialidades = () => {
             .then(() => Promise.all([fetchEspecialidadesMedico(), fetchPracticasMedico()]))
             .catch((err) => {
                 if (err.tipo === 'conexion' || err.status >= 500) {
-                    setError('No pudimos completar la acción. Intentá más tarde.');
+                    setError('No pudimos eliminar la especialidad. Intentá más tarde.');
                 } else {
                     setError(err.message);
                 }
@@ -59,7 +66,7 @@ const GestionarEspecialidades = () => {
                 </header>
 
                 <section className='nueva-esp-content'>
-                    {error && <p className="error-msg" role="alert">{error}</p>}
+                    {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
                     {(loading || loadingEspecialidades)
                         ? <Spinner />

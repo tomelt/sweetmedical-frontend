@@ -64,6 +64,16 @@
     opacity: 1;
 }
 
+.estado-con-accion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 24px;
+}
+
 @media (max-width: 768px) {
     .nueva-practica-wrapper {
         max-width: 90%;

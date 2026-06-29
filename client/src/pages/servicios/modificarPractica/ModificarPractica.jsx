@@ -27,6 +27,8 @@ const ModificarPractica = () => {
 
     const formularioCompleto = form.duracionTurnoEnMins !== '' && form.costo !== '';
     const puedeGuardar = formularioCompleto && huboCambios;
+    
+    if (!practica) return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
 
     const handleGuardar = () => {
         const body = {
@@ -59,7 +61,7 @@ const ModificarPractica = () => {
                 </header>
                 <Card className='modificar-container'>
                     <CardContent>
-                        {error && <p className="error-msg">{error}</p>}
+                        {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
                         <form className='modificar-form'>
                             <label className="form-label">Duración (min)</label>

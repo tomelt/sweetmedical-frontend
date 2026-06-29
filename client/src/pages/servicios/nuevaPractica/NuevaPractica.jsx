@@ -42,6 +42,7 @@ const NuevaPractica = () => {
     };
 
     if (!especialidadId) return <EstadoMensaje tipo="error" mensaje="No encontramos la especialidad." />;
+    const disponibles = practicasDisponibles();
 
     const handleGuardar = () => {
         const body = {
@@ -73,54 +74,63 @@ const NuevaPractica = () => {
                 </header>
                 {loading
                     ? <Spinner />
-                    : (
-                        <Card className='modificar-container'>
-                            <CardContent>
-                                {error && <p className="error-msg" role="alert">{error}</p>}
+                    : disponibles.length === 0 ?
+                        (
+                            <div className="estado-con-accion">
+                                <EstadoMensaje tipo="vacio" mensaje="No hay prácticas disponibles para agregar en esta especialidad." />
+                                <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>
+                                    Volver
+                                </button>
+                            </div>
+                        )
+                        : (
+                            <Card className='modificar-container'>
+                                <CardContent>
+                                    {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
-                                <form className='modificar-form'>
-                                    <label className="form-label">Práctica</label>
-                                    <select
-                                        className="form-select"
-                                        value={form.practicaId}
-                                        onChange={(e) => setForm({ ...form, practicaId: e.target.value })}
-                                    >
-                                        <option value="">Seleccioná una práctica</option>
-                                        {practicasDisponibles().map((p) => (
-                                            <option key={p._id || p.id} value={p._id || p.id}>
-                                                {p.nombre}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <form className='modificar-form'>
+                                        <label className="form-label">Práctica</label>
+                                        <select
+                                            className="form-select"
+                                            value={form.practicaId}
+                                            onChange={(e) => setForm({ ...form, practicaId: e.target.value })}
+                                        >
+                                            <option value="">Seleccioná una práctica</option>
+                                            {practicasDisponibles().map((p) => (
+                                                <option key={p._id || p.id} value={p._id || p.id}>
+                                                    {p.nombre}
+                                                </option>
+                                            ))}
+                                        </select>
 
-                                    <label className="form-label">Duración (min)</label>
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        value={form.duracionTurnoEnMins}
-                                        min="1"
-                                        disabled={!form.practicaId}
-                                        onChange={(e) => setForm({ ...form, duracionTurnoEnMins: e.target.value })}
-                                    />
+                                        <label className="form-label">Duración (min)</label>
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            value={form.duracionTurnoEnMins}
+                                            min="1"
+                                            disabled={!form.practicaId}
+                                            onChange={(e) => setForm({ ...form, duracionTurnoEnMins: e.target.value })}
+                                        />
 
-                                    <label className="form-label">Costo ($)</label>
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        value={form.costo}
-                                        min="0"
-                                        disabled={!form.practicaId}
-                                        onChange={(e) => setForm({ ...form, costo: e.target.value })}
-                                    />
+                                        <label className="form-label">Costo ($)</label>
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            value={form.costo}
+                                            min="0"
+                                            disabled={!form.practicaId}
+                                            onChange={(e) => setForm({ ...form, costo: e.target.value })}
+                                        />
 
-                                    <div className='modificar-buttons'>
-                                        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                                        <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
-                                    </div>
-                                </form>
-                            </CardContent>
-                        </Card>
-                    )}
+                                        <div className='modificar-buttons'>
+                                            <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
+                                            <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
+                                        </div>
+                                    </form>
+                                </CardContent>
+                            </Card>
+                        )}
             </div>
 
             <Popup
