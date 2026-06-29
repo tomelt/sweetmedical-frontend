@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import { camposVacios, crearTemporizador } from '../../utils';
+import Toast from '../../components/toast/Toast';
 import './Login.css';
 
 const Login = () => {
@@ -11,6 +12,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const navegar = useNavigate();
   const { iniciarSesion } = useAutenticacion();
+  const [toast, setToast] = useState({ visible: false, mensaje: '' });
 
   useEffect(() => {
     if (!error) return;
@@ -31,7 +33,8 @@ const Login = () => {
     setCargando(true);
     iniciarSesion(nombreUsuario, contrasena)
       .then(() => {
-        navegar('/dashboard');
+        setToast({ visible: true, mensaje: '¡Inicio de sesión exitoso!' });
+        setTimeout(() => navegar('/dashboard'), 1000);
       })
       .catch((err) => {
         setError(err.message || 'Credenciales inválidas');
@@ -136,7 +139,11 @@ const Login = () => {
           </footer>
         </form>
       </section>
-
+      <Toast 
+        mensaje={toast.mensaje} 
+        visible={toast.visible} 
+        onClose={() => setToast({ visible: false, mensaje: '' })} 
+      />
     </main>
   );
 };

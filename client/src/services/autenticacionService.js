@@ -1,10 +1,11 @@
-import axios from 'axios';
+import axiosApi from '../config/axiosConfig';
+
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
 
 export function iniciarSesionServicio(nombreUsuario, contrasena) {
-    return axios.post(`${API_URL}/usuario/login`, { 
-        nombreUsuario, 
-        contrasenia: contrasena  // ← mapeás el nombre
+    return axiosApi.post(`${API_URL}/usuario/login`, {
+        nombreUsuario,
+        contrasenia: contrasena
     })
     .then(res => res.data.token);
 }
