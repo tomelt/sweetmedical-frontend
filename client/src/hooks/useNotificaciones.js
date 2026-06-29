@@ -19,8 +19,8 @@ function useNotificaciones() {
 
     const marcarComoLeida = (id) => {
         marcarLeidaServicio(usuario.id, id).then(() => {
-            setNotificaciones((prev) => prev.map((n) => 
-                n._id === id ? { ...n, leida: true, fechaHoraLeida: new Date().toISOString() } : n
+            setNotificaciones((prev) => prev.map((n) =>
+                n.id === id ? { ...n, leida: true, fechaHoraLeida: new Date().toISOString() } : n
             ));
         });
     };
@@ -28,7 +28,7 @@ function useNotificaciones() {
     const marcarTodasComoLeidas = () => {
         marcarTodasLeidasServicio(usuario.id).then(() => {
             const ahora = new Date().toISOString();
-            setNotificaciones((prev) => prev.map((n) => 
+            setNotificaciones((prev) => prev.map((n) =>
                 ({ ...n, leida: true, fechaHoraLeida: n.fechaHoraLeida || ahora })
             ));
         });

@@ -1,10 +1,12 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { useAutenticacion } from './ContextoAutenticacion';
 import { getDisponibilidades, getSedes } from '../services/disponibilidadesService';
 
 const DisponibilidadesContext = createContext();
 
 export const DisponibilidadesProvider = ({ children }) => {
-    const medicoId = '6a39a0e1273713e16856d5d8'
+    const { perfil } = useAutenticacion();
+    const medicoId = perfil?._id;
 
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -27,9 +29,10 @@ export const DisponibilidadesProvider = ({ children }) => {
     };
 
     useEffect(() => {
+        if (!medicoId) return;
         fetchDisponibilidades();
         fetchSedes();
-    }, []);
+    }, [medicoId]);
 
     return (
         <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId }}>
