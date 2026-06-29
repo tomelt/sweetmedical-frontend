@@ -10,6 +10,7 @@ import DeleteIcon from "@mui/icons-material/Delete"
 import { deletePractica } from "../../services/serviciosService"
 import { useServicios } from "../../context/ServiciosContext"
 import Popup from "../popup/Popup"
+import EstadoMensaje from "../estadoMensaje/EstadoMensaje"
 
 const PracticaItem = ({ practica }) => {
     const navigate = useNavigate()
@@ -20,7 +21,13 @@ const PracticaItem = ({ practica }) => {
     const handleEliminar = () => {
         deletePractica(medicoId, practica._id)
             .then(() => fetchPracticasMedico())
-            .catch(() => setError('Ocurrió un error al modificar la práctica.'))
+            .catch((err) => {
+                if (err.tipo === 'conexion' || err.status >= 500) {
+                    setError('No pudimos eliminar la práctica.');
+                } else {
+                    setError(err.message);
+                }
+            })
             .finally(() => setPopupOpen(false))
     };
 
@@ -46,6 +53,8 @@ const PracticaItem = ({ practica }) => {
                         <dd>Costo: ${practica.costo}</dd>
                     </div>
                 </dl>
+                
+                {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
                 <footer className="practica-actions">
                     <IconButton
@@ -68,7 +77,7 @@ const PracticaItem = ({ practica }) => {
             <Popup
                 open={popupOpen}
                 title="Eliminar práctica"
-                message={`¿Querés eliminar "${practica.nombre}"? Esta acción no se puede deshacer.`}
+                message={`Confirme que desea eliminar la práctica ${practica.nombre}. Los turnos ya reservados no se verán afectados, pero no se podrán reservar nuevos turnos para esta práctica.`}
                 confirmText="Eliminar"
                 onConfirm={handleEliminar}
                 onCancel={() => setPopupOpen(false)}

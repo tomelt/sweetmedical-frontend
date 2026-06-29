@@ -11,6 +11,7 @@
 .mod-practica-header {
     background-color: #1a2332;
     padding: 20px 24px;
+    text-align: center;
 }
 
 .mod-practica-titulo {
@@ -34,7 +35,21 @@
     box-shadow: none !important;
 }
 
-.modificar-buttons .btn-danger:disabled {
+.modificar-buttons .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: #0f172a;
+    border-color: #090f1b;
+    transition: all 0.2s ease;
+}
+
+.modificar-buttons .btn-primary:hover {
+    background-color: #1b2a4c;
+    border-color: #1b2a4b;
+}
+
+.modificar-buttons .btn-primary:disabled {
     background-color: #d1d5db;
     border-color: #d1d5db;
     color: #9ca3af;

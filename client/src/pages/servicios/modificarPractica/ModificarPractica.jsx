@@ -6,6 +6,7 @@ import CardContent from '@mui/material/CardContent';
 import { useServicios } from '../../../context/ServiciosContext';
 import { patchPractica } from '../../../services/serviciosService';
 import Popup from '../../../components/popup/Popup';
+import EstadoMensaje from '../../../components/estadoMensaje/EstadoMensaje';
 
 const ModificarPractica = () => {
     const { medicoId, fetchPracticasMedico } = useServicios();
@@ -25,8 +26,9 @@ const ModificarPractica = () => {
         Number(form.costo) !== practica?.costo;
 
     const formularioCompleto = form.duracionTurnoEnMins !== '' && form.costo !== '';
-
     const puedeGuardar = formularioCompleto && huboCambios;
+    
+    if (!practica) return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
 
     const handleGuardar = () => {
         const body = {
@@ -37,9 +39,18 @@ const ModificarPractica = () => {
         patchPractica(medicoId, practica._id, body)
             .then(() => fetchPracticasMedico())
             .then(() => navigate('/medico/servicios'))
-            .catch(() => setError('Ocurrió un error al modificar la práctica.'))
+            .catch((err) => {
+                if (err.tipo === 'conexion' || err.status >= 500) {
+                    setError('No pudimos guardar los cambios. Intentá más tarde.');
+                } else {
+                    setError(err.message);
+                }
+            })
             .finally(() => setPopupOpen(false));
     };
+
+    if (!practica)
+        return <EstadoMensaje tipo="error" mensaje="No encontramos la práctica." />;
 
     return (
         <>
@@ -50,7 +61,7 @@ const ModificarPractica = () => {
                 </header>
                 <Card className='modificar-container'>
                     <CardContent>
-                        {error && <p className="error-msg">{error}</p>}
+                        {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
                         <form className='modificar-form'>
                             <label className="form-label">Duración (min)</label>
@@ -73,7 +84,7 @@ const ModificarPractica = () => {
 
                             <div className='modificar-buttons'>
                                 <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                                <button type="button" className="btn btn-danger" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
+                                <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!puedeGuardar} >Guardar</button>
                             </div>
                         </form>
                     </CardContent>
@@ -83,8 +94,8 @@ const ModificarPractica = () => {
             <Popup
                 open={popupOpen}
                 title="Modificar práctica"
-                message={`¿Querés guardar los cambios en "${practica?.nombre}"?`}
-                confirmText="Guardar"
+                message={`Confirme que desea modificar la práctica ${practica?.nombre}. Tenga en cuenta que estos cambios solo se verán reflejados en los turnos futuros.`}
+                confirmText="Modificar"
                 onConfirm={handleGuardar}
                 onCancel={() => setPopupOpen(false)}
             />

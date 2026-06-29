@@ -9,23 +9,32 @@ export const DisponibilidadesProvider = ({ children }) => {
     const medicoId = perfil?._id;
 
     const [disponibilidades, setDisponibilidades] = useState([]);
-    const [loading, setLoading] = useState(true);
     const [sedes, setSedes] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [loadingSedes, setLoadingSedes] = useState(true);
+    const [errorDisp, setErrorDisp] = useState(null);
+    const [errorSedes, setErrorSedes] = useState(null);
 
     const fetchDisponibilidades = () => {
         setLoading(true);
         return getDisponibilidades(medicoId)
             .then((data) => setDisponibilidades(data))
-            .catch((error) => console.error(error))
+            .catch((error) => {
+                setErrorDisp(error.message);
+                throw error;
+            })
             .finally(() => setLoading(false));
     };
 
     const fetchSedes = () => {
+        setLoadingSedes(true);
         return getSedes()
             .then((data) => setSedes(data))
-            .catch((error) => {
-                console.error("Error al cargar las sedes", error);
+            .catch((error) => { 
+                setErrorSedes(error.message);
+                throw error;
             })
+            .finally(() => setLoadingSedes(false));
     };
 
     useEffect(() => {
@@ -35,7 +44,7 @@ export const DisponibilidadesProvider = ({ children }) => {
     }, [medicoId]);
 
     return (
-        <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId }}>
+        <DisponibilidadesContext.Provider value={{ disponibilidades, loading, fetchDisponibilidades, sedes, medicoId, loadingSedes, errorDisp, errorSedes }}>
             {children}
         </DisponibilidadesContext.Provider>
     );

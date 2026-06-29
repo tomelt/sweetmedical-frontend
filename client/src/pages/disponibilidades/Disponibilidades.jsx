@@ -6,10 +6,11 @@ import AddIcon from '@mui/icons-material/Add';
 import IconButton from '@mui/material/IconButton';
 import { useDisponibilidades } from '../../context/DisponibilidadesContext';
 import { DIAS_SEMANA } from '../../utils/diasSemana';
+import EstadoMensaje from '../../components/estadoMensaje/EstadoMensaje';
 
 const Disponibilidades = () => {
 
-    const { disponibilidades, loading } = useDisponibilidades();
+    const { disponibilidades, loading, errorDisp } = useDisponibilidades();
     const navigate = useNavigate();
 
     return (
@@ -21,6 +22,7 @@ const Disponibilidades = () => {
                     </h1>
                     <p> Definí tus horarios de atención y configurá las sedes donde querés atender. </p>
                 </div>
+                {!errorDisp && (
                 <IconButton
                     className="disp-header-btn"
                     aria-label="agregar disponibilidad"
@@ -28,25 +30,29 @@ const Disponibilidades = () => {
                 >
                     <AddIcon />
                 </IconButton>
+                )}
             </header>
 
             <main className="disponibilidades" role="main" aria-label="disponibilidades del médico">
                 {
-                    loading
-                        ?
+                    loading ?
                         (<Skeleton />)
-                        :
-                        (DIAS_SEMANA.map((dia) => {
-                            const dispsDelDia = disponibilidades
-                                .filter(d => d.diaSemana === dia)
-                                .sort((disp1, disp2) => disp1.horaDesde.localeCompare(disp2.horaDesde));
+                        : errorDisp ?
+                            (<EstadoMensaje tipo="error" mensaje="No pudimos cargar tus disponibilidades. Intentá más tarde." />)
+                            : disponibilidades.length === 0 ?
+                                (<EstadoMensaje tipo="vacio" mensaje="Todavía no tenés disponibilidades cargadas." />)
+                                :
+                                (DIAS_SEMANA.map((dia) => {
+                                    const dispsDelDia = disponibilidades
+                                        .filter(d => d.diaSemana === dia)
+                                        .sort((disp1, disp2) => disp1.horaDesde.localeCompare(disp2.horaDesde));
 
-                            if (dispsDelDia.length === 0) return null;
-                            return (
-                                <DisponibilidadPorDia key={dia} dia={dia} disponibilidades={dispsDelDia} />
-                            );
-                        })
-                        )
+                                    if (dispsDelDia.length === 0) return null;
+                                    return (
+                                        <DisponibilidadPorDia key={dia} dia={dia} disponibilidades={dispsDelDia} />
+                                    );
+                                })
+                                )
                 }
 
             </main>
