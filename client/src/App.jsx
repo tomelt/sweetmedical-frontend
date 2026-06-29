@@ -1,3 +1,5 @@
+App.jsx
+
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useAutenticacion } from './context/ContextoAutenticacion';
@@ -20,6 +22,7 @@ import { ServiciosProvider } from './context/ServiciosContext';
 import GestionarEspecialidades from './pages/servicios/gestionarEspecialidades/GestionarEspecialidades';
 import ModificarPractica from './pages/servicios/modificarPractica/ModificarPractica';
 import NuevaPractica from './pages/servicios/nuevaPractica/NuevaPractica';
+import Registro from './components/registro-usuario/Registro';
 
 function RutaProtegida({ children }) {
   const { estaAutenticado } = useAutenticacion();
@@ -33,6 +36,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
+      <Route path="/registro" element={<Registro />} />  {/* REGISTRO */}
       <Route
         element={
           <RutaProtegida>
