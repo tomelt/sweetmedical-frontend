@@ -30,7 +30,7 @@ export const DisponibilidadesProvider = ({ children }) => {
         setLoadingSedes(true);
         return getSedes()
             .then((data) => setSedes(data))
-            .catch((error) => { 
+            .catch((error) => {
                 setErrorSedes(error.message);
                 throw error;
             })
@@ -39,8 +39,8 @@ export const DisponibilidadesProvider = ({ children }) => {
 
     useEffect(() => {
         if (!medicoId) return;
-        fetchDisponibilidades();
-        fetchSedes();
+        fetchDisponibilidades().catch(() => { });  
+        fetchSedes().catch(() => { });
     }, [medicoId]);
 
     return (
