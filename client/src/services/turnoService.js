@@ -1,6 +1,4 @@
-import axios from 'axios';
-
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+import api from '../utils/api';
 
 const turnosService = {
     getTurnosDisponibles({ medicoId, practicaId, sedeId, fechaDesde, fechaHasta }) {
@@ -10,8 +8,7 @@ const turnosService = {
         if (sedeId) params.sedeId = sedeId;
         if (fechaDesde) params.fechaDesde = fechaDesde;
         if (fechaHasta) params.fechaHasta = fechaHasta;
-
-        return axios.get(`${API_URL}/turnos/disponibles`, { params })
+        return api.get(`/turnos/disponibles`, { params })
             .then(res => res.data);
     }
 };

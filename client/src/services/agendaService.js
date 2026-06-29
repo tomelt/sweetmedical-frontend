@@ -1,23 +1,23 @@
-import { agendaMock, ESTADOS_TURNO } from '../mockdata/agendaMock';
+import api from '../utils/api';
 
-export function obtenerAgendaMedico() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(agendaMock);
-    }, 700);
-  });
+// TODO: VER DE DONDE SACO EL ID DEL MEDICO
+export function obtenerAgendaMedico(medicoId) {
+    return api.get(`/medicos/${medicoId}/turnos`)
+        .then(res => res.data);
 }
 
-export function marcarTurnoRealizado(idTurno) {
-  return Promise.resolve({
-    id: idTurno,
-    estado: ESTADOS_TURNO.REALIZADO,
-  });
+export function marcarTurnoRealizado(idTurno, usuarioId) {
+    return api.patch(`/turnos/${idTurno}`, {
+        estado: 'REALIZADO',
+        motivo: 'Turno realizado',
+        usuarioId: usuarioId
+    }).then(res => res.data);
 }
 
-export function cancelarTurnoAgenda(idTurno) {
-  return Promise.resolve({
-    id: idTurno,
-    estado: ESTADOS_TURNO.CANCELADO,
-  });
+export function cancelarTurnoAgenda(idTurno, usuarioId) {
+    return api.patch(`/turnos/${idTurno}`, {
+        estado: 'CANCELADO',
+        motivo: 'Cancelado por el médico',
+        usuarioId: usuarioId
+    }).then(res => res.data);
 }

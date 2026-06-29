@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from '../utils/api';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL;
 
@@ -7,8 +7,7 @@ const API_BASE_URL = process.env.REACT_APP_API_URL;
 
 // GETS ---------------------------------------------------------------------------------------------------------------------
 export const getDisponibilidades = (medicoId) => {
-
-    return axios.get(`${API_BASE_URL}/medicos/${medicoId}/disponibilidades`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.get(`/medicos/${medicoId}/disponibilidades`, { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
             return response.data;
         })
@@ -19,8 +18,7 @@ export const getDisponibilidades = (medicoId) => {
 }
 
 export const getSedes = (medicoId) => {
-
-    return axios.get(`${API_BASE_URL}/sedes`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.get(`/sedes`, { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
             return response.data;
         })
@@ -28,14 +26,12 @@ export const getSedes = (medicoId) => {
             console.error("Error fetching sedes", error);
             throw error;
         })
-
 }
 
 // POSTS --------------------------------------------------------------------------------------------------------------------------------
 export const postDisponibilidad = (medicoId, disponibilidad) => {
-
-    return axios.post(
-        `${API_BASE_URL}/medicos/${medicoId}/disponibilidades`,
+    return api.post(
+        `/medicos/${medicoId}/disponibilidades`,
         disponibilidad,
         { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
@@ -45,14 +41,11 @@ export const postDisponibilidad = (medicoId, disponibilidad) => {
             console.error("Error posting disponibilidad", error);
             throw error;
         })
-
-
 }
 
 // DELETE -----------------------------------------------------------------------------------------------
 export const deleteDisponibilidad = (medicoId, disponibilidadId) => {
-
-    return axios.delete(`${API_BASE_URL}/medicos/${medicoId}/disponibilidades/${disponibilidadId}`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.delete(`/medicos/${medicoId}/disponibilidades/${disponibilidadId}`, { headers: { 'Cache-Control': 'no-cache' } })
         .catch((error) => {
             console.error("Error deleting disponibilidad", error);
             throw error;
@@ -61,9 +54,8 @@ export const deleteDisponibilidad = (medicoId, disponibilidadId) => {
 
 // UPDATE ----------------------------------------------------------------------------------------------------
 export const patchDisponibilidad = (medicoId, disponibilidadId, disponibilidadModificada) => {
-
-    return axios.patch(
-        `${API_BASE_URL}/medicos/${medicoId}/disponibilidades/${disponibilidadId}`,
+    return api.patch(
+        `/medicos/${medicoId}/disponibilidades/${disponibilidadId}`,
         disponibilidadModificada,
         { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {

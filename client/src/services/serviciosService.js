@@ -1,11 +1,10 @@
-import axios from "axios";
+import api from '../utils/api';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL;
 
 // GET ------------------------------------------------------------------------------------------------
 export const getEspecialidades = (medicoId) => {
-
-    return axios.get(`${API_BASE_URL}/medicos/${medicoId}/especialidades`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.get(`/medicos/${medicoId}/especialidades`, { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
             return response.data;
         })
@@ -16,8 +15,7 @@ export const getEspecialidades = (medicoId) => {
 }
 
 export const getPracticas = (medicoId) => {
-
-    return axios.get(`${API_BASE_URL}/medicos/${medicoId}/practicas`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.get(`/medicos/${medicoId}/practicas`, { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
             return response.data;
         })
@@ -28,8 +26,7 @@ export const getPracticas = (medicoId) => {
 }
 
 export const getEspecialidadesSistema = () => {
-
-    return axios.get(`${API_BASE_URL}/servicios/especialidades`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.get(`/servicios/especialidades`, { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
             return response.data;
         })
@@ -41,8 +38,7 @@ export const getEspecialidadesSistema = () => {
 
 //POST ------------------------------------------------------------------------------------------------
 export const postEspecialidad = (medicoId, body) => {
-
-    return axios.post(`${API_BASE_URL}/medicos/${medicoId}/especialidades`,
+    return api.post(`/medicos/${medicoId}/especialidades`,
         body,
         { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
@@ -55,10 +51,8 @@ export const postEspecialidad = (medicoId, body) => {
 }
 
 export const postPractica = (medicoId, body) => {
-
-    console.log('route:', `${API_BASE_URL}/medicos/${medicoId}/practicas` );
-
-    return axios.post(`${API_BASE_URL}/medicos/${medicoId}/practicas`,
+    console.log('route:', `/medicos/${medicoId}/practicas`);
+    return api.post(`/medicos/${medicoId}/practicas`,
         body,
         { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
@@ -72,8 +66,7 @@ export const postPractica = (medicoId, body) => {
 
 //DELETE ----------------------------------------------------------------------------------------------
 export const deleteEspecialidad = (medicoId, especialidadId) => {
-
-    return axios.delete(`${API_BASE_URL}/medicos/${medicoId}/especialidades/${especialidadId}`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.delete(`/medicos/${medicoId}/especialidades/${especialidadId}`, { headers: { 'Cache-Control': 'no-cache' } })
         .catch((error) => {
             console.error("Error deleting especialidad", error);
             throw error;
@@ -81,8 +74,7 @@ export const deleteEspecialidad = (medicoId, especialidadId) => {
 }
 
 export const deletePractica = (medicoId, practicaId) => {
-
-    return axios.delete(`${API_BASE_URL}/medicos/${medicoId}/practicas/${practicaId}`, { headers: { 'Cache-Control': 'no-cache' } })
+    return api.delete(`/medicos/${medicoId}/practicas/${practicaId}`, { headers: { 'Cache-Control': 'no-cache' } })
         .catch((error) => {
             console.error("Error deleting practica ", error);
             throw error;
@@ -91,11 +83,9 @@ export const deletePractica = (medicoId, practicaId) => {
 
 //PATCH -----------------------------------------------------------------------------------------------
 export const patchPractica = (medicoId, practicaId, practicaModificada) => {
-
-    console.log('route:', `${API_BASE_URL}/medicos/${medicoId}/practicas/${practicaId}` );
-
-    return axios.patch(
-        `${API_BASE_URL}/medicos/${medicoId}/practicas/${practicaId}`,
+    console.log('route:', `/medicos/${medicoId}/practicas/${practicaId}`);
+    return api.patch(
+        `/medicos/${medicoId}/practicas/${practicaId}`,
         practicaModificada,
         { headers: { 'Cache-Control': 'no-cache' } })
         .then((response) => {
