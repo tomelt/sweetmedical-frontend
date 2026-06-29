@@ -10,6 +10,7 @@ import {
   obtenerAgendaMedico,
 } from '../../services/agendaService';
 import './AgendaMedico.css';
+import { useAutenticacion } from '../../context/ContextoAutenticacion';
 
 function formatearFecha(fecha) {
   return new Date(fecha).toLocaleDateString('es-AR', {
@@ -32,18 +33,21 @@ function AgendaMedico() {
   const [cargando, setCargando] = useState(true);
   const [mensaje, setMensaje] = useState(null);
   const [error, setError] = useState(null);
+  const { perfil, usuario } = useAutenticacion();
+  const medicoId = perfil?._id;
 
   useEffect(() => {
-    obtenerAgendaMedico()
-      .then((datos) => {
-        setTurnos(datos);
-        setCargando(false);
-      })
-      .catch(() => {
-        setError('No se pudo cargar la agenda.');
-        setCargando(false);
-      });
-  }, []);
+      if (!medicoId) return;
+      obtenerAgendaMedico(medicoId)
+        .then((datos) => {
+          setTurnos(datos);
+          setCargando(false);
+        })
+        .catch(() => {
+          setError('No se pudo cargar la agenda.');
+          setCargando(false);
+        });
+  }, [medicoId]);
 
   // oculta los mensajes despues de 3 segundos
   useEffect(() => {
@@ -104,7 +108,7 @@ function AgendaMedico() {
 
 
   function marcarRealizado(idTurno) {
-    marcarTurnoRealizado(idTurno).then((respuesta) => {
+    marcarTurnoRealizado(idTurno, usuario?.id).then((respuesta) => {
       setTurnos((turnosActuales) =>
         turnosActuales.map((turno) => {
           if (turno.id === idTurno) {
@@ -123,7 +127,7 @@ function AgendaMedico() {
   }
 
   function cancelarTurno(idTurno) {
-    cancelarTurnoAgenda(idTurno).then((respuesta) => {
+    cancelarTurnoAgenda(idTurno, usuario?.id).then((respuesta) => {
       setTurnos((turnosActuales) =>
         turnosActuales.map((turno) => {
           if (turno.id === idTurno) {
