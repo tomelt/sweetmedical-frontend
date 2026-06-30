@@ -13,19 +13,19 @@ const ETIQUETA_ESTADO = {
 
 function TarjetaTurno({ turno, onCancelar, cancelando }) {
   const [confirmar, setConfirmar] = useState(false);
+  const [motivo, setMotivo] = useState('');
+  const motivoValido = motivo.trim().length >= 15;
   const etiqueta = ETIQUETA_ESTADO[turno.estado] || { texto: turno.estado, clase: '' };
   const esCancelable =
     (turno.estado === 'RESERVADO' || turno.estado === 'CONFIRMADO') &&
-    new Date(turno.fechaHora) >= new Date();
+    new Date(turno.fechaYHora) >= new Date();
 
   return (
-    <div className={`turno-card ${turno.estado.toLowerCase()}`} aria-label={`Turno con Dr/a. ${turno.medico.nombre} ${turno.medico.apellido}, ${turno.practica.nombre}`}>
+    <div className={`turno-card ${turno.estado.toLowerCase()}`} aria-label={`Turno con ${turno.medico.nombre}, ${turno.practica.nombre}`}>
       <div className="turno-card-encabezado">
         <div className="turno-medico-info">
-          <span className="turno-medico-nombre">
-            Dr/a. {turno.medico.nombre} {turno.medico.apellido}
-          </span>
-          <span className="turno-especialidad">{turno.medico.especialidad}</span>
+          <span className="turno-medico-nombre">{turno.medico.nombre}</span>
+          <span className="turno-especialidad">{turno.medico.matricula}</span>
         </div>
         <span className={`turno-estado-badge ${etiqueta.clase}`}>{etiqueta.texto}</span>
       </div>
@@ -37,7 +37,7 @@ function TarjetaTurno({ turno, onCancelar, cancelando }) {
         </div>
         <div className="turno-detalle-fila">
           <span className="turno-detalle-label">Fecha y hora</span>
-          <span className="turno-detalle-valor">{formatearFecha(turno.fechaHora)}</span>
+          <span className="turno-detalle-valor">{formatearFecha(turno.fechaYHora)}</span>
         </div>
         <div className="turno-detalle-fila">
           <span className="turno-detalle-label">Sede</span>
@@ -46,7 +46,7 @@ function TarjetaTurno({ turno, onCancelar, cancelando }) {
         <div className="turno-detalle-fila">
           <span className="turno-detalle-label">Costo</span>
           <span className="turno-detalle-valor turno-costo">
-            ${turno.costo.toLocaleString('es-AR')}
+            {turno.costoConPlan === 0 ? 'Sin cargo' : `$${turno.costoConPlan.toLocaleString('es-AR')}`}
           </span>
         </div>
       </div>
@@ -56,23 +56,36 @@ function TarjetaTurno({ turno, onCancelar, cancelando }) {
           {confirmar ? (
             <div className="turno-confirmar-cancelacion">
               <span className="turno-confirmar-texto">¿Cancelar este turno?</span>
+              <textarea
+                className="turno-motivo-input"
+                placeholder="Describí el motivo de la cancelación (mínimo 15 caracteres)"
+                value={motivo}
+                onChange={e => setMotivo(e.target.value)}
+                rows={3}
+                aria-label="Motivo de cancelación"
+              />
+              {motivo.length > 0 && !motivoValido && (
+                <span className="turno-motivo-error">
+                  Mínimo 15 caracteres ({motivo.trim().length}/15)
+                </span>
+              )}
               <div className="turno-confirmar-botones">
                 <button
                   className="btn-cancelar-confirmar"
-                  onClick={() => { onCancelar(turno.id); setConfirmar(false); }}
-                  disabled={cancelando === turno.id}
+                  onClick={() => { onCancelar(turno.id, motivo); setConfirmar(false); setMotivo(''); }}
+                  disabled={cancelando === turno.id || !motivoValido}
                   aria-busy={cancelando === turno.id}
-                  aria-label={`Confirmar cancelación del turno con ${turno.medico.nombre} ${turno.medico.apellido}`}
+                  aria-label={`Confirmar cancelación del turno con ${turno.medico.nombre}`}
                 >
                   {cancelando === turno.id ? 'Cancelando...' : 'Sí, cancelar'}
                 </button>
-                <button className="btn-cancelar-volver" onClick={() => setConfirmar(false)} aria-label="Volver sin cancelar el turno">
+                <button className="btn-cancelar-volver" onClick={() => { setConfirmar(false); setMotivo(''); }} aria-label="Volver sin cancelar el turno">
                   Volver
                 </button>
               </div>
             </div>
           ) : (
-            <button className="btn-cancelar-turno" onClick={() => setConfirmar(true)} aria-label={`Cancelar turno con Dr/a. ${turno.medico.nombre} ${turno.medico.apellido}`} >
+            <button className="btn-cancelar-turno" onClick={() => setConfirmar(true)} aria-label={`Cancelar turno con ${turno.medico.nombre}`}>
               Cancelar turno
             </button>
           )}
@@ -106,7 +119,7 @@ function SeccionTurnos({ titulo, turnos, onCancelar, cancelando, vacia }) {
 
 function MisTurnos() {
   const { usuario } = useAutenticacion();
-  const { proximos, pasados, cancelados, cargando, error, cancelando, cancelarTurno } =
+  const { pendientes, proximos, pasados, cancelados, cargando, error, cancelando, cancelarTurno } =
     useMisTurnos(usuario?.id);
 
   if (cargando) {
@@ -122,14 +135,21 @@ function MisTurnos() {
       <div className="mis-turnos-encabezado" role="banner">
         <h1 className="mis-turnos-titulo">Mis turnos</h1>
         <p className="mis-turnos-subtitulo">
-          {proximos.length > 0
-            ? `Tenés ${proximos.length} turno${proximos.length > 1 ? 's' : ''} próximo${proximos.length > 1 ? 's' : ''}`
-            : 'No tenés turnos próximos'}
+          {proximos.length + pendientes.length > 0
+            ? `Tenés ${proximos.length + pendientes.length} turno${proximos.length + pendientes.length > 1 ? 's' : ''} activo${proximos.length + pendientes.length > 1 ? 's' : ''}`
+            : 'No tenés turnos activos'}
         </p>
       </div>
 
       {error && <p className="turnos-error" role="alert">{error}</p>}
 
+      <SeccionTurnos
+        titulo="Pendientes"
+        turnos={pendientes}
+        onCancelar={cancelarTurno}
+        cancelando={cancelando}
+        vacia="No tenés turnos pendientes de confirmación."
+      />
       <SeccionTurnos
         titulo="Próximos"
         turnos={proximos}

@@ -8,7 +8,7 @@ import { useAutenticacion } from '../../context/ContextoAutenticacion';
 
 export default function Carrito() {
     const { items, quitar, vaciar, total } = useCarrito();
-    const { perfil } = useAutenticacion();
+    const { usuario, perfil } = useAutenticacion();
     const [confirmando, setConfirmando] = useState(false);
     const [reservando, setReservando] = useState(false);
     const [reservados, setReservados] = useState([]);
@@ -36,8 +36,8 @@ export default function Carrito() {
         for (const turno of items) {
             try {
                 await turnosService.reservar({
+                    userId: usuario?.id,
                     medico: turno.medico?.id,
-                    paciente: perfil?._id,
                     practica: turno.practica?.id,
                     sede: turno.sede?.id,
                     fechaHora: turno.fechaYHora,
@@ -135,7 +135,7 @@ export default function Carrito() {
                                 <span><MapPin size={14} aria-hidden="true" /> {turno.sede?.nombre}</span>
                             </div>
                             <div className={styles.itemCosto}>
-                                {formatCurrency(turno.costo)}
+                                {turno.costoConPlan === 0 ? 'Sin cargo' : formatCurrency(turno.costoConPlan)}
                             </div>
                         </article>
                     ))}

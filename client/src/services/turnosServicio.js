@@ -5,11 +5,11 @@ export function obtenerMisTurnosServicio(pacienteId) {
         .then(res => res.data);
 }
 
-export function cancelarTurnoServicio(turnoId) {
+export function cancelarTurnoServicio(turnoId, motivo, usuarioId) {
     return api.patch(`/turnos/${turnoId}`, {
         estado: 'CANCELADO',
-        motivo: 'Cancelado por el paciente',
-        usuarioId: turnoId
+        motivo,
+        usuarioId
     })
     .then(res => res.data);
 }

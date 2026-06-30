@@ -1,8 +1,8 @@
 import api from '../utils/api';
 
 const turnosService = {
-    getTurnosDisponibles({ medicoId, practicaId, sedeId, fechaDesde, fechaHasta }) {
-        const params = {};
+    getTurnosDisponibles({ userId, medicoId, practicaId, sedeId, fechaDesde, fechaHasta }) {
+        const params = { userId };
         if (medicoId) params.medicoId = medicoId;
         if (practicaId) params.practicaId = practicaId;
         if (sedeId) params.sedeId = sedeId;
@@ -12,8 +12,8 @@ const turnosService = {
             .then(res => res.data);
     },
     
-    reservar({ medico, paciente, practica, sede, fechaHora }) {
-        return api.post(`/turnos`, { medico, paciente, practica, sede, fechaHora })
+    reservar({ userId, medico, practica, sede, fechaHora }) {
+        return api.post('/turnos', { medico, practica, sede, fechaHora }, { params: { userId } })
             .then(res => res.data);
     }
 };
