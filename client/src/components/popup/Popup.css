@@ -67,3 +67,19 @@
 .popup-btn--confirm:hover {
     background: #b71c1c;
 }
+
+@media (max-width: 480px) {
+  .popup-box {
+    min-width: unset;
+    width: calc(100% - 32px);
+    padding: 20px 16px;
+  }
+
+  .popup-actions {
+    flex-direction: column-reverse;
+  }
+
+  .popup-btn {
+    width: 100%;
+  }
+}

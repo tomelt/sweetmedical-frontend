@@ -135,3 +135,24 @@
     flex-wrap: wrap;
   }
 }
+
+@media (max-width: 768px) {
+  .agenda-turno {
+    grid-template-columns: 1fr;
+  }
+
+  .agenda-acciones {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .agenda-turno {
+    padding: 16px;
+  }
+
+  .agenda-boton {
+    width: 100%;
+    text-align: center;
+  }
+}

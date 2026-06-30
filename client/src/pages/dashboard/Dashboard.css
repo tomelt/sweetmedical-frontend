@@ -94,6 +94,16 @@
   }
 
   .dashboard-grilla {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grilla {
+    grid-template-columns: 1fr; /* 1 columna en móvil */
+  }
+
+  .dashboard-pagina {
+    padding: 0 0.75rem;
   }
 }

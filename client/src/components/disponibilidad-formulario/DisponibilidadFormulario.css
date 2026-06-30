@@ -92,6 +92,12 @@
     padding: 24px;
 }
 
+@media (max-width: 768px) {
+  .modificar-form {
+    grid-template-columns: 110px 1fr;
+  }
+}
+
 @media (max-width: 480px) {
     .modificar-form {
         grid-template-columns: 1fr;

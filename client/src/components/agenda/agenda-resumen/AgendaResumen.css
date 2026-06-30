@@ -35,3 +35,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .agenda-resumen {
+    grid-template-columns: 1fr; /* 1 columna en móvil */
+  }
+
+  .agenda-resumen-card {
+    padding: 14px;
+  }
+}

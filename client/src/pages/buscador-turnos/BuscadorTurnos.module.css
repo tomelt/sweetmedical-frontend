@@ -398,3 +398,17 @@
         font-size: 1rem;
     }
 }
+
+@media (max-width: 480px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .emptyState {
+    padding: 2rem 1rem;
+  }
+
+  .filtersSection {
+    padding: 1rem;
+  }
+}
