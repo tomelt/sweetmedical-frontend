@@ -46,3 +46,10 @@
 .campo-busqueda-entrada::placeholder {
   color: #9ca3af;
 }
+
+@media (max-width: 480px) {
+  .campo-busqueda-entrada {
+    font-size: 0.875rem;
+    padding: 10px 12px 10px 38px;
+  }
+}

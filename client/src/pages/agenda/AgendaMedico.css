@@ -134,3 +134,20 @@
     margin-bottom: 18px;
   }
 }
+
+@media (max-width: 480px) {
+  .agenda-pagina {
+    width: calc(100% - 16px);
+    padding: 16px 0;
+  }
+
+  .agenda-titulo {
+    font-size: 1.5rem;
+  }
+
+  .agenda-cargando,
+  .agenda-vacia {
+    min-height: 160px;
+    padding: 24px 16px;
+  }
+}

@@ -10,12 +10,12 @@ import { useCarrito } from '../../context/ContextoCarrito';
 import './BarraLateral.css';
 
 const ENLACES_PACIENTE = [
-  { ruta: '/dashboard',      etiqueta: 'Inicio',         icono: Home },
-  { ruta: '/turnos',         etiqueta: 'Buscar Turnos',   icono: Search },
-  { ruta: '/mis-turnos',     etiqueta: 'Mis Turnos',      icono: Calendar },
-  { ruta: '/carrito',        etiqueta: 'Preselección',    icono: ShoppingCart },
-  { ruta: '/notificaciones', etiqueta: 'Notificaciones',  icono: Bell },
-  { ruta: '/perfil',         etiqueta: 'Mi Perfil',       icono: User },
+  { ruta: '/dashboard', etiqueta: 'Inicio', icono: Home },
+  { ruta: '/turnos', etiqueta: 'Buscar Turnos', icono: Search },
+  { ruta: '/mis-turnos', etiqueta: 'Mis Turnos', icono: Calendar },
+  { ruta: '/carrito', etiqueta: 'Preselección', icono: ShoppingCart },
+  { ruta: '/notificaciones', etiqueta: 'Notificaciones', icono: Bell },
+  { ruta: '/perfil', etiqueta: 'Mi Perfil', icono: User },
 ];
 
 const ENLACES_MEDICO = [
@@ -64,6 +64,7 @@ const BarraLateral = () => {
 
       <aside
         id="barra-lateral-menu"
+        aria-label="Menú lateral"
         className={`barra-lateral ${menuAbierto ? 'barra-lateral-abierta' : ''}`}
       >
 
@@ -71,8 +72,8 @@ const BarraLateral = () => {
           <figure className="barra-logo" aria-hidden="true">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
               <rect width="32" height="32" rx="8" fill="#dc2626" />
-              <path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6zm0 2c4.418 0 8 3.582 8 8s-3.582 8-8 8-8-3.582-8-8 3.582-8 8-8z" fill="white" opacity="0.3"/>
-              <circle cx="16" cy="16" r="2" fill="white"/>
+              <path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6zm0 2c4.418 0 8 3.582 8 8s-3.582 8-8 8-8-3.582-8-8 3.582-8 8-8z" fill="white" opacity="0.3" />
+              <circle cx="16" cy="16" r="2" fill="white" />
             </svg>
           </figure>
           <span className="barra-marca-texto">Sweet Medical</span>
@@ -91,29 +92,31 @@ const BarraLateral = () => {
             const estaActivo = ubicacion.pathname === enlace.ruta;
             const esCarrito = enlace.ruta === '/carrito';
             return (
-                <Link
-                    key={enlace.ruta}
-                    to={enlace.ruta}
-                    className={`barra-enlace ${estaActivo ? 'barra-enlace-activo' : ''}`}
-                    onClick={() => setMenuAbierto(false)}
-                    aria-current={estaActivo ? 'page' : undefined}
-                >
-                  <Icono size={18} aria-hidden="true" />
-                  <span>{enlace.etiqueta}</span>
-                  {esCarrito && items.length > 0 && (
-                      <span style={{
-                        background: '#dc2626',
-                        color: 'white',
-                        fontSize: '0.7rem',
-                        padding: '1px 6px',
-                        borderRadius: '9999px',
-                        marginLeft: 'auto',
-                        fontWeight: 600,
-                      }}>
-                        {items.length}
-                      </span>
-                  )}
-                </Link>
+              <Link
+                key={enlace.ruta}
+                to={enlace.ruta}
+                className={`barra-enlace ${estaActivo ? 'barra-enlace-activo' : ''}`}
+                onClick={() => setMenuAbierto(false)}
+                aria-current={estaActivo ? 'page' : undefined}
+              >
+                <Icono size={18} aria-hidden="true" />
+                <span>{enlace.etiqueta}</span>
+                {esCarrito && items.length > 0 && (
+                  <span
+                    aria-label={`${items.length} items en preselección`}
+                    style={{
+                      background: '#dc2626',
+                      color: 'white',
+                      fontSize: '0.7rem',
+                      padding: '1px 6px',
+                      borderRadius: '9999px',
+                      marginLeft: 'auto',
+                      fontWeight: 600,
+                    }}>
+                    {items.length}
+                  </span>
+                )}
+              </Link>
             );
           })}
         </nav>

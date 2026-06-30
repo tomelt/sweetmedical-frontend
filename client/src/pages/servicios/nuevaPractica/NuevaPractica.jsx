@@ -59,9 +59,9 @@ const NuevaPractica = () => {
 
     return (
         <>
-            <div className='nueva-practica-wrapper'>
+            <div className='nueva-practica-wrapper' role="main" aria-labelledby="nueva-practica-titulo">
                 <header className='nueva-practica-header'>
-                    <h2 className='nueva-practica-titulo'>Nueva práctica</h2>
+                    <h2 id="nueva-practica-titulo" className='nueva-practica-titulo'>Nueva práctica</h2>
                     <p className='nueva-practica-subtitulo'>{espNombre}</p>
                 </header>
                 {loading
@@ -70,7 +70,7 @@ const NuevaPractica = () => {
                         (
                             <div className="estado-con-accion">
                                 <EstadoMensaje tipo="vacio" mensaje="No hay prácticas disponibles para agregar en esta especialidad." />
-                                <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>
+                                <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')} aria-label="Volver a servicios">
                                     Volver
                                 </button>
                             </div>
@@ -80,9 +80,10 @@ const NuevaPractica = () => {
                                 <CardContent>
                                     {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
-                                    <form className='modificar-form'>
-                                        <label className="form-label">Práctica</label>
+                                    <form className='modificar-form' aria-label={`Nueva práctica para ${espNombre}`}>
+                                        <label htmlFor="practica" className="form-label">Práctica</label>
                                         <select
+                                            id="practica"
                                             className="form-select"
                                             value={form.practicaId}
                                             onChange={(e) => setForm({ ...form, practicaId: e.target.value })}
@@ -95,29 +96,33 @@ const NuevaPractica = () => {
                                             ))}
                                         </select>
 
-                                        <label className="form-label">Duración (min)</label>
+                                        <label  htmlFor="duracion" className="form-label">Duración (min)</label>
                                         <input
+                                            id="duracion"
                                             type="number"
                                             className="form-control"
                                             value={form.duracionTurnoEnMins}
                                             min="1"
                                             disabled={!form.practicaId}
+                                            aria-disabled={!form.practicaId}
                                             onChange={(e) => setForm({ ...form, duracionTurnoEnMins: e.target.value })}
                                         />
 
-                                        <label className="form-label">Costo ($)</label>
+                                        <label htmlFor="costo" className="form-label">Costo ($)</label>
                                         <input
+                                            id="costo"
                                             type="number"
                                             className="form-control"
                                             value={form.costo}
                                             min="0"
                                             disabled={!form.practicaId}
+                                            aria-disabled={!form.practicaId}
                                             onChange={(e) => setForm({ ...form, costo: e.target.value })}
                                         />
 
                                         <div className='modificar-buttons'>
-                                            <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')}>Cancelar</button>
-                                            <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto}>Guardar</button>
+                                            <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/servicios')} aria-label="Cancelar y volver a servicios">Cancelar</button>
+                                            <button type="button" className="btn btn-primary" onClick={() => setPopupOpen(true)} disabled={!formularioCompleto} aria-disabled={!formularioCompleto}>Guardar</button>
                                         </div>
                                     </form>
                                 </CardContent>

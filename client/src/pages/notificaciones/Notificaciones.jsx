@@ -11,7 +11,7 @@ const Notificaciones = () => {
     return (
         <main className="notificaciones-pagina">
             <header className="notificaciones-encabezado">
-                <section className="notificaciones-titulo-grupo">
+                <section className="notificaciones-titulo-grupo" aria-label="Título y contador de notificaciones">
                     <h1 className="notificaciones-titulo">Notificaciones</h1>
                     {noLeidas > 0 && (
                         <span

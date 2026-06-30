@@ -118,12 +118,6 @@
     background-color: #b91c1c;
 }
 
-.esp-card-btn--tiene {
-    background-color: #e5e7eb;
-    color: #9ca3af;
-    cursor: not-allowed;
-}
-
 .nueva-esp-actions {
     margin-top: 20px;
     display: flex;

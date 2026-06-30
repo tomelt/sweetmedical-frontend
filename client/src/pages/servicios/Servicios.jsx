@@ -28,7 +28,7 @@ const Servicios = () => {
                   onClick={() => navigate("/medico/servicios/nuevaEspecialidad")}
                   sx={{ color: '#111827' }}
                >
-                  <AddIcon />
+                  <AddIcon aria-hidden="true"/>
                </IconButton>
             )}
          </header>

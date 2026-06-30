@@ -5,10 +5,10 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
 const DisponibilidadPorDia = ({ dia, disponibilidades }) => {
     return (
-        <section className="disponibilidad-grupo" role="region" aria-label={`disponibilidades del ${dia}`}>
+        <section className="disponibilidad-grupo" aria-label={`disponibilidades del ${dia}`}>
             <header className="disponibilidad-dia-label">
                 <h2 className="disponibilidad-dia-titulo">{dia}</h2>
-                <CalendarMonthIcon className="disponibilidad-dia-icon" />
+                <CalendarMonthIcon className="disponibilidad-dia-icon" aria-hidden="true"/>
             </header>
 
             <ol className="disponibilidad-cards-row">

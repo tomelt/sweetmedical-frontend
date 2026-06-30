@@ -41,7 +41,7 @@ const Dashboard = () => {
                 {tarjetas.map((tarjeta) => {
                     const Icono = tarjeta.icono;
                     return (
-                        <Link key={tarjeta.ruta} to={tarjeta.ruta} className="dashboard-tarjeta">
+                        <Link key={tarjeta.ruta} to={tarjeta.ruta} className="dashboard-tarjeta" aria-label={`${tarjeta.titulo}: ${tarjeta.descripcion}`}>
                             <figure
                                 className="dashboard-tarjeta-icono"
                                 style={{ background: `${tarjeta.color}12`, color: tarjeta.color }}

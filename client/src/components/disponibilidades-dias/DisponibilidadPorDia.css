@@ -71,3 +71,17 @@
         flex-direction: column;
     }
 }
+
+@media (max-width: 480px) {
+    .disponibilidad-grupo {
+        border-radius: 8px;
+    }
+
+    .disponibilidad-dia-label {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .disponibilidad-dia-titulo {
+        font-size: 14px;
+    }
+}

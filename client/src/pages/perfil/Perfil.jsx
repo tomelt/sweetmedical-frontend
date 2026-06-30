@@ -32,7 +32,7 @@ const Perfil = () => {
                 <h1 className="perfil-titulo">Mi Perfil</h1>
                 <p className="perfil-subtitulo">Tu información personal</p>
             </header>
-            <Tarjeta className="perfil-tarjeta-principal">
+            <Tarjeta className="perfil-tarjeta-principal" aria-label={`Perfil de ${nombreCompleto}`}>
                 <figure className="perfil-avatar" aria-hidden="true">
                     {obtenerIniciales(nombreCompleto)}
                 </figure>

@@ -426,3 +426,17 @@
         width: 100%;
     }
 }
+
+@media (max-width: 480px) {
+    .page {
+        padding: 1rem;
+    }
+
+    .emptyState {
+        padding: 2rem 1rem;
+    }
+
+    .successCard {
+        padding: 2rem 1rem;
+    }
+}

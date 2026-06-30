@@ -92,7 +92,7 @@ const Pacientes = () => {
           ) : (
             <ul className="pacientes-turnos">
               {historial.map((turno) => (
-                <li key={turno.id} className="pacientes-turno">
+                <li key={turno.id} className="pacientes-turno" aria-label={`Turno de ${turno.especialidad} el ${new Date(turno.fechaHora).toLocaleDateString('es-AR')}`}>
                   <div className="pacientes-turno-fecha">
                     <span className="pacientes-turno-dato">
                       <Calendar size={12} aria-hidden="true" />

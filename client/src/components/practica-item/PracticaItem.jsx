@@ -57,14 +57,14 @@ const PracticaItem = ({ practica }) => {
                         size="small"
                         onClick={() => navigate(`/medico/servicios/practica/modificar`, { state: { practica } })}
                     >
-                        <EditIcon className="icon-edit" fontSize="small" />
+                        <EditIcon className="icon-edit" fontSize="small" aria-hidden="true" />
                     </IconButton>
                     <IconButton
                         aria-label={`Eliminar ${practica.nombre}`}
                         size="small"
                         onClick={() => setPopupOpen(true)}
                     >
-                        <DeleteIcon className="icon-delete" fontSize="small" />
+                        <DeleteIcon className="icon-delete" fontSize="small" aria-hidden="true" />
                     </IconButton>
                 </footer>
             </article>

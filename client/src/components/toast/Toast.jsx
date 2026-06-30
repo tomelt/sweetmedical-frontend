@@ -12,8 +12,13 @@ const Toast = ({ mensaje, visible, onClose }) => {
     if (!visible) return null;
 
     return (
-        <div className="toast-container">
-            <CheckCircle size={20} className="toast-icono" />
+        <div 
+            className="toast-container"  
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            <CheckCircle size={20} className="toast-icono" aria-hidden="true" />
             <span className="toast-mensaje">{mensaje}</span>
         </div>
     );

@@ -5,11 +5,11 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 const EstadoMensaje = ({ tipo, mensaje }) => {
   const config = {
     error: {
-      icono: <ErrorOutlineIcon />,
+      icono: <ErrorOutlineIcon aria-hidden="true" />,
       clase: 'estado-error',
     },
     vacio: {
-      icono: <InfoOutlinedIcon />,
+      icono: <InfoOutlinedIcon aria-hidden="true" />,
       clase: 'estado-vacio',
     },
   };

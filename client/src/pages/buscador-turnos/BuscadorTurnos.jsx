@@ -172,13 +172,13 @@ export default function BuscadorTurnos() {
             </div>
 
             <div className={styles.dayNav}>
-                <button className={styles.btnSecondary} onClick={irADiaAnterior}>
-                    <ChevronLeft size={16} aria-hidden="true" /> Anterior
+                <button className={styles.btnSecondary} onClick={irADiaAnterior} aria-label="Ir al día anterior">
+                    <ChevronLeft size={16} aria-hidden="true" aria-hidden="true" /> Anterior
                 </button>
                 <span className={styles.dayLabel} aria-live="polite">
                     {formatearFecha(fechaSeleccionada)}
                 </span>
-                <button className={styles.btnSecondary} onClick={irADiaSiguiente}>
+                <button className={styles.btnSecondary} onClick={irADiaSiguiente} aria-label="Ir al día siguiente">
                     Siguiente <ChevronRight size={16} aria-hidden="true" />
                 </button>
             </div>
@@ -206,7 +206,7 @@ export default function BuscadorTurnos() {
             {loading ? (
                 <div className={styles.loadingGrid} aria-busy="true" aria-label="Cargando turnos">
                     {[...Array(6)].map((_, i) => (
-                        <div key={i} className={styles.skeletonCard}>
+                        <div key={i} className={styles.skeletonCard} aria-hidden="true">
                             <div className={styles.skeletonLine} style={{ width: '60%' }} />
                             <div className={styles.skeletonLine} style={{ width: '80%' }} />
                             <div className={styles.skeletonLine} style={{ width: '50%' }} />
@@ -221,7 +221,7 @@ export default function BuscadorTurnos() {
                         const enCarrito = estaEnCarrito(turno);
                         const cartId = `${turno.medico.id}-${turno.practica.id}-${turno.sede.id}-${turno.fechaYHora}`;
                         return (
-                            <article key={cartId} className={styles.turnoCard}>
+                            <article key={cartId} className={styles.turnoCard} aria-label={`Turno con ${turno.medico.nombre}, ${turno.practica.nombre}`}>
                                 <p className={styles.turnoMedico}>{turno.medico.nombre}</p>
                                 <p className={styles.turnoDetalle}>{turno.practica.nombre} — {turno.practica.duracionMins} min</p>
                                 <p className={styles.turnoDetalle}>{turno.sede.nombre}</p>
@@ -252,7 +252,7 @@ export default function BuscadorTurnos() {
                     })}
                 </div>
             ) : (
-                <div className={styles.emptyState}>
+                <div className={styles.emptyState} role="status" aria-label="Sin resultados">
                     <Search size={40} strokeWidth={1.5} aria-hidden="true" />
                     <p>No hay turnos disponibles para este día.<br />Probá con otro día o modificá los filtros.</p>
                 </div>

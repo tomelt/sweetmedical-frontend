@@ -5,3 +5,9 @@
     width: 100%;
     min-height: 200px;
 }
+
+@media (max-width: 480px) {
+    .loading-container {
+        min-height: 140px;
+    }
+}

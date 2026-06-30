@@ -214,3 +214,17 @@
     padding: 24px;
   }
 }
+
+@media (max-width: 480px) {
+  .login-panel-izquierdo {
+    padding: 24px 16px;
+  }
+
+  .login-panel-derecho {
+    padding: 16px;
+  }
+
+  .login-formulario {
+    gap: 16px;
+  }
+}
