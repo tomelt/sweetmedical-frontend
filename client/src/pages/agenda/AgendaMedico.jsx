@@ -10,6 +10,9 @@ import {
   obtenerAgendaMedico,
 } from '../../services/agendaService';
 import './AgendaMedico.css';
+import { useAutenticacion } from '../../context/ContextoAutenticacion';
+import Toast from '../../components/toast/Toast';
+
 
 function formatearFecha(fecha) {
   return new Date(fecha).toLocaleDateString('es-AR', {
@@ -17,7 +20,6 @@ function formatearFecha(fecha) {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-
   });
 }
 
@@ -31,10 +33,14 @@ function AgendaMedico() {
   const [estadoSeleccionado, setEstadoSeleccionado] = useState('sin filtros');
   const [cargando, setCargando] = useState(true);
   const [mensaje, setMensaje] = useState(null);
+  const [toastVisible, setToastVisible] = useState(false);
   const [error, setError] = useState(null);
+  const { perfil, usuario } = useAutenticacion();
+  const medicoId = perfil?._id;
 
   useEffect(() => {
-    obtenerAgendaMedico()
+    if (!medicoId) return;
+    obtenerAgendaMedico(medicoId)
       .then((datos) => {
         setTurnos(datos);
         setCargando(false);
@@ -43,20 +49,8 @@ function AgendaMedico() {
         setError('No se pudo cargar la agenda.');
         setCargando(false);
       });
-  }, []);
+  }, [medicoId]);
 
-  // oculta los mensajes despues de 3 segundos
-  useEffect(() => {
-    if (!mensaje) {
-      return;
-    }
-    const temporizador = setTimeout(() => {
-      setMensaje(null);
-    }, 3000);
-    return () => clearTimeout(temporizador);
-  }, [mensaje]);
-
-  
   const turnosFiltrados = useMemo(() => {
     return turnos.filter((turno) => {
       const texto = normalizarTexto(busqueda);
@@ -75,8 +69,7 @@ function AgendaMedico() {
     });
   }, [turnos, busqueda, estadoSeleccionado]);
 
-  
-    const turnosPorFecha = useMemo(() => {
+  const turnosPorFecha = useMemo(() => {
     return turnosFiltrados.reduce((acumulador, turno) => {
       const grupoExistente = acumulador.find(
         (grupo) => grupo.fecha === turno.fecha
@@ -102,53 +95,48 @@ function AgendaMedico() {
     (turno) => turno.estado === ESTADOS_TURNO.RESERVADO
   ).length;
 
-
   function marcarRealizado(idTurno) {
-    marcarTurnoRealizado(idTurno).then((respuesta) => {
+    marcarTurnoRealizado(idTurno, usuario?.id).then((respuesta) => {
       setTurnos((turnosActuales) =>
         turnosActuales.map((turno) => {
           if (turno.id === idTurno) {
-            return {
-              ...turno,
-              estado: respuesta.estado,
-            };
+            return { ...turno, estado: respuesta.estado };
           }
-
           return turno;
         })
       );
-
       setMensaje('Turno marcado como realizado.');
+      setToastVisible(true);
     });
   }
 
   function cancelarTurno(idTurno) {
-    cancelarTurnoAgenda(idTurno).then((respuesta) => {
+    cancelarTurnoAgenda(idTurno, usuario?.id).then((respuesta) => {
       setTurnos((turnosActuales) =>
         turnosActuales.map((turno) => {
           if (turno.id === idTurno) {
-            return {
-              ...turno,
-              estado: respuesta.estado,
-            };
+            return { ...turno, estado: respuesta.estado };
           }
-
           return turno;
         })
       );
-
       setMensaje('Turno cancelado.');
+      setToastVisible(true);
     });
   }
 
   return (
     <article className="agenda-pagina">
+      <Toast
+        mensaje={mensaje}
+        visible={toastVisible}
+        onClose={() => setToastVisible(false)}
+      />
+
       <header className="agenda-encabezado">
         <section>
           <p className="agenda-seccion">Panel del médico</p>
-
           <h1 className="agenda-titulo">Mi agenda</h1>
-
           <p className="agenda-descripcion">
             Consultá los turnos asignados, revisá su estado y gestioná la atención
             del día.
@@ -162,22 +150,8 @@ function AgendaMedico() {
         reservados={cantidadReservados}
       />
 
-      {mensaje && (
-        <p
-          className="agenda-alerta agenda-exito"
-          role="status"
-          aria-live="polite"
-        >
-          {mensaje}
-        </p>
-      )}
-
       {error && (
-        <p
-          className="agenda-alerta agenda-error"
-          role="alert"
-          aria-live="assertive"
-        >
+        <p className="agenda-alerta agenda-error" role="alert">
           {error}
         </p>
       )}
@@ -190,40 +164,18 @@ function AgendaMedico() {
       />
 
       {cargando ? (
-        <section
-          className="agenda-cargando"
-          aria-live="polite"
-          aria-label="Cargando agenda"
-        >
-          <span
-            className="agenda-spinner"
-            aria-hidden="true"
-          />
-
+        <section className="agenda-cargando" aria-live="polite">
+          <span className="agenda-spinner" aria-hidden="true" />
           <p>Cargando agenda...</p>
         </section>
       ) : turnosPorFecha.length === 0 ? (
-        <section
-          className="agenda-vacia"
-          aria-live="polite"
-          aria-label="Sin turnos disponibles"
-        >
-          <XCircle
-            size={44}
-            aria-hidden="true"
-          />
-
+        <section className="agenda-vacia" aria-live="polite">
+          <XCircle size={44} aria-hidden="true" />
           <h2>No hay turnos para mostrar</h2>
-
-          <p>
-            Probá cambiar los filtros o revisá la agenda más tarde.
-          </p>
+          <p>Probá cambiar los filtros o revisá la agenda más tarde.</p>
         </section>
       ) : (
-        <section
-          className="agenda-listado"
-          aria-label="Listado de turnos"
-        >
+        <section className="agenda-listado" aria-label="Listado de turnos">
           {turnosPorFecha.map((grupo) => (
             <AgendaDia
               key={grupo.fecha}
