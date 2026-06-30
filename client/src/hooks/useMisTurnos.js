@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { obtenerMisTurnosServicio, cancelarTurnoServicio } from '../services/turnosServicio';
 
-function useMisTurnos(pacienteId) {
+function useMisTurnos(usuarioId) {
   const [turnos, setTurnos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -9,7 +9,7 @@ function useMisTurnos(pacienteId) {
 
   useEffect(() => {
     setCargando(true);
-    obtenerMisTurnosServicio(pacienteId)
+    obtenerMisTurnosServicio(usuarioId)
       .then((datos) => {
         setTurnos(datos);
         setCargando(false);
@@ -18,19 +18,16 @@ function useMisTurnos(pacienteId) {
         setError('No se pudieron cargar los turnos.');
         setCargando(false);
       });
-  }, [pacienteId]);
+  }, [usuarioId]);
 
-  const proximos = turnos.filter(
-    (t) => (t.estado === 'RESERVADO' || t.estado === 'CONFIRMADO') && new Date(t.fechaHora) >= new Date()
-  );
-  const pasados = turnos.filter(
-    (t) => t.estado === 'REALIZADO' || (t.estado !== 'CANCELADO' && new Date(t.fechaHora) < new Date())
-  );
+  const pendientes = turnos.filter((t) => t.estado === 'RESERVADO');
+  const proximos   = turnos.filter((t) => t.estado === 'CONFIRMADO');
+  const pasados    = turnos.filter((t) => t.estado === 'REALIZADO');
   const cancelados = turnos.filter((t) => t.estado === 'CANCELADO');
 
-  const cancelarTurno = (turnoId) => {
+  const cancelarTurno = (turnoId, motivo) => {
     setCancelando(turnoId);
-    cancelarTurnoServicio(turnoId)
+    cancelarTurnoServicio(turnoId, motivo, usuarioId)
       .then(() => {
         setTurnos((prev) =>
           prev.map((t) => (t.id === turnoId ? { ...t, estado: 'CANCELADO' } : t))
@@ -43,7 +40,7 @@ function useMisTurnos(pacienteId) {
       });
   };
 
-  return { proximos, pasados, cancelados, cargando, error, cancelando, cancelarTurno };
+  return { pendientes, proximos, pasados, cancelados, cargando, error, cancelando, cancelarTurno };
 }
 
 export default useMisTurnos;

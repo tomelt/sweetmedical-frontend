@@ -1,13 +1,17 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useCarrito } from '../../context/ContextoCarrito';
+import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import turnosService from '../../services/turnoService.js';
-import { MOCK_TURNOS, MOCK_MEDICOS, MOCK_PRACTICAS, MOCK_SEDES } from '../../mockdata/turnos.mock';
+import { MOCK_TURNOS } from '../../mockdata/turnos.mock';
 import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, Check, ShoppingCart } from 'lucide-react';
 import styles from './BuscadorTurnos.module.css';
 import api from '../../utils/api.js';
 
 export default function BuscadorTurnos() {
     const { agregar, quitar, estaEnCarrito } = useCarrito();
+    const { usuario } = useAutenticacion();
+
+    console.log(usuario);
 
     const [medicos, setMedicos] = useState([]);
     const [practicas, setPracticas] = useState([]);
@@ -16,7 +20,7 @@ export default function BuscadorTurnos() {
     useEffect(() => {
         api.get('/medicos').then(res => setMedicos(res.data.map(m => ({ id: m._id, nombre: m.nombre }))));
         api.get('/servicios/practicas').then(res => setPracticas(res.data));
-        api.get('/sedes').then(res => setSedes(res.data.map(s => ({ id: s._id, nombre: s.nombre }))));
+        api.get('/sedes').then(res => setSedes(res.data.map(s => ({ id: s.id, nombre: s.nombre }))));
     }, []);
 
     const [fechaSeleccionada, setFechaSeleccionada] = useState(new Date());
@@ -34,7 +38,7 @@ export default function BuscadorTurnos() {
         if (filtros.sedeId) filtered = filtered.filter(t => t.sede?.id === filtros.sedeId);
         filtered.sort((a, b) => {
             let cmp = sortBy === 'costo'
-                ? (a.costo || 0) - (b.costo || 0)
+                ? (a.costoConPlan || 0) - (b.costoConPlan || 0)
                 : new Date(a.fechaYHora) - new Date(b.fechaYHora);
             return sortOrder === 'desc' ? -cmp : cmp;
         });
@@ -48,7 +52,7 @@ export default function BuscadorTurnos() {
         const fechaDesde = fechaSeleccionada.toISOString().split('T')[0];
         const fechaHasta = fechaDesde;
 
-        turnosService.getTurnosDisponibles({ ...filtros, fechaDesde, fechaHasta })
+        turnosService.getTurnosDisponibles({ userId: usuario?.id, ...filtros, fechaDesde, fechaHasta })
             .then(data => setTurnos(filtrarYOrdenar(data)))
             .catch(() => {
                 const base = MOCK_TURNOS.filter(t => {
@@ -231,7 +235,10 @@ export default function BuscadorTurnos() {
                                     </time>
                                 </p>
                                 <p className={styles.turnoCosto}>
-                                    {turno.costo === 0 ? 'Sin cargo' : `$${turno.costo}`}
+                                    {turno.costoSinPlan !== turno.costoConPlan && (
+                                        <span className={styles.costoTachado}>${turno.costoSinPlan}</span>
+                                    )}
+                                    {turno.costoConPlan === 0 ? 'Sin cargo' : `$${turno.costoConPlan}`}
                                 </p>
                                 <button
                                     className={enCarrito ? styles.btnSuccess : styles.btnPrimary}

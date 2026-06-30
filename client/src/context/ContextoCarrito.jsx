@@ -23,7 +23,7 @@ export function ProveedorCarrito({ children }) {
 
     const vaciar = () => setItems([]);
 
-    const total = items.reduce((acc, t) => acc + (t.costo || 0), 0);
+    const total = items.reduce((acc, t) => acc + (t.costoConPlan || 0), 0);
 
     return (
         <ContextoCarrito.Provider value={{ items, agregar, quitar, estaEnCarrito, vaciar, total }}>
