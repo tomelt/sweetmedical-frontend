@@ -30,22 +30,24 @@ const DisponibilidadItem = ({ disponibilidad }) => {
 
   return (
     <>
-      <article className="disponibilidad-card" aria-label="información de la disponibilidad">
+      <article className="disponibilidad-card"
+        aria-label={`Disponibilidad ${disponibilidad.horaDesde} - ${disponibilidad.horaHasta}, ${disponibilidad.sede.nombre}`}
+      >
         <header className="disponibilidad-card-header">
           <div className="disponibilidad-time">
-            <AccessTimeIcon className="disp-icon" fontSize="small" />
+            <AccessTimeIcon className="disp-icon" fontSize="small" aria-hidden="true"/>
             <p className="horario">
               {disponibilidad.horaDesde} - {disponibilidad.horaHasta}
             </p>
           </div>
-          <menu className="disponibilidad-buttons">
+          <menu className="disponibilidad-buttons"  aria-label="Acciones de disponibilidad">
             <li>
               <IconButton
                 aria-label="modificar disponibilidad"
                 size="small"
                 onClick={() => navigate(`/medico/disponibilidad/modificar/${disponibilidad.id}`, { state: { disponibilidad } })}
               >
-                <EditIcon className="icon-edit" fontSize="small" />
+                <EditIcon className="icon-edit" fontSize="small" aria-hidden="true"/>
               </IconButton>
             </li>
             <li>
@@ -54,18 +56,18 @@ const DisponibilidadItem = ({ disponibilidad }) => {
                 size="small"
                 onClick={() => setPopupOpen(true)}
               >
-                <DeleteIcon className="icon-delete" fontSize="small" />
+                <DeleteIcon className="icon-delete" fontSize="small" aria-hidden="true" />
               </IconButton>
             </li>
           </menu>
         </header>
 
         <address className="disponibilidad-sede">
-          <DomainIcon className="disp-icon" />
+          <DomainIcon className="disp-icon" aria-hidden="true"/>
           <p className="sede-nombre">{disponibilidad.sede.nombre}</p>
         </address>
         <address className="disponibilidad-direccion">
-          <RoomIcon fontSize="small" className="disp-icon" />
+          <RoomIcon fontSize="small" className="disp-icon" aria-hidden="true"/>
           <p>{disponibilidad.sede.direccion}</p>
         </address>
 

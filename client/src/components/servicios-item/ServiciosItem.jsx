@@ -26,7 +26,7 @@ const ServiciosItem = ({ especialidad, practicas }) => {
               onClick={() => navigate(`/medico/servicios/nuevaPractica`, { state: { especialidadId: especialidad._id } })}
             >
               <div className="agregar-practica-icon" aria-hidden="true">
-                <AddIcon fontSize="small" />
+                <AddIcon fontSize="small" aria-hidden="true" />
               </div>
               <span>Agregar práctica</span>
             </button>

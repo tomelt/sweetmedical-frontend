@@ -166,6 +166,7 @@ function AgendaMedico() {
         <p
           className="agenda-alerta agenda-exito"
           role="status"
+          aria-live="polite"
         >
           {mensaje}
         </p>
@@ -175,6 +176,7 @@ function AgendaMedico() {
         <p
           className="agenda-alerta agenda-error"
           role="alert"
+          aria-live="assertive"
         >
           {error}
         </p>
@@ -191,6 +193,7 @@ function AgendaMedico() {
         <section
           className="agenda-cargando"
           aria-live="polite"
+          aria-label="Cargando agenda"
         >
           <span
             className="agenda-spinner"
@@ -203,6 +206,7 @@ function AgendaMedico() {
         <section
           className="agenda-vacia"
           aria-live="polite"
+          aria-label="Sin turnos disponibles"
         >
           <XCircle
             size={44}

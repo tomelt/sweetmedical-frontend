@@ -34,16 +34,16 @@ const NuevaDisponibilidad = () => {
     };
 
     const botonVolver = (
-        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>
+        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')} aria-label="Volver a disponibilidades">
             Volver
         </button>
     );
 
     return (
         <>
-            <div className='nueva-disp-wrapper'>
+            <main className='nueva-disp-wrapper' aria-labelledby="nueva-disp-titulo">
                 <header className='nueva-disp-header'>
-                    <h2 className='nueva-disp-titulo'>Agregar disponibilidad</h2>
+                    <h2 id="nueva-disp-titulo" className='nueva-disp-titulo'>Agregar disponibilidad</h2>
                 </header>
 
                 <SedesEstado
@@ -66,7 +66,7 @@ const NuevaDisponibilidad = () => {
                         </CardContent>
                     </Card>
                 </SedesEstado>
-            </div>
+            </main>
             <Popup
                 open={popupOpen}
                 title="Agregar disponibilidad"

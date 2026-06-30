@@ -7,9 +7,10 @@ const DisponibilidadFormulario = ({ form, setForm, sedes, error, puedeGuardar, o
         <>
             {error && <EstadoMensaje tipo="error" mensaje={error} />}
 
-            <form className='modificar-form'>
-                <label className="form-label">Día</label>
+            <form className='modificar-form' aria-label="Formulario de disponibilidad">
+                <label htmlFor="diaSemana" className="form-label">Día</label>
                 <select
+                    id="diaSemana"
                     className="form-select"
                     value={form.diaSemana}
                     onChange={(e) => setForm({ ...form, diaSemana: e.target.value })}
@@ -20,24 +21,27 @@ const DisponibilidadFormulario = ({ form, setForm, sedes, error, puedeGuardar, o
                     ))}
                 </select>
 
-                <label className="form-label">Hora desde</label>
+                <label htmlFor="horaDesde" className="form-label">Hora desde</label>
                 <input
+                    id="horaDesde"
                     type="time"
                     className="form-control"
                     value={form.horaDesde}
                     onChange={(e) => setForm({ ...form, horaDesde: e.target.value })}
                 />
 
-                <label className="form-label">Hora hasta</label>
+                <label htmlFor="horaHasta" className="form-label">Hora hasta</label>
                 <input
+                    id="horaHasta"
                     type="time"
                     className="form-control"
                     value={form.horaHasta}
                     onChange={(e) => setForm({ ...form, horaHasta: e.target.value })}
                 />
 
-                <label className="form-label">Sede</label>
+                <label htmlFor="sede" className="form-label">Sede</label>
                 <select
+                    id="sede"
                     className="form-select"
                     value={form.sede}
                     onChange={(e) => setForm({ ...form, sede: e.target.value })}
@@ -54,7 +58,7 @@ const DisponibilidadFormulario = ({ form, setForm, sedes, error, puedeGuardar, o
                     <button type="button" className="btn btn-outline-secondary" onClick={onCancelar}>
                         Cancelar
                     </button>
-                    <button type="button" className="btn btn-primary" onClick={onGuardar} disabled={!puedeGuardar}>
+                    <button type="button" className="btn btn-primary" onClick={onGuardar} disabled={!puedeGuardar} aria-disabled={!puedeGuardar}>
                         Guardar
                     </button>
                 </div>

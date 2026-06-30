@@ -12,8 +12,14 @@ const Popup = ({
     if (!open) return null
 
     return (
-        <div className="popup-overlay" onClick={onCancel}>
-            <div className="popup-box" onClick={e => e.stopPropagation()}>
+        <div className="popup-overlay" onClick={onCancel} aria-hidden="true" >
+            <div
+                className="popup-box"
+                onClick={e => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="popup-titulo"
+            >
                 <h3 className="popup-title">{title}</h3>
                 <p className="popup-message">{message}</p>
                 <div className="popup-actions">

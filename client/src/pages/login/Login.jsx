@@ -47,7 +47,7 @@ const Login = () => {
   return (
     <main className="login-pagina">
 
-      <section className="login-panel-izquierdo">
+      <section className="login-panel-izquierdo" aria-label="Presentación de Sweet Medical">
         <header className="login-marca">
           <figure className="login-logo" aria-hidden="true">
             <svg width="48" height="48" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
@@ -70,7 +70,7 @@ const Login = () => {
         <span className="login-circulo-decorativo-2" aria-hidden="true" />
       </section>
 
-      <section className="login-panel-derecho">
+      <section className="login-panel-derecho" aria-label="Acceso a la plataforma">
         <form
           className="login-formulario"
           onSubmit={manejarEnvio}

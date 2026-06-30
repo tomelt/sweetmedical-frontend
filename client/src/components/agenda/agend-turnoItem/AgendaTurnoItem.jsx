@@ -23,7 +23,9 @@ function AgendaTurnoItem({ turno, onMarcarRealizado, onCancelarTurno }) {
     turno.estado === ESTADOS_TURNO.CONFIRMADO;
 
   return (
-    <li className="agenda-turno">
+    <li className="agenda-turno"
+      aria-label={`Turno de ${turno.paciente} a las ${turno.horaInicio}`}
+    >
       <section className="agenda-horario" aria-label="Horario del turno">
         <strong>{turno.horaInicio}</strong>
         <span>{turno.horaFin}</span>
@@ -32,7 +34,7 @@ function AgendaTurnoItem({ turno, onMarcarRealizado, onCancelarTurno }) {
       <section className="agenda-turno-contenido">
         <header className="agenda-turno-cabecera">
           <h3>{turno.paciente}</h3>
-          <span className={`agenda-estado agenda-estado-${turno.estado}`}>
+          <span className={`agenda-estado agenda-estado-${turno.estado}`} >
             {obtenerTextoEstado(turno.estado)}
           </span>
         </header>
@@ -53,6 +55,7 @@ function AgendaTurnoItem({ turno, onMarcarRealizado, onCancelarTurno }) {
           className="agenda-boton agenda-boton-realizar"
           onClick={() => onMarcarRealizado(turno.id)}
           disabled={!puedeMarcarRealizado}
+          aria-disabled={!puedeMarcarRealizado}
         >
           Realizado
         </button>
@@ -62,6 +65,7 @@ function AgendaTurnoItem({ turno, onMarcarRealizado, onCancelarTurno }) {
           className="agenda-boton agenda-boton-cancelar"
           onClick={() => onCancelarTurno(turno.id)}
           disabled={estaFinalizado}
+          aria-disabled={estaFinalizado}
         >
           Cancelar
         </button>

@@ -19,7 +19,7 @@ function TarjetaTurno({ turno, onCancelar, cancelando }) {
     new Date(turno.fechaHora) >= new Date();
 
   return (
-    <div className={`turno-card ${turno.estado.toLowerCase()}`}>
+    <div className={`turno-card ${turno.estado.toLowerCase()}`} aria-label={`Turno con Dr/a. ${turno.medico.nombre} ${turno.medico.apellido}, ${turno.practica.nombre}`}>
       <div className="turno-card-encabezado">
         <div className="turno-medico-info">
           <span className="turno-medico-nombre">
@@ -61,16 +61,18 @@ function TarjetaTurno({ turno, onCancelar, cancelando }) {
                   className="btn-cancelar-confirmar"
                   onClick={() => { onCancelar(turno.id); setConfirmar(false); }}
                   disabled={cancelando === turno.id}
+                  aria-busy={cancelando === turno.id}
+                  aria-label={`Confirmar cancelación del turno con ${turno.medico.nombre} ${turno.medico.apellido}`}
                 >
                   {cancelando === turno.id ? 'Cancelando...' : 'Sí, cancelar'}
                 </button>
-                <button className="btn-cancelar-volver" onClick={() => setConfirmar(false)}>
+                <button className="btn-cancelar-volver" onClick={() => setConfirmar(false)} aria-label="Volver sin cancelar el turno">
                   Volver
                 </button>
               </div>
             </div>
           ) : (
-            <button className="btn-cancelar-turno" onClick={() => setConfirmar(true)}>
+            <button className="btn-cancelar-turno" onClick={() => setConfirmar(true)} aria-label={`Cancelar turno con Dr/a. ${turno.medico.nombre} ${turno.medico.apellido}`} >
               Cancelar turno
             </button>
           )}
@@ -82,7 +84,7 @@ function TarjetaTurno({ turno, onCancelar, cancelando }) {
 
 function SeccionTurnos({ titulo, turnos, onCancelar, cancelando, vacia }) {
   return (
-    <section className="turnos-seccion">
+    <section className="turnos-seccion" aria-label={`Turnos ${titulo.toLowerCase()}`}>
       <h2 className="turnos-seccion-titulo">{titulo}</h2>
       {turnos.length === 0 ? (
         <p className="turnos-seccion-vacia">{vacia}</p>
@@ -109,15 +111,15 @@ function MisTurnos() {
 
   if (cargando) {
     return (
-      <div className="turnos-cargando">
+      <div className="turnos-cargando" role="status" aria-label="Cargando turnos" aria-busy="true">
         <p>Cargando tus turnos...</p>
       </div>
     );
   }
 
   return (
-    <div className="mis-turnos-contenedor">
-      <div className="mis-turnos-encabezado">
+    <div className="mis-turnos-contenedor" role="main">
+      <div className="mis-turnos-encabezado" role="banner">
         <h1 className="mis-turnos-titulo">Mis turnos</h1>
         <p className="mis-turnos-subtitulo">
           {proximos.length > 0
@@ -126,7 +128,7 @@ function MisTurnos() {
         </p>
       </div>
 
-      {error && <p className="turnos-error">{error}</p>}
+      {error && <p className="turnos-error" role="alert">{error}</p>}
 
       <SeccionTurnos
         titulo="Próximos"

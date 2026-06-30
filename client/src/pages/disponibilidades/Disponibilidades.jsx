@@ -28,12 +28,12 @@ const Disponibilidades = () => {
                         aria-label="agregar disponibilidad"
                         onClick={() => navigate('/medico/disponibilidad/nuevaDisponibilidad')}
                     >
-                        <AddIcon />
+                        <AddIcon aria-hidden="true"/>
                     </IconButton>
                 )}
             </header>
 
-            <main className="disponibilidades" role="main" aria-label="disponibilidades del médico">
+            <main className="disponibilidades" aria-label="disponibilidades del médico">
                 {
                     loading ?
                         (<Skeleton />)

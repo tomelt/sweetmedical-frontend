@@ -81,7 +81,7 @@ export default function Carrito() {
         return (
             <main className={styles.page}>
                 <h1 className={styles.title}>Preselección de turnos</h1>
-                <div className={styles.emptyState}>
+                <div className={styles.emptyState} role="status">
                     <ShoppingCart size={48} strokeWidth={1.5} aria-hidden="true" />
                     <p className={styles.emptyTitle}>No tenés turnos preseleccionados</p>
                     <p className={styles.emptySubtitle}>
@@ -104,7 +104,7 @@ export default function Carrito() {
                         {items.length} turno{items.length !== 1 ? 's' : ''} preseleccionado{items.length !== 1 ? 's' : ''}
                     </p>
                 </div>
-                <button className={styles.btnGhostSm} onClick={vaciar}>
+                <button className={styles.btnGhostSm} onClick={vaciar} aria-label="Vaciar preselección">
                     <Trash2 size={14} aria-hidden="true" /> Vaciar
                 </button>
             </div>
@@ -112,7 +112,7 @@ export default function Carrito() {
             <div className={styles.layout}>
                 <div className={styles.itemsList} aria-label="Turnos preseleccionados">
                     {items.map((turno) => (
-                        <article key={turno._cartId} className={styles.itemCard}>
+                        <article key={turno._cartId} className={styles.itemCard} aria-label={`Turno con ${turno.medico?.nombre}, ${turno.practica?.nombre}`}>
                             <div className={styles.itemHeader}>
                                 <div className={styles.medicoInfo}>
                                     <div className={styles.avatar} aria-hidden="true"><User size={16} /></div>
@@ -166,8 +166,8 @@ export default function Carrito() {
             </div>
 
             {confirmando && (
-                <div className={styles.modalOverlay}>
-                    <div className={styles.modal} role="alertdialog" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
+                <div className={styles.modalOverlay}  >
+                    <div className={styles.modal} role="alertdialog" aria-labelledby="modal-titulo" aria-describedby="modal-texto"  aria-modal="true"  tabIndex={-1}>
                         <h2 id="modal-titulo" className={styles.modalTitle}>Confirmar reserva</h2>
                         <p id="modal-texto" className={styles.modalText}>
                             ¿Estás seguro de reservar {items.length} turno{items.length !== 1 ? 's' : ''} por un total estimado de {formatCurrency(total)}?

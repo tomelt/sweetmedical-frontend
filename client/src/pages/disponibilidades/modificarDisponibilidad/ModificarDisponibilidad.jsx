@@ -61,16 +61,16 @@ const ModificarDisponibilidad = () => {
     };
 
     const botonVolver = (
-        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')}>
+        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/medico/disponibilidad')} aria-label="Volver a disponibilidades">
             Volver
         </button>
     );
 
     return (
         <>
-            <div className='mod-disp-wrapper'>
+            <main className='mod-disp-wrapper' aria-labelledby="mod-disp-titulo">
                 <header className='mod-disp-header'>
-                    <h2 className='mod-disp-titulo'>Modificar disponibilidad</h2>
+                    <h2 id="mod-disp-titulo" className='mod-disp-titulo'>Modificar disponibilidad</h2>
                 </header>
 
                 <SedesEstado loading={loadingSedes} error={errorSedes} sedes={sedes} botonVolver={botonVolver}>
@@ -89,7 +89,7 @@ const ModificarDisponibilidad = () => {
                     </Card>
                 </SedesEstado>
 
-            </div >
+            </main >
 
             <Popup
                 open={popupOpen}
