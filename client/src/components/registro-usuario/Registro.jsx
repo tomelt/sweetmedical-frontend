@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import './Registro.css';
+import api from '../../utils/api';
 
 const Registro = () => {
   const navigate = useNavigate();
@@ -32,13 +33,13 @@ const Registro = () => {
     
     if (!formData.nombreUsuario.trim()) {
       nuevosErrores.nombreUsuario = 'El nombre de usuario es obligatorio';
-    } else if (formData.nombreUsuario.length < 3) {
+    } else if (formData.nombreUsuario.length < 3) { //length de nombre mayor a 3 (como standard, se puede cambiar)
       nuevosErrores.nombreUsuario = 'El nombre de usuario debe tener al menos 3 caracteres';
     }
     
     if (!formData.contrasenia) {
       nuevosErrores.contrasenia = 'La contraseña es obligatoria';
-    } else if (formData.contrasenia.length < 4) {
+    } else if (formData.contrasenia.length < 4) { //length de contrasenia mayor a 4 (como standard, se puede cambiar)
       nuevosErrores.contrasenia = 'La contraseña debe tener al menos 4 caracteres';
     }
     
@@ -106,90 +107,64 @@ const handleSubmit = async (e) => {
     setErrorGeneral('');
     setErrores({});
 
-    try {
-        const payload = {
-            nombreUsuario: formData.nombreUsuario,
-            contrasenia: formData.contrasenia,
-            rol: formData.rol,
-            nombre: formData.nombre
-        };
+        try {
+            const payload = {
+                nombreUsuario: formData.nombreUsuario,
+                contrasenia: formData.contrasenia,
+                rol: formData.rol,
+                nombre: formData.nombre
+            };
 
-        if (formData.rol === 'paciente') {
-            payload.dni = formData.dni;
-            payload.apellido = formData.apellido;
-            if (formData.obraSocial) payload.obraSocial = formData.obraSocial;
-            if (formData.plan) payload.plan = formData.plan;
-        }
-
-        if (formData.rol === 'medico') {
-            payload.matricula = formData.matricula;
-        }
-
-        const response = await fetch('http://localhost:3000/usuario', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(payload)
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            // ✅ Manejar errores de validación (errores por campo)
-            if (data.errores) {
-                setErrores(data.errores);
-                // Si hay un error general, mostrarlo
-                if (data.error) {
-                    setErrorGeneral(data.error);
-                }
-                return;
+            if (formData.rol === 'paciente') {
+                payload.dni = formData.dni;
+                payload.apellido = formData.apellido;
+                if (formData.obraSocial) payload.obraSocial = formData.obraSocial;
+                if (formData.plan) payload.plan = formData.plan;
             }
-            
-            // ✅ Manejar errores específicos del backend
-            if (data.error) {
-                // Error de nombre de usuario duplicado
-                if (data.error.includes('nombre de usuario ya está en uso') || 
-                    data.error.includes('ya está en uso')) {
-                    setErrores({ nombreUsuario: data.error });
-                    setErrorGeneral('Ese nombre de usuario ya está en uso. Por favor, elegí otro.');
-                }
-                // Error de matrícula duplicada (para médicos)
-                else if (data.error.includes('matrícula') && data.error.includes('en uso')) {
-                    setErrores({ matricula: data.error });
-                    setErrorGeneral('Esa matrícula ya está registrada. Verificá los datos.');
-                }
-                // Error de DNI duplicado (para pacientes)
-                else if (data.error.includes('DNI') && data.error.includes('en uso')) {
-                    setErrores({ dni: data.error });
-                    setErrorGeneral('Ese DNI ya está registrado. Verificá los datos.');
-                }
-                // Otros errores
-                else {
-                    setErrorGeneral(data.error);
-                }
-                return;
+
+            if (formData.rol === 'medico') {
+                payload.matricula = formData.matricula;
             }
-            
-            // Si no hay mensaje específico
-            throw new Error(data.message || 'Error al crear el usuario');
-        }
 
-        if (data.token) {
-            await iniciarSesion(formData.nombreUsuario, formData.contrasenia);
-            setExito(true);
-            
-            setTimeout(() => {
-                navigate('/dashboard');
-            }, 2000);
-        }
+            const response = await api.post('/usuario', payload);
 
-    } catch (error) {
-        console.error('Error al registrar:', error);
-        setErrorGeneral(error.message || 'Ocurrió un error al crear el usuario.');
-    } finally {
-        setCargando(false);
-    }
+            const data = response.data;
+
+            if (data.token) {
+                await iniciarSesion(formData.nombreUsuario, formData.contrasenia);
+                setExito(true);
+                
+                setTimeout(() => {
+                    navigate('/dashboard');
+                }, 2000);
+            }
+
+        } catch (error) {
+            console.error('Error al registrar:', error);
+            
+            // Manejar errores de axios
+            if (error.response) {
+
+                const data = error.response.data;
+                
+                if (data.errores) {
+                    setErrores(data.errores);
+                    setErrorGeneral(data.error || 'Error de validación');
+                } else if (data.error) {
+                    setErrorGeneral(data.error);
+                } else {
+                    setErrorGeneral(data.message || 'Error al crear el usuario');
+                }
+            } else if (error.request) {
+
+                setErrorGeneral('Error de conexión. Verificá que el servidor esté corriendo.');
+            } else {
+
+                setErrorGeneral(error.message || 'Ocurrió un error al crear el usuario.');
+            }
+        } finally {
+            setCargando(false);
+        }
 };
 
   const volverALogin = () => {
@@ -336,7 +311,7 @@ const handleSubmit = async (e) => {
                         value={formData.obraSocial}
                         onChange={handleChange}
                         disabled={cargando}
-                        required  // ✅ Agregar required
+                        required  //  Agregar required
                     />
                     {errores.obraSocial && (
                         <p className="registro-error-campo">{errores.obraSocial}</p>
@@ -354,7 +329,7 @@ const handleSubmit = async (e) => {
                             value={formData.plan}
                             onChange={handleChange}
                             disabled={cargando}
-                            required  // ✅ Agregar required
+                            required  //  Agregar required
                         />
                         {errores.plan && (
                             <p className="registro-error-campo">{errores.plan}</p>
