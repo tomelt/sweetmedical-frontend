@@ -62,7 +62,7 @@ export default function BuscadorTurnos() {
                 setTurnos([]);  
             })
             .finally(() => setLoading(false));
-    }, [fechaSeleccionada, filtrarYOrdenar, filtros]);
+    }, [fechaSeleccionada, filtrarYOrdenar, filtros, usuario?.id]);
 
     useEffect(() => { buscar(); }, [fechaSeleccionada, sortBy, sortOrder]); // eslint-disable-line
 
@@ -173,7 +173,7 @@ export default function BuscadorTurnos() {
 
             <div className={styles.dayNav}>
                 <button className={styles.btnSecondary} onClick={irADiaAnterior} aria-label="Ir al día anterior">
-                    <ChevronLeft size={16} aria-hidden="true" aria-hidden="true" /> Anterior
+                    <ChevronLeft size={16} aria-hidden="true" /> Anterior
                 </button>
                 <span className={styles.dayLabel} aria-live="polite">
                     {formatearFecha(fechaSeleccionada)}

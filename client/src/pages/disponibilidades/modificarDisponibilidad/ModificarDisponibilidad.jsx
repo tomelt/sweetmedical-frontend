@@ -33,7 +33,7 @@ const ModificarDisponibilidad = () => {
                 sede: sedes.find(s => s._id === disp?.sede?.id)?._id || disp?.sede?.id || ''
             }));
         }
-    }, [loadingSedes, sedes, disp?.sede?.id]);
+    }, [loadingSedes, sedes, disp?.sede?.id, setForm]);
 
     if (!disp) return <EstadoMensaje tipo="error" mensaje="No encontramos la disponibilidad." />;
     
