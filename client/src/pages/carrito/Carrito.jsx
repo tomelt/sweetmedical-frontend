@@ -8,7 +8,7 @@ import { useAutenticacion } from '../../context/ContextoAutenticacion';
 
 export default function Carrito() {
     const { items, quitar, vaciar, total } = useCarrito();
-    const { usuario, perfil } = useAutenticacion();
+    const { usuario } = useAutenticacion();
     const [confirmando, setConfirmando] = useState(false);
     const [reservando, setReservando] = useState(false);
     const [reservados, setReservados] = useState([]);

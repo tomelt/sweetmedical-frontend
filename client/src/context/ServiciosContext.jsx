@@ -22,7 +22,7 @@ export const ServiciosProvider = ({ children }) => {
                 throw error;
             });
 
-    }, []);
+    }, [medicoId]);
 
     const fetchPracticasMedico = useCallback(() => {
         return getPracticas(medicoId)
@@ -31,7 +31,7 @@ export const ServiciosProvider = ({ children }) => {
                 setErrorPracticas(error.message);
                 throw error;
             });
-    }, []);
+    }, [medicoId]);
 
     useEffect(() => {
         if (!medicoId) return; 
