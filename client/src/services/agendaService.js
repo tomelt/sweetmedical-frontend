@@ -13,15 +13,15 @@ export function confirmarTurnoAgenda(idTurno, usuarioId) {
     }).then(res => res.data);
 }
 
-export function marcarTurnoRealizado(idTurno, usuarioId) {
+export function marcarTurnoRealizado(idTurno, usuarioId, motivo) {
     return axiosApi.patch(`/turnos/${idTurno}`, {
         estado: 'REALIZADO',
-        motivo: 'Turno realizado',
+        motivo: motivo,
         usuarioId: usuarioId
     }).then(res => res.data);
 }
 
-export function cancelarTurnoAgenda(idTurno, usuarioId) {
+export function cancelarTurnoAgenda(idTurno, usuarioId, motivo) {
     return axiosApi.patch(`/turnos/${idTurno}`, {
         estado: 'CANCELADO',
         motivo: 'Cancelado por el médico',
