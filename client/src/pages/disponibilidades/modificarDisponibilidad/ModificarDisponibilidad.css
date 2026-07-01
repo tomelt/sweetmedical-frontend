@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.mod-disp-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mod-disp-header {
+    background-color: #1a2332;
+    padding: 20px 24px;
+    text-align: center;
+}
+
+.mod-disp-titulo {
+    color: #ffffff;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .mod-disp-wrapper {
+        max-width: 90%;
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .mod-disp-wrapper {
+        max-width: 100%;
+        margin: 12px;
+        border-radius: 8px;
+    }
+}

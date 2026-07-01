@@ -1,0 +1,47 @@
+.agenda-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.agenda-resumen-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #dc2626;
+}
+
+.agenda-resumen-card strong {
+  display: block;
+  color: #111827;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.agenda-resumen-card span {
+  display: block;
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .agenda-resumen {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .agenda-resumen {
+    grid-template-columns: 1fr; /* 1 columna en móvil */
+  }
+
+  .agenda-resumen-card {
+    padding: 14px;
+  }
+}

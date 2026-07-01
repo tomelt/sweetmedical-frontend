@@ -1,0 +1,13 @@
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 16px;
+    border-radius: 12px;
+  }
+}

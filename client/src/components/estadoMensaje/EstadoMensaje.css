@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.estado-mensaje {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 16px auto;
+  width: fit-content;
+  max-width: 100%; 
+}
+
+.estado-error {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+}
+
+.estado-vacio {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.estado-icono {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 1.4rem;
+}
+
+.estado-mensaje p {
+  margin: 0;
+  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .estado-mensaje {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .estado-mensaje p {
+    font-size: 0.9rem;
+  }
+
+  .estado-icono {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .estado-mensaje {
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 6px;
+  }
+
+  .estado-mensaje p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.servicios-container {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.servicios-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.servicios-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.servicios-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin: 4px 0 0;
+}
+
+@media (max-width: 768px) {
+    .servicios-container {
+        padding: 1rem;
+    }
+
+    .servicios-title {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .servicios-container {
+        padding: 0.75rem;
+    }
+}

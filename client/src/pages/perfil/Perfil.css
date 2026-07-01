@@ -1,0 +1,144 @@
+.perfil-pagina {
+  max-width: 700px;
+}
+
+.perfil-encabezado {
+  margin-bottom: 32px;
+}
+
+.perfil-titulo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.perfil-subtitulo {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+/* Tarjeta principal */
+.perfil-tarjeta-principal {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.perfil-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.perfil-info-principal {
+  flex: 1;
+}
+
+.perfil-nombre {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.perfil-rol {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Datos */
+.perfil-datos {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.perfil-datos-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 20px 0;
+}
+
+.perfil-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.perfil-dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.perfil-dato:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.perfil-dato:first-child {
+  padding-top: 0;
+}
+
+.perfil-dato-icono {
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.perfil-dato-etiqueta {
+  font-size: 0.875rem;
+  color: #6b7280;
+  min-width: 120px;
+}
+
+.perfil-dato-valor {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  flex: 1;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .perfil-tarjeta-principal {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .perfil-datos {
+    padding: 20px;
+  }
+
+  .perfil-dato {
+    flex-wrap: wrap;
+  }
+
+  .perfil-dato-etiqueta {
+    min-width: 100px;
+  }
+}

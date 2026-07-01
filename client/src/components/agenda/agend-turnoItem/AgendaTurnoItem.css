@@ -1,0 +1,223 @@
+.agenda-turno {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.agenda-turno:last-child {
+  border-bottom: none;
+}
+
+.agenda-turno:hover {
+  background: #f9fafb;
+}
+
+.agenda-horario {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agenda-horario strong {
+  color: #111827;
+  font-size: 1.125rem;
+}
+
+.agenda-horario span {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.agenda-turno-cabecera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.agenda-turno-cabecera h3 {
+  color: #111827;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.agenda-servicio {
+  color: #374151;
+  font-size: 0.9rem;
+  margin: 0 0 4px 0;
+}
+
+.agenda-detalle {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin: 0 0 4px 0;
+}
+
+.agenda-estado {
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.agenda-estado-DISPONIBLE {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.agenda-estado-RESERVADO {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.agenda-estado-CONFIRMADO,
+.agenda-estado-REALIZADO {
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.agenda-estado-CANCELADO {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.agenda-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.agenda-boton {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.agenda-boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.agenda-boton-confirmar {
+  color: #ffffff;
+  background: #0f172a;
+}
+
+.agenda-boton-confirmar:hover:not(:disabled) {
+  background: #1b2a4c;
+}
+
+.agenda-boton-realizar {
+  color: #374151;
+  background: #ffffff;
+  border-color: #d1d5db;
+}
+
+.agenda-boton-realizar:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.agenda-boton-cancelar {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+.agenda-boton-cancelar:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.agenda-boton-volver {
+  color: #374151;
+  background: #ffffff;
+  border-color: #d1d5db;
+}
+
+.agenda-boton-volver:hover {
+  background: #f9fafb;
+}
+
+.agenda-confirmar-cancelacion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.agenda-confirmar-texto {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.agenda-motivo-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #374151;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.agenda-motivo-input:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px #fef2f2;
+}
+
+.agenda-motivo-error {
+  font-size: 0.75rem;
+  color: #dc2626;
+}
+
+.agenda-confirmar-botones {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .agenda-turno {
+    grid-template-columns: 1fr;
+  }
+
+  .agenda-acciones {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .agenda-turno {
+    grid-template-columns: 1fr;
+  }
+
+  .agenda-acciones {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .agenda-turno {
+    padding: 16px;
+  }
+
+  .agenda-boton {
+    width: 100%;
+    text-align: center;
+  }
+
+  .agenda-confirmar-botones {
+    flex-direction: column;
+  }
+}

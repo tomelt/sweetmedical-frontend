@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap');
+
+.mod-practica-wrapper {
+    max-width: 500px;
+    margin: 40px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mod-practica-header {
+    background-color: #1a2332;
+    padding: 20px 24px;
+    text-align: center;
+}
+
+.mod-practica-titulo {
+    color: #ffffff;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 0 0 4px 0;
+}
+
+.mod-practica-subtitulo {
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.modificar-container {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.modificar-buttons .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: #0f172a;
+    border-color: #090f1b;
+    transition: all 0.2s ease;
+}
+
+.modificar-buttons .btn-primary:hover {
+    background-color: #1b2a4c;
+    border-color: #1b2a4b;
+}
+
+.modificar-buttons .btn-primary:disabled {
+    background-color: #d1d5db;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .mod-practica-wrapper {
+        max-width: 90%;
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .mod-practica-wrapper {
+        max-width: 100%;
+        margin: 12px;
+        border-radius: 8px;
+    }
+}
