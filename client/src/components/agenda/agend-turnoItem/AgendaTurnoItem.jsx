@@ -74,7 +74,6 @@ return (
           <p className="agenda-detalle">
             DNI {turno.documento} · {turno.sede}
           </p>
-          <p className="agenda-motivo">Motivo: {turno.motivo}</p>
         </section>
 
         <section
