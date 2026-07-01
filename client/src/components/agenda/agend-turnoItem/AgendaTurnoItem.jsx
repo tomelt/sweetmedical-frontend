@@ -14,13 +14,16 @@ function obtenerTextoEstado(estado) {
   return textos[estado] || estado;
 }
 
-function AgendaTurnoItem({ turno, onMarcarRealizado, onCancelarTurno }) {
+function AgendaTurnoItem({ turno,onConfirmarTurno, onMarcarRealizado, onCancelarTurno }) {
   const estaFinalizado =
     turno.estado === ESTADOS_TURNO.REALIZADO ||
     turno.estado === ESTADOS_TURNO.CANCELADO;
 
   const puedeMarcarRealizado =
     turno.estado === ESTADOS_TURNO.CONFIRMADO;
+
+  const puedeConfirmar =
+    turno.estado === ESTADOS_TURNO.RESERVADO;
 
   return (
     <li className="agenda-turno"
@@ -50,6 +53,16 @@ function AgendaTurnoItem({ turno, onMarcarRealizado, onCancelarTurno }) {
         className="agenda-acciones"
         aria-label={`Acciones para el turno de ${turno.paciente}`}
       >
+      <button
+        type="button"
+        className="agenda-boton agenda-boton-confirmar"
+        onClick={() => onConfirmarTurno(turno.id)}
+        disabled={!puedeConfirmar}
+        aria-disabled={!puedeConfirmar}
+      >
+        Confirmar
+      </button>
+
         <button
           type="button"
           className="agenda-boton agenda-boton-realizar"
