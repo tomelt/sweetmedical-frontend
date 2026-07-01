@@ -16,7 +16,7 @@ export function confirmarTurnoAgenda(idTurno, usuarioId) {
 export function marcarTurnoRealizado(idTurno, usuarioId, motivo) {
     return axiosApi.patch(`/turnos/${idTurno}`, {
         estado: 'REALIZADO',
-        motivo: motivo,
+        motivo: 'Turno realizado',
         usuarioId: usuarioId
     }).then(res => res.data);
 }
@@ -24,7 +24,7 @@ export function marcarTurnoRealizado(idTurno, usuarioId, motivo) {
 export function cancelarTurnoAgenda(idTurno, usuarioId, motivo) {
     return axiosApi.patch(`/turnos/${idTurno}`, {
         estado: 'CANCELADO',
-        motivo: 'Cancelado por el médico',
+        motivo: motivo,
         usuarioId: usuarioId
     }).then(res => res.data);
 }
