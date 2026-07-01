@@ -17,7 +17,6 @@ describe('Reserva de turno', () => {
     cy.visit('/turnos');
     cy.wait(2000);
 
-    // Navegar hasta el martes 7 de julio desde hoy (1 de julio = 6 clicks)
     for (let i = 0; i < 6; i++) {
       cy.get('button[aria-label="Ir al día siguiente"]').click();
       cy.wait(500);
@@ -43,7 +42,8 @@ describe('Reserva de turno', () => {
       cy.get('button[aria-label*="Preseleccionar"]').click();
     });
 
-    cy.visit('/carrito');
+    // Navegar al carrito sin cy.visit()
+    cy.get('a[href="/carrito"]').click();
     cy.get('article[class*="itemCard"]').should('have.length.greaterThan', 0);
     cy.get('article[class*="itemCard"]').first().should('contain', 'Dr. Bruno');
   });
@@ -63,7 +63,8 @@ describe('Reserva de turno', () => {
       cy.get('button[aria-label*="Preseleccionar"]').click();
     });
 
-    cy.visit('/carrito');
+    // Navegar al carrito sin cy.visit()
+    cy.get('a[href="/carrito"]').click();
     cy.get('button').contains('Reservar todos').click();
 
     cy.get('[role="alertdialog"]').within(() => {
