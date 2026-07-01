@@ -2,9 +2,11 @@
 import api from '../utils/api';
 
 export function buscarPacientesServicio(busqueda) {
-    // TODO axios - ver si el back soporta query param de búsqueda
-    return api.get(`/pacientes`, { params: { busqueda } })
-        .then(res => res.data);
+  return api.get(`/pacientes`, { params: { busqueda } })
+    .then(res => res.data.map(p => ({
+      ...p,
+      id: p._id ?? p.id  // ← normalizás el id
+    })));
 }
 
 export function obtenerHistorialServicio(pacienteId) {

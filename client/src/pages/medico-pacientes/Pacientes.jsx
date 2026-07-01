@@ -46,19 +46,21 @@ const Pacientes = () => {
               </li>
             ) : (
               resultados.map((paciente) => (
-                <li key={paciente.id}>
+                <li key={paciente._id ?? paciente.id}>
                   <button
-                    className={`pacientes-resultado-item ${seleccionado?.id === paciente.id ? 'pacientes-resultado-activo' : ''}`}
+                    className={`pacientes-resultado-item ${seleccionado?._id === paciente._id ? 'pacientes-resultado-activo' : ''}`}
                     onClick={() => seleccionarPaciente(paciente)}
                     aria-label={`Ver historial de ${paciente.nombre} ${paciente.apellido}, DNI ${paciente.dni}`}
-                    aria-pressed={seleccionado?.id === paciente.id}
+                    aria-pressed={seleccionado?._id === paciente._id}
                   >
                     <figure className="pacientes-resultado-avatar" aria-hidden="true">
                       <User size={18} aria-hidden="true" />
                     </figure>
                     <div className="pacientes-resultado-info">
                       <p className="pacientes-resultado-nombre">{paciente.nombre} {paciente.apellido}</p>
-                      <p className="pacientes-resultado-detalle">DNI: {paciente.dni} · {paciente.obraSocial} - {paciente.plan}</p>
+                      <p className="pacientes-resultado-detalle">
+                        DNI: {paciente.dni}
+                      </p>
                     </div>
                   </button>
                 </li>
@@ -92,18 +94,18 @@ const Pacientes = () => {
           ) : (
             <ul className="pacientes-turnos">
               {historial.map((turno) => (
-                <li key={turno.id} className="pacientes-turno" aria-label={`Turno de ${turno.especialidad} el ${new Date(turno.fechaHora).toLocaleDateString('es-AR')}`}>
+                <li key={turno.id} className="pacientes-turno" aria-label={`Turno de ${turno.especialidad} el ${new Date(turno.fechaYHora).toLocaleDateString('es-AR')}`}>
                   <div className="pacientes-turno-fecha">
                     <span className="pacientes-turno-dato">
                       <Calendar size={12} aria-hidden="true" />
-                      <time dateTime={turno.fechaHora}>
-                        {new Date(turno.fechaHora).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                      <time dateTime={turno.fechaYHora}>
+                        {new Date(turno.fechaYHora).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
                       </time>
                     </span>
                     <span className="pacientes-turno-dato">
                       <Clock size={12} aria-hidden="true" />
-                      <time dateTime={turno.fechaHora}>
-                        {new Date(turno.fechaHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}
+                      <time dateTime={turno.fechaYHora}>
+                        {new Date(turno.fechaYHora).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}
                       </time>
                     </span>
                   </div>
@@ -111,7 +113,7 @@ const Pacientes = () => {
                     <p className="pacientes-turno-especialidad">{turno.especialidad}</p>
                     <p className="pacientes-turno-sede">
                       <MapPin size={12} aria-hidden="true" />
-                      {turno.sede}
+                      {turno.sede?.nombre ?? turno.sede}
                     </p>
                     {turno.notas && <p className="pacientes-turno-notas">{turno.notas}</p>}
                   </div>

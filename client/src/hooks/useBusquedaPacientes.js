@@ -11,13 +11,17 @@ function useBusquedaPacientes() {
   const buscar = (termino) => {
     setBusqueda(termino);
     if (termino.length === 0) { setResultados([]); return; }
-    buscarPacientesServicio(termino).then((datos) => setResultados(datos));
+    buscarPacientesServicio(termino)
+      .then((datos) => setResultados(datos))
+      .catch((err) => console.error('Error buscar:', err.response?.data));
   };
 
   const seleccionarPaciente = (paciente) => {
     setCargando(true);
     setSeleccionado(paciente);
-    obtenerHistorialServicio(paciente.id).then((turnos) => { setHistorial(turnos); setCargando(false); });
+    obtenerHistorialServicio(paciente.usuario) // ← cambiado de paciente.id a paciente.usuario
+      .then((turnos) => { setHistorial(turnos); setCargando(false); })
+      .catch((err) => { console.error('Error historial:', err.response?.data); setCargando(false); });
   };
 
   return { busqueda, buscar, resultados, seleccionado, historial, cargando, seleccionarPaciente };

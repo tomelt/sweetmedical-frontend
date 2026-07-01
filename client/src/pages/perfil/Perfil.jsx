@@ -15,8 +15,8 @@ const Perfil = () => {
     const datosPaciente = [
         { icono: User, etiqueta: 'Nombre', valor: perfil?.nombre },
         { icono: User, etiqueta: 'Apellido', valor: perfil?.apellido },
-        { icono: Shield, etiqueta: 'Obra Social', valor: perfil?.obraSocial },
-        { icono: CreditCard, etiqueta: 'Plan', valor: perfil?.plan },
+        { icono: Shield, etiqueta: 'Obra Social', valor: perfil?.obraSocial?.nombre },
+        { icono: CreditCard, etiqueta: 'Plan', valor: perfil?.plan?.nombre },
     ];
 
     const datosMedico = [
