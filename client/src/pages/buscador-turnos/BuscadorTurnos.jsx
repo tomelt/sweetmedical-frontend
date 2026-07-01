@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { useCarrito } from '../../context/ContextoCarrito';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
 import turnosService from '../../services/turnoService.js';
-import { MOCK_TURNOS } from '../../mockdata/turnos.mock';
 import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, Check, ShoppingCart } from 'lucide-react';
 import styles from './BuscadorTurnos.module.css';
 import api from '../../utils/api.js';
@@ -58,16 +57,9 @@ export default function BuscadorTurnos() {
 
         turnosService.getTurnosDisponibles({ userId: usuario?.id, ...filtros, fechaDesde, fechaHasta })
             .then(data => setTurnos(filtrarYOrdenar(data)))
-            .catch(() => {
-                const base = MOCK_TURNOS.filter(t => {
-                    const f = new Date(t.fechaYHora);
-                    return (
-                        f.getFullYear() === fechaSeleccionada.getFullYear() &&
-                        f.getMonth() === fechaSeleccionada.getMonth() &&
-                        f.getDate() === fechaSeleccionada.getDate()
-                    );
-                });
-                setTurnos(filtrarYOrdenar(base));
+            .catch((err) => {
+                console.error('Error turnos:', err.response?.data || err.message);
+                setTurnos([]);  
             })
             .finally(() => setLoading(false));
     }, [fechaSeleccionada, filtrarYOrdenar, filtros]);

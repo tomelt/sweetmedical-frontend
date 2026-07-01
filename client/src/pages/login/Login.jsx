@@ -131,12 +131,6 @@ const Login = () => {
           >
             {cargando ? 'Ingresando...' : 'Ingresar'}
           </button>
-
-          <footer className="login-credenciales-prueba">
-            <p className="login-credenciales-titulo">Credenciales de prueba:</p>
-            <p><strong>Paciente:</strong> paciente1 / 1234</p>
-            <p><strong>Médico:</strong> medico1 / 1234</p>
-          </footer>
         </form>
       </section>
       <Toast 

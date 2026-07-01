@@ -174,23 +174,6 @@
   cursor: not-allowed;
 }
 
-/* Credenciales de prueba */
-.login-credenciales-prueba {
-  margin-top: 16px;
-  padding: 16px;
-  background: #f1f5f9;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  color: #6b7280;
-  line-height: 1.8;
-}
-
-.login-credenciales-titulo {
-  font-weight: 600;
-  color: #111827;
-  margin-bottom: 4px;
-}
-
 /* Responsivo */
 @media (max-width: 768px) {
   .login-pagina {
