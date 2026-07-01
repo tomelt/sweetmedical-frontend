@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, XCircle } from 'lucide-react';
 import './Toast.css';
 
-const Toast = ({ mensaje, visible, onClose }) => {
+const Toast = ({ mensaje, visible, onClose, tipo = 'exito' }) => {
     useEffect(() => {
         if (!visible) return;
         const timer = setTimeout(onClose, 3000);
@@ -11,14 +11,21 @@ const Toast = ({ mensaje, visible, onClose }) => {
 
     if (!visible) return null;
 
+    const error = tipo === 'error';
+
+
     return (
         <div 
-            className="toast-container"  
+            className={`toast-container ${error ? 'toast-container-error' : ''}`}
             role="status"
             aria-live="polite"
             aria-atomic="true"
         >
-            <CheckCircle size={20} className="toast-icono" aria-hidden="true" />
+            {error ? (
+                <XCircle size={20} className="toast-icono toast-icono-error" aria-hidden="true" />
+            ) : (
+                <CheckCircle size={20} className="toast-icono" aria-hidden="true" />
+            )}
             <span className="toast-mensaje">{mensaje}</span>
         </div>
     );

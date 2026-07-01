@@ -45,3 +45,11 @@
         width: calc(100% - 2rem);
     }
 }
+
+.toast-container-error {
+    border-left-color: #dc2626;
+}
+
+.toast-icono-error {
+    color: #dc2626;
+}

@@ -5,6 +5,14 @@ export function obtenerAgendaMedico(medicoId) {
         .then(res => res.data);
 }
 
+export function confirmarTurnoAgenda(idTurno, usuarioId) {
+    return axiosApi.patch(`/turnos/${idTurno}`, {
+        estado: 'CONFIRMADO',
+        motivo: 'Confirmado por el médico',
+        usuarioId: usuarioId
+    }).then(res => res.data);
+}
+
 export function marcarTurnoRealizado(idTurno, usuarioId) {
     return axiosApi.patch(`/turnos/${idTurno}`, {
         estado: 'REALIZADO',

@@ -8,6 +8,7 @@ import {
   cancelarTurnoAgenda,
   marcarTurnoRealizado,
   obtenerAgendaMedico,
+  confirmarTurnoAgenda,
 } from '../../services/agendaService';
 import './AgendaMedico.css';
 import { useAutenticacion } from '../../context/ContextoAutenticacion';
@@ -34,6 +35,7 @@ function AgendaMedico() {
   const [cargando, setCargando] = useState(true);
   const [mensaje, setMensaje] = useState(null);
   const [toastVisible, setToastVisible] = useState(false);
+  const [tipoToast, setTipoToast] = useState('exito');
   const [error, setError] = useState(null);
   const { perfil, usuario } = useAutenticacion();
   const medicoId = perfil?._id;
@@ -95,42 +97,78 @@ function AgendaMedico() {
     (turno) => turno.estado === ESTADOS_TURNO.RESERVADO
   ).length;
 
+  function confirmarTurno(idTurno) {
+    confirmarTurnoAgenda(idTurno, usuario?.id)
+      .then((respuesta) => {
+        setTurnos((turnosActuales) =>
+          turnosActuales.map((turno) => {
+            if (turno.id === idTurno) {
+              return { ...turno, estado: respuesta.estado };
+            }
+            return turno;
+          })
+        );
+        setTipoToast('exito');
+        setMensaje('Turno confirmado.');
+        setToastVisible(true);
+      })
+      .catch((error) => {
+        setTipoToast('error');
+        setMensaje(error.response?.data?.error || 'No se pudo confirmar el turno.');
+        setToastVisible(true);
+      });
+  }
+
   function marcarRealizado(idTurno) {
-    marcarTurnoRealizado(idTurno, usuario?.id).then((respuesta) => {
-      setTurnos((turnosActuales) =>
-        turnosActuales.map((turno) => {
-          if (turno.id === idTurno) {
-            return { ...turno, estado: respuesta.estado };
-          }
-          return turno;
-        })
-      );
-      setMensaje('Turno marcado como realizado.');
-      setToastVisible(true);
-    });
+    marcarTurnoRealizado(idTurno, usuario?.id)
+      .then((respuesta) => {
+        setTurnos((turnosActuales) =>
+          turnosActuales.map((turno) => {
+            if (turno.id === idTurno) {
+              return { ...turno, estado: respuesta.estado };
+            }
+            return turno;
+          })
+        );
+        setTipoToast('exito');
+        setMensaje('Turno marcado como realizado.');
+        setToastVisible(true);
+      })
+      .catch((error) => {
+        setTipoToast('error');
+        setMensaje(error.response?.data?.error || 'No se pudo marcar el turno como realizado.');
+        setToastVisible(true);
+      });
   }
 
   function cancelarTurno(idTurno) {
-    cancelarTurnoAgenda(idTurno, usuario?.id).then((respuesta) => {
-      setTurnos((turnosActuales) =>
-        turnosActuales.map((turno) => {
-          if (turno.id === idTurno) {
-            return { ...turno, estado: respuesta.estado };
-          }
-          return turno;
-        })
-      );
-      setMensaje('Turno cancelado.');
-      setToastVisible(true);
-    });
+    cancelarTurnoAgenda(idTurno, usuario?.id)
+      .then((respuesta) => {
+        setTurnos((turnosActuales) =>
+          turnosActuales.map((turno) => {
+            if (turno.id === idTurno) {
+              return { ...turno, estado: respuesta.estado };
+            }
+            return turno;
+          })
+        );
+        setTipoToast('exito');
+        setMensaje('Turno cancelado.');
+        setToastVisible(true);
+      })
+      .catch((error) => {
+        setTipoToast('error');
+        setMensaje(error.message || 'No se puede cancelar el turno con menos de una hora de anticipación.');
+        setToastVisible(true);
+      });
   }
-
   return (
     <article className="agenda-pagina">
       <Toast
         mensaje={mensaje}
         visible={toastVisible}
         onClose={() => setToastVisible(false)}
+        tipo={tipoToast}
       />
 
       <header className="agenda-encabezado">
@@ -181,6 +219,7 @@ function AgendaMedico() {
               key={grupo.fecha}
               fechaFormateada={formatearFecha(grupo.fecha)}
               turnos={grupo.turnos}
+              onConfirmarTurno={confirmarTurno}
               onMarcarRealizado={marcarRealizado}
               onCancelarTurno={cancelarTurno}
             />
