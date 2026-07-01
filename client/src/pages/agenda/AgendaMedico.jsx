@@ -142,8 +142,8 @@ function AgendaMedico() {
       });
   }
 
-  function cancelarTurno(idTurno) {
-    cancelarTurnoAgenda(idTurno, usuario?.id)
+function cancelarTurno(idTurno, motivo) {
+    cancelarTurnoAgenda(idTurno, usuario?.id, motivo)
       .then((respuesta) => {
         setTurnos((turnosActuales) =>
           turnosActuales.map((turno) => {
@@ -163,6 +163,13 @@ function AgendaMedico() {
         setToastVisible(true);
       });
   }
+
+  function mostrarErrorCancelacion(mensaje) {
+    setTipoToast('error');
+    setMensaje(mensaje);
+    setToastVisible(true);
+  }
+
   return (
     <article className="agenda-pagina">
       <Toast
@@ -223,6 +230,7 @@ function AgendaMedico() {
               onConfirmarTurno={confirmarTurno}
               onMarcarRealizado={marcarRealizado}
               onCancelarTurno={cancelarTurno}
+              onCancelacionBloqueada={mostrarErrorCancelacion}
             />
           ))}
         </section>
