@@ -13,16 +13,11 @@ describe('Reserva de turno', () => {
     cy.get('h1').should('contain', 'Buscar Turnos');
   });
 
-  it('debería mostrar turnos disponibles el martes 7 de julio', () => {
+  it('debería mostrar turnos disponibles el jueves', () => {
     cy.visit('/turnos');
     cy.wait(2000);
-
-    for (let i = 0; i < 6; i++) {
-      cy.get('button[aria-label="Ir al día siguiente"]').click();
-      cy.wait(500);
-    }
-
-    cy.wait(2000);
+    cy.get('button[aria-label="Ir al día siguiente"]').click();
+    cy.wait(3000);
     cy.get('article[class*="turnoCard"]').should('have.length.greaterThan', 0);
     cy.get('article[class*="turnoCard"]').first().should('contain', 'Dr. Bruno');
   });
@@ -30,19 +25,13 @@ describe('Reserva de turno', () => {
   it('debería preseleccionar un turno y verlo en el carrito', () => {
     cy.visit('/turnos');
     cy.wait(2000);
-
-    for (let i = 0; i < 6; i++) {
-      cy.get('button[aria-label="Ir al día siguiente"]').click();
-      cy.wait(500);
-    }
-
-    cy.wait(2000);
+    cy.get('button[aria-label="Ir al día siguiente"]').click();
+    cy.wait(3000);
 
     cy.get('article[class*="turnoCard"]').first().within(() => {
       cy.get('button[aria-label*="Preseleccionar"]').click();
     });
 
-    // Navegar al carrito sin cy.visit()
     cy.get('a[href="/carrito"]').click();
     cy.get('article[class*="itemCard"]').should('have.length.greaterThan', 0);
     cy.get('article[class*="itemCard"]').first().should('contain', 'Dr. Bruno');
@@ -51,19 +40,13 @@ describe('Reserva de turno', () => {
   it('debería reservar un turno desde el carrito', () => {
     cy.visit('/turnos');
     cy.wait(2000);
-
-    for (let i = 0; i < 6; i++) {
-      cy.get('button[aria-label="Ir al día siguiente"]').click();
-      cy.wait(500);
-    }
-
-    cy.wait(2000);
+    cy.get('button[aria-label="Ir al día siguiente"]').click();
+    cy.wait(3000);
 
     cy.get('article[class*="turnoCard"]').first().within(() => {
       cy.get('button[aria-label*="Preseleccionar"]').click();
     });
 
-    // Navegar al carrito sin cy.visit()
     cy.get('a[href="/carrito"]').click();
     cy.get('button').contains('Reservar todos').click();
 

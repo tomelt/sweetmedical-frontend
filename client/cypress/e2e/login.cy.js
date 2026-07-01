@@ -5,7 +5,7 @@ describe('Login', () => {
 
   it('debería iniciar sesión correctamente como médico', () => {
     cy.get('#usuario').type('bruno');
-    cy.get('#contrasena').type('12345');
+    cy.get('#contrasena').type('8888');
     cy.get('button[type="submit"]').click();
     cy.url().should('include', '/dashboard');
   });
