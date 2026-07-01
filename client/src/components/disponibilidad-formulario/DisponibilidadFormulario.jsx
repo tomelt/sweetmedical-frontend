@@ -48,7 +48,7 @@ const DisponibilidadFormulario = ({ form, setForm, sedes, error, puedeGuardar, o
                 >
                     <option value="">Seleccioná una sede</option>
                     {sedes.map((sede) => (
-                        <option key={sede._id} value={sede._id}>
+                        <option key={sede.id} value={sede.id}>
                             {sede.nombre} - {sede.direccion}
                         </option>
                     ))}
