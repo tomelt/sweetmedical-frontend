@@ -1,6 +1,12 @@
 import { ESTADOS_TURNO } from '../../../mockdata/agendaMock';
 import './AgendaTurnoItem.css';
 
+function formatearHora(fechaYHora) {
+  return new Date(fechaYHora).toLocaleTimeString('es-AR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
 
 function obtenerTextoEstado(estado) {
   const textos = {
@@ -25,13 +31,18 @@ function AgendaTurnoItem({ turno,onConfirmarTurno, onMarcarRealizado, onCancelar
   const puedeConfirmar =
     turno.estado === ESTADOS_TURNO.RESERVADO;
 
+  const horaInicio = formatearHora(turno.fechaYHora);
+  const horaFin = formatearHora(
+  new Date(turno.fechaYHora).getTime() + (turno.duracionTurnoEnMins ?? 0) * 60 * 1000
+  );
+
   return (
     <li className="agenda-turno"
-      aria-label={`Turno de ${turno.paciente} a las ${turno.horaInicio}`}
+      aria-label={`Turno de ${turno.paciente} a las ${horaInicio}`}
     >
       <section className="agenda-horario" aria-label="Horario del turno">
-        <strong>{turno.horaInicio}</strong>
-        <span>{turno.horaFin}</span>
+        <strong>{horaInicio}</strong>
+        <span>{horaFin}</span>
       </section>
 
       <section className="agenda-turno-contenido">
