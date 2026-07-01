@@ -49,7 +49,11 @@ export default function BuscadorTurnos() {
 
     const buscar = useCallback(() => {
         setLoading(true);
-        const fechaDesde = fechaSeleccionada.toISOString().split('T')[0];
+        const fechaDesde = [
+                fechaSeleccionada.getFullYear(),
+                String(fechaSeleccionada.getMonth() + 1).padStart(2, '0'),
+                String(fechaSeleccionada.getDate()).padStart(2, '0')
+                ].join('-');
         const fechaHasta = fechaDesde;
 
         turnosService.getTurnosDisponibles({ userId: usuario?.id, ...filtros, fechaDesde, fechaHasta })
