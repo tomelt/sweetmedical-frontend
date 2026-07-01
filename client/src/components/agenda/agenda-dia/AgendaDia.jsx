@@ -1,7 +1,7 @@
 import AgendaTurnoItem from '../agend-turnoItem/AgendaTurnoItem';
 import './AgendaDia.css';
 
-function AgendaDia({ fechaFormateada, turnos, onConfirmarTurno, onMarcarRealizado, onCancelarTurno }) {
+function AgendaDia({ fechaFormateada, turnos, onConfirmarTurno, onMarcarRealizado, onCancelarTurno, onCancelacionBloqueada }) {
   return (
     <article className="agenda-dia" aria-label={`Agenda del ${fechaFormateada}`}>
       <h2>{fechaFormateada}</h2>
@@ -14,6 +14,7 @@ function AgendaDia({ fechaFormateada, turnos, onConfirmarTurno, onMarcarRealizad
             onConfirmarTurno={onConfirmarTurno}
             onMarcarRealizado={onMarcarRealizado}
             onCancelarTurno={onCancelarTurno}
+            onCancelacionBloqueada={onCancelacionBloqueada}
           />
         ))}
       </ul>

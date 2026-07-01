@@ -23,6 +23,10 @@ function formatearFecha(fecha) {
     year: 'numeric',
   });
 }
+function obtenerClaveFecha(fechaYHora) {
+  const d = new Date(fechaYHora);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 function normalizarTexto(texto) {
   return texto.toLowerCase().trim();
@@ -72,21 +76,18 @@ function AgendaMedico() {
   }, [turnos, busqueda, estadoSeleccionado]);
 
   const turnosPorFecha = useMemo(() => {
-    return turnosFiltrados.reduce((acumulador, turno) => {
-      const grupoExistente = acumulador.find(
-        (grupo) => grupo.fecha === turno.fecha
-      );
-
-      if (grupoExistente) {
-        grupoExistente.turnos.push(turno);
-      } else {
-        acumulador.push({
-          fecha: turno.fecha,
-          turnos: [turno],
-        });
+    const grupos = turnosFiltrados.reduce((acumulador, turno) => {
+      const clave = obtenerClaveFecha(turno.fechaYHora);
+      if (!acumulador[clave]) {
+        acumulador[clave] = { clave, fechaYHora: turno.fechaYHora, turnos: [] };
       }
+      acumulador[clave].turnos.push(turno);
       return acumulador;
-    }, []);
+    }, {});
+
+    return Object.values(grupos).sort(
+      (a, b) => new Date(a.fechaYHora) - new Date(b.fechaYHora)
+    );
   }, [turnosFiltrados]);
 
   const cantidadConfirmados = turnos.filter(
@@ -141,8 +142,8 @@ function AgendaMedico() {
       });
   }
 
-  function cancelarTurno(idTurno) {
-    cancelarTurnoAgenda(idTurno, usuario?.id)
+function cancelarTurno(idTurno, motivo) {
+    cancelarTurnoAgenda(idTurno, usuario?.id, motivo)
       .then((respuesta) => {
         setTurnos((turnosActuales) =>
           turnosActuales.map((turno) => {
@@ -162,6 +163,13 @@ function AgendaMedico() {
         setToastVisible(true);
       });
   }
+
+  function mostrarErrorCancelacion(mensaje) {
+    setTipoToast('error');
+    setMensaje(mensaje);
+    setToastVisible(true);
+  }
+
   return (
     <article className="agenda-pagina">
       <Toast
@@ -216,12 +224,13 @@ function AgendaMedico() {
         <section className="agenda-listado" aria-label="Listado de turnos">
           {turnosPorFecha.map((grupo) => (
             <AgendaDia
-              key={grupo.fecha}
-              fechaFormateada={formatearFecha(grupo.fecha)}
+              key={grupo.clave}
+              fechaFormateada={formatearFecha(grupo.fechaYHora)}
               turnos={grupo.turnos}
               onConfirmarTurno={confirmarTurno}
               onMarcarRealizado={marcarRealizado}
               onCancelarTurno={cancelarTurno}
+              onCancelacionBloqueada={mostrarErrorCancelacion}
             />
           ))}
         </section>
